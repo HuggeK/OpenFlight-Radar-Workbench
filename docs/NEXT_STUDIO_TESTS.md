@@ -125,9 +125,10 @@ All day:
 
 ### Firmware and software work (not needed for the session)
 
-- [ ] **30. Rebuild the IWR firmware so the board uses the real mount
-      heights** for its ball-direction fit, and log which search limit the fit
-      hit. [Details](#firmware-fix-real-mount-heights-in-the-boards-ball-fit)
+- [ ] **30. IWR firmware 1.0.5**, two changes to the board's ball-direction
+      fit: (a) use the real mount heights, (b) report which search limit a
+      "search limit" failure hit (VLA 60° or -10°, HLA +45° or -45°).
+      [Details](#firmware-105-mount-heights-and-the-search-limit-report)
 - [ ] **31. Tune the self-trigger offline** on labelled dumps (Nov 1, Robin's
       Nov 21-25, the next session). [Details](#improving-the-self-trigger-with-the-data-we-have)
 
@@ -703,7 +704,12 @@ Export TrackMan through SwingSync again and run
 - Practice swings away from the radar's beam, to confirm they are the cause.
 - `--debug` UI request: show shot times (HH:MM:SS) in the history tab.
 
-## Firmware fix: real mount heights in the board's ball fit
+## Firmware 1.0.5: mount heights and the search-limit report
+
+Two changes to the board's ball-direction fit, built and flashed together as
+1.0.5.
+
+### (a) Real mount heights
 
 **The bug.** The board's ball-direction fit always assumes the antenna is
 0.152 m above the floor and the ball 0.04 m: the defaults in
@@ -732,20 +738,46 @@ is a correctness fix, not the cure for the missing launch angles.
    next to `trackCfg ballSnr`, that sets `gBallTrackCfg.fit.radarHeightM` and
    `.teeBallHeightM`. Accept down to about 0.02 m: the replay's tunable range
    starts at 0.05 m, which a 0.04 m mount would fall below.
-2. Firmware: record which search limit a "grid edge" result hit (VLA 60° or
-   -10°, HLA ±45°) and print it in `triggerLog shot`. That is the biggest
-   failure group, and the limit tells whether reflections or the mount are
-   behind it.
+2. Firmware: the search-limit report, see (b) below.
 3. Host: send `trackCfg fitGeom` at start, next to `trackCfg cal`, from the
    calibration's `radar_height_m` (or `--iwr6843-radar-height-m`) and
    `--iwr6843-ball-height-m`; log the line.
 4. Tests (failing first): the CLI parses and rejects bad values; the host
    sends the line with the measured heights; a replay with the heights set
    matches the board.
-5. Build and flash: `make -C firmware build-native` (or `docker-build`), bump
+
+### (b) Which search limit the fit hit
+
+"Best direction on the search limit" (grid edge) is the biggest failure group:
+25 of 70 in the first replay, 36 of 70 with the board's real tilt. Today the
+board only says *that* the best direction sat on a limit, not *which*, so the
+cause cannot be told apart:
+
+| Limit hit | Points to |
+| --- | --- |
+| VLA 60° (top) | Elevation pulled up: floor or net reflections, or a wrong speed in the motion correction |
+| VLA -10° (bottom) | Elevation pulled down: the tilt or the mount height (see (a)) |
+| HLA +45° or -45° | Sideways bias: wall reflections (the L position), the azimuth calibration, or aim |
+
+1. Firmware (`l3_ball_fit.c`): when the best direction is on a limit, record
+   which one (`vla_max`, `vla_min`, `hla_max`, `hla_min`, or two at a corner)
+   and the angle it reached, in `l3_ball_fit_t` next to `why`.
+2. Print it in `triggerLog shot` and in the result packet
+   (`why=grid_edge edge=vla_max`).
+3. Host: log it with the capture, and show it in the replay summary
+   (`LaunchSummary.angle_why`) so old dumps can be sorted the same way.
+4. Tests: a fit forced onto each limit reports that limit.
+5. Then re-sort the 2026-11-01 and Robin's dumps by limit, and change the
+   search box only if the data shows real launches outside it (a high wedge
+   above 60°).
+
+### Build, flash and check
+
+1. Build and flash: `make -C firmware build-native` (or `docker-build`), bump
    the version to 1.0.5, flash with `firmware/flash_iwr6843.py` (S1 switches as
    in the flashing guide), then check `[IWR6843] Firmware 1.0.5` and the
    `fitGeom` line in the kiosk log.
+2. After the next session: count the search-limit failures by limit.
 
 ## Improving the self-trigger with the data we have
 
