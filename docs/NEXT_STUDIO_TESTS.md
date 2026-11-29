@@ -53,8 +53,9 @@ with its time.
 ### In the studio: set up at L
 
 - [ ] **6. Place the unit at L:** entirely to the left of TrackMan's alcove,
-      ball ~1.6 m in front of it inside TrackMan's hit zone, alignment stick
-      on the target line through the ball. [Details](#placement)
+      ball ~1.6 m in front of it inside TrackMan's hit zone. Alignment stick
+      on **TrackMan's target line** through the ball, the unit centred behind
+      it and square to it (pointing along the stick). [Details](#placement)
 - [ ] **7. Measure** tee and net (tape from the enclosure front), ball height
       (mat + 0.021) and tilt. Write down every raw reading.
       [Details](#measure)
@@ -414,6 +415,12 @@ Set-up at each position, and again after every move:
       target TrackMan uses. Put the unit behind the ball, centred on the
       stick, pointing along it. Each 1 cm sideways off the line biases
       horizontal launch by ~0.36° at 1.6 m.
+- [ ] Check that TrackMan's target is where the stick points: the target set
+      in TrackMan's software, and one test shot along the stick should read
+      close to 0° horizontal launch on TrackMan. Otherwise OpenFlight and
+      TrackMan measure against different lines, and the difference shows up
+      as a constant horizontal offset (it would look like a calibration
+      error).
 - [ ] Ball ~1.6 m from the unit (the branch's ideal band is 1.45-1.75 m;
       closer gives a stronger ball echo and a longer IWR track, below 1.45 m
       the club's approach starts to leave the IWR window). Measure tee, net and
