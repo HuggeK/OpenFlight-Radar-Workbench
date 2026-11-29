@@ -90,13 +90,16 @@ with its time.
       past). Pick the SNR. [Details](#block-0-sweep-the-self-trigger-without-the-kiosk)
 - [ ] **18. Kiosk baseline at R:** that SNR, no other new flag, 15 shots.
       [Details](#kiosk-baseline)
-- [ ] **19. Block 1:** `--iwr6843-self-trigger-offset-m 0.4`, then 0.6.
-      [Details](#self-trigger-tuning)
+- [ ] **19. Block 1:** `--iwr6843-self-trigger-snr 3.0` (offset stays 0.2 m).
+      The replay ([report](reports/trigger-replay-2026-11-30/README.md)) showed that moving the watched bin past
+      the ball loses a third of the real shots, so the offset 0.4/0.6 block is
+      dropped. [Details](#self-trigger-tuning)
 - [ ] **20. Block 3:** `--iwr6843-veto-no-ball`.
 - [ ] **21. Block 2:** `--iwr6843-ball-detector on`, then `follow`.
       *Short on time: stop the tuning here.*
-- [ ] **22. Only if false triggers are left:** block 4 (bin 36 ± 2), block 5
-      (SNR 1.5 vs 2.0); block 6 (ball SNR 2) only with block 2 or 3 on.
+- [ ] **22. Only if false triggers are left:** block 5 (SNR 1.5 vs 2.0);
+      block 6 (ball SNR 2) only with block 2 or 3 on. No watched-bin change
+      (block 4 dropped, same reason as block 1).
 - [ ] **23. Block without `--debug`** at R, with the best settings.
 - [ ] **24. Interference:** `T=-2`, 10 shots at R and 10 at L, only if the
       speeds have not jumped ×1.49 today.
@@ -125,10 +128,11 @@ All day:
 
 ### Firmware and software work (not needed for the session)
 
-- [ ] **30. IWR firmware 1.0.5**, two changes to the board's ball-direction
-      fit: (a) use the real mount heights, (b) report which search limit a
-      "search limit" failure hit (VLA 60° or -10°, HLA +45° or -45°).
-      [Details](#firmware-105-mount-heights-and-the-search-limit-report)
+- [ ] **30. IWR firmware 1.0.5**: (a) the ball-direction fit uses the real
+      mount heights, (b) it reports which search limit a "search limit"
+      failure hit (VLA 60° or -10°, HLA +45° or -45°), (c) a fire record: the
+      trigger's state saved with every fire, so false triggers can be replayed.
+      [Details](#firmware-105-mount-heights-search-limit-report-fire-record)
 - [ ] **31. Tune the self-trigger offline** on labelled dumps (Nov 1, Robin's
       Nov 21-25, the next session). [Details](#improving-the-self-trigger-with-the-data-we-have)
 
@@ -563,21 +567,21 @@ baseline. Run them in this order; short on time, stop after block 3:
 ```mermaid
 flowchart TD
   S0["Block 0: pick the SNR"] --> KB["Kiosk baseline at that SNR"]
-  KB --> B1["Block 1: offset 0.4, then 0.6"]
+  KB --> B1["Block 1: SNR 3.0"]
   B1 --> B3["Block 3: veto-no-ball on<br/>count vetoed real shots"]
   B3 --> B2["Block 2: ball detector on, then follow"]
   B2 --> Q{"False triggers left?"}
   Q -- no --> K["Keep the best settings;<br/>block without --debug"]
-  Q -- yes --> B4["Block 4: bin 36 ± 2"] --> B5["Block 5: SNR 1.5 vs 2.0"] --> K
+  Q -- yes --> B5["Block 5: SNR 1.5 vs 2.0"] --> K
   B2 -. "only with 2 or 3 on" .-> B6["Block 6: ball SNR 2"]
 ```
 
 | Block | Flag | Default | Try | What to look for |
 | --- | --- | --- | --- | --- |
-| 1 | `--iwr6843-self-trigger-offset-m` | 0.2 (whole bins) | 0.4, then 0.6 | Moves the watched bin past the ball so a swing's line must carry beyond it. 0.2 (bin 36) did not stop backswings and waggles on 2026-11-01. Does a larger offset stop address/backswing triggers without missing shots? |
+| 1 | `--iwr6843-self-trigger-snr` | 1.5 (session) | 3.0, offset stays 0.2 m | Replaced the offset 0.4/0.6 block. In the replay ([report](reports/trigger-replay-2026-11-30/README.md)) 0.4 m kept 48 and 0.6 m 38 of 67 real shots: the club never gets past the ball in range, so the crossing rule has nothing to cross. SNR 3.0 kept 65 of 67 and dropped 5 of 13 replayable false triggers. |
 | 2 | `--iwr6843-ball-detector` | off | on, then follow | `on` locks the placed ball for the onboard shot machine and drives the kiosk's "ball placed" banner; `follow` also aims the self-trigger at the locked ball. Does the banner track ball placement, and does `follow` reduce false triggers? The banner's poll holds the IWR serial port about once a second. |
 | 3 | `--iwr6843-veto-no-ball` | off | on | Skips the readback and rearms at once when the firmware sees no ball flight (waggle, raking a ball over). Shortens the 7.7 s blind window after a false trigger; off by default because the firmware's ball tracker still misses real balls. Count real shots it vetoes: the camera clip of each vetoed trigger shows whether a ball left. |
-| 4 | `--iwr6843-self-trigger-bin` | from `--iwr6843-tee-m` | 36 ± 2 | Sets the watched range bin directly (not with `offset-m`). Only if blocks 1-3 leave false triggers. |
+| 4 | `--iwr6843-self-trigger-bin` | from `--iwr6843-tee-m` | *dropped* | In the replay, +2 bins lost 19 of 67 real shots and -2 bins fired 4-6 ms early on most. |
 | 5 | `--iwr6843-self-trigger-snr` | 1 | 1.5 vs 2.0, same block length | 2.0 caught real shots and 3.0 missed them on 2026-11-01, but neither stopped false triggers. Confirm with the tails running. |
 | 6 | `--iwr6843-ball-snr` | firmware's, 1 | 2 | Ball tracker threshold, separate from the trigger SNR. Only with block 2 or 3. |
 
@@ -704,10 +708,10 @@ Export TrackMan through SwingSync again and run
 - Practice swings away from the radar's beam, to confirm they are the cause.
 - `--debug` UI request: show shot times (HH:MM:SS) in the history tab.
 
-## Firmware 1.0.5: mount heights and the search-limit report
+## Firmware 1.0.5: mount heights, search-limit report, fire record
 
-Two changes to the board's ball-direction fit, built and flashed together as
-1.0.5.
+Three changes, built and flashed together as 1.0.5: two to the board's
+ball-direction fit and one to the self-trigger.
 
 ### (a) Real mount heights
 
@@ -770,6 +774,26 @@ cause cannot be told apart:
 5. Then re-sort the 2026-11-01 and Robin's dumps by limit, and change the
    search box only if the data shows real launches outside it (a high wedge
    above 60°).
+
+### (c) A fire record for the self-trigger
+
+The trigger replay ([report](reports/trigger-replay-2026-11-30/README.md)) could re-create the board's decision on
+67 of 86 real shots, but on only 13 of 73 false triggers. The dumps keep
+about 18 ms before each fire and none of the trigger's state, so why most
+false triggers fired cannot be seen.
+
+1. With each fire, store the noise floor, the club track's points since it
+   was acquired (range, time, Doppler, confidence), the rule that fired
+   (`crossing`, `end`, `leave`) and the tee and band bins, in the dump header
+   (a new dump version) and as one CLI line.
+2. Host: log that line with the capture; the replay starts from the stored
+   state instead of cold.
+3. Tests: a replay started from a stored record fires on the same frame as
+   the board.
+
+Optional in the same release: a `trackCfg` sub-mode for the club track's
+minimum confidence, so the replay's best combination (SNR 3.0, minimum
+confidence 0.4) can be tried live.
 
 ### Build, flash and check
 
