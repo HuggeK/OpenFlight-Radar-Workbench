@@ -123,6 +123,14 @@ All day:
       `compare`. [Details](#after-the-session)
 - [ ] **29. Publish** the session as a release.
 
+### Firmware and software work (not needed for the session)
+
+- [ ] **30. Rebuild the IWR firmware so the board uses the real mount
+      heights** for its ball-direction fit, and log which search limit the fit
+      hit. [Details](#firmware-fix-real-mount-heights-in-the-boards-ball-fit)
+- [ ] **31. Tune the self-trigger offline** on labelled dumps (Nov 1, Robin's
+      Nov 21-25, the next session). [Details](#improving-the-self-trigger-with-the-data-we-have)
+
 ---
 
 Everything below explains the steps above.
@@ -694,6 +702,86 @@ Export TrackMan through SwingSync again and run
 - Quick double shots: is the IWR ready again within 2 s of the previous one?
 - Practice swings away from the radar's beam, to confirm they are the cause.
 - `--debug` UI request: show shot times (HH:MM:SS) in the history tab.
+
+## Firmware fix: real mount heights in the board's ball fit
+
+**The bug.** The board's ball-direction fit always assumes the antenna is
+0.152 m above the floor and the ball 0.04 m: the defaults in
+`l3_ball_fit_cfg_defaults()` (`firmware/iwr6843/l3_ball_fit.c`, lines 60-78).
+`l3_dump.c` builds the ball tracker from those defaults (around line 3500) and
+no `trackCfg` sub-mode changes them. On the host,
+`BoardCalibration.tunable_overrides()` (`board_calibration.py`) returns the
+calibration's radar height, but only the offline replay uses it; the live kiosk
+never sends it. Our mounts: antenna 0.0525 m (Hugo, recessed) and 0.057 m
+(Robin), ball 0.061 m and 0.021 m.
+
+**What it affects.** The fit draws the ball's path from the tee, whose height
+it takes from these values, and scores each point against both the direct echo
+and its floor reflection, mirrored about the floor at the radar height. Wrong
+heights put the tee and the mirror in the wrong place, which biases the
+elevation.
+
+**What to expect.** Replaying 195 dumps (Nov 1 and Robin's Nov 21-25) with the
+real heights did not change the failure counts (2026-11-29: search limit 36,
+too few angles 20, geometry 7, scatter 6, launch angles 0 either way). So this
+is a correctness fix, not the cure for the missing launch angles.
+
+**The change:**
+
+1. Firmware: a `trackCfg fitGeom <radarHeightM> <teeBallHeightM>` sub-mode,
+   next to `trackCfg ballSnr`, that sets `gBallTrackCfg.fit.radarHeightM` and
+   `.teeBallHeightM`. Accept down to about 0.02 m: the replay's tunable range
+   starts at 0.05 m, which a 0.04 m mount would fall below.
+2. Firmware: record which search limit a "grid edge" result hit (VLA 60° or
+   -10°, HLA ±45°) and print it in `triggerLog shot`. That is the biggest
+   failure group, and the limit tells whether reflections or the mount are
+   behind it.
+3. Host: send `trackCfg fitGeom` at start, next to `trackCfg cal`, from the
+   calibration's `radar_height_m` (or `--iwr6843-radar-height-m`) and
+   `--iwr6843-ball-height-m`; log the line.
+4. Tests (failing first): the CLI parses and rejects bad values; the host
+   sends the line with the measured heights; a replay with the heights set
+   matches the board.
+5. Build and flash: `make -C firmware build-native` (or `docker-build`), bump
+   the version to 1.0.5, flash with `firmware/flash_iwr6843.py` (S1 switches as
+   in the flashing guide), then check `[IWR6843] Firmware 1.0.5` and the
+   `fitGeom` line in the kiosk log.
+
+## Improving the self-trigger with the data we have
+
+**What we have.** Every saved dump holds the frames around one fire, so the
+board's trigger, club track and impact can be replayed with other settings
+(`firmware_replay.py`, the tunables in `tunables.py`, the sweep in
+`scripts/analysis/fit_constants.py`). Labels can come from the OPS (zero
+outbound readings: no ball left), the camera clip, and TrackMan's or
+Toptracer's shot times. The data: Nov 1 (124 dumps), Robin's Nov 21-25 (96),
+and the next session.
+
+**What it can and cannot show.**
+
+- It can show *why* a fire happened (takeaway, waggle, the real club) and how
+  late the fire was after impact on real shots, then test settings that would
+  have rejected the false ones or fired sooner.
+- It cannot show missed shots: a swing that never fired left no dump. So a
+  stricter setting can be checked for the false fires it removes, but not for
+  real shots it would newly miss.
+
+**How to close that gap: record loose, tune strict.** For one block, run a
+deliberately loose trigger (low SNR, offset 0) so that almost every motion
+fires: real swings, practice swings, waggles, takeaways, noted in order. That
+dump set contains the misses-to-be, and a stricter setting can then be scored
+on both sides offline.
+
+**Steps:**
+
+1. Label each dump: real shot, takeaway, waggle or practice swing, unclear
+   (camera, OPS outbound readings, reference time).
+2. For real shots, also label the impact frame (dump viewer, annotate mode),
+   so the delay from impact to fire is measured.
+3. Replay the trigger and club-track settings (`trig.approachBins`,
+   `trig.pastBins`, `club.*`) and score real fires kept, false fires removed
+   and the delay.
+4. Bring the best settings to the next session as their own block.
 
 ## After the session
 
