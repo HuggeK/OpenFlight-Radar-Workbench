@@ -198,6 +198,30 @@ fixed, then save:
 - [ ] Publish the folder (captures, manifests, reports, `session.log`) as a
       release, like the trial.
 
+**A second check, after the session.** The IWR dumps hold the raw range data,
+before any angle is worked out, so the calibration can also be applied
+afterwards: replay the same studio shots with `azimuth_offset_rad` 0 and with
+the can value, and compare both horizontal launches with TrackMan's. The same
+shots both ways is a clean A/B, and it needs nothing extra on the day except
+`--debug` (so the dumps are saved) and TrackMan's horizontal launch. What it
+cannot fix afterwards is what used the calibration live: the numbers shown and
+logged during the session, the board's onboard result, and the ball detector's
+ball azimuth. Two limits for now:
+
+- The replay has to produce a horizontal launch first: on the 2026-11-01 dumps
+  and Robin's 2026-11-21 to 25 dumps it produced none, and Robin's live shots
+  on 2026-11-25 reported no IWR horizontal launch either. Check in the first
+  block that the kiosk reports an IWR horizontal launch at all.
+- The can value goes to the board (`azimuth_offset_rad` in the calibration
+  file). The host's horizontal estimate has its own reference,
+  `--iwr6843-horizontal-phase-reference-rad`; note which one the shot's
+  horizontal launch came from.
+
+Data already on hand for the same check: 2026-11-01 (no board offset,
+`config/iwr6843_calibration_reference.json`, TrackMan export in the report)
+and Robin's 2026-11-25 runs (his own provisional offset, −0.196 rad, close to
+the can's −0.21 rad on another board).
+
 ### Camera: check the picture
 
 On 2026-11-18 the OpenFlight camera gave a black frame, at auto exposure and at
@@ -678,4 +702,8 @@ Export TrackMan through SwingSync again and run
       annotate mode, with TrackMan as the reference.
 - [ ] `triage` and, with the SwingSync export, `compare`. Give every count with
       its denominator, per block and position.
+- [ ] Can calibration after the fact: replay the session's dumps with
+      `azimuth_offset_rad` 0 and with the saved value, and compare both
+      horizontal launches with TrackMan's
+      ([details](#iwr-azimuth-re-measure-with-the-can-then-save)).
 - [ ] Publish the session as a release, with the `.l3dump` files.
