@@ -35,6 +35,14 @@ shots. On 65 of those 67 it fires **one frame (2 ms) before the ball's first
 tracked point**, so practically at impact. 56 fired by the club crossing the
 tee's range, 11 by the "end" rule.
 
+> **Correction (same day).** "The ball's first tracked point" is the board's
+> ball tracker's, which usually follows the club
+> ([ball line report](../ball-line-2026-11-30/README.md)). Found as a straight
+> line instead, the ball leaves the tee within ±5 ms of the fire on Robin's
+> dumps, so this holds for them. On Hugo's 2026-11-01 dumps the ball's line
+> crosses the tee 13-29 ms before the replayed fire: those dumps start at or
+> after impact, and the rule's timing there is not shown by this replay.
+
 So the 27-50 ms delays seen in Robin's logs between impact and `S!` do not come
 from the trigger rule. They come after it: the board's notice over UART, the
 Pi, `S!`, the OPS's segment, or the OPS having fired on its own first.
