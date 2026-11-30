@@ -76,6 +76,34 @@ The four fixes, each switched off inside the line search:
 | Tee window 10 ms instead of 40 ms | 25 / 4 | late fires need the wide window |
 | 4. The line search itself | – | 9 → 50 |
 
+### On sound-triggered dumps, and the misses
+
+The 71 sound-triggered dumps in `tests/radar/recordings` (2026-08 and
+2026-09, 3 ms frames) have hand-reviewed ball points. A track is right when it
+covers at least half of the labelled points within 1 bin and at least 70% of
+its points are labelled ones. Searching from each dump's freeze frame (the
+sound trigger's impact):
+
+| | Right (of 71) | Wrong | None |
+| --- | --- | --- | --- |
+| Board ball tracker | 25 | 24 | 22 |
+| **Line search** | **65** | 3 | 3 |
+
+So when the capture starts at impact, the line search finds the ball on 92%
+of shots. The IWR self-trigger shots score lower because of the data, not the
+search:
+
+| Why the line search missed (of the 86 self-trigger shots) | Hugo | Robin |
+| --- | --- | --- |
+| The replay's trigger never fired, so the search never started | 16 | 3 |
+| No line: the ball left the dump's range window early (late dumps) or never separated from the club (slow chips) | 8 | 7 |
+| Wrong line | 2 | 0 |
+
+Arming the search at the board's own (live) fire instead of the replay's
+gives **55 right, 3 wrong**. A speed prior, as a good OPS reading would give
+(the line's speed within ±15% of the true speed, 4 points, 6 bins of reach),
+gives **58 right, 1 wrong**.
+
 ## 3. Launch angles: not good enough yet
 
 Each line point's angles from the board's own estimator (`l3_angle_estimate`,
@@ -114,6 +142,9 @@ uv run python <this folder>/scripts/balltrack.py   # the board's ball tracker
 uv run python <this folder>/scripts/linec.py       # the line search
 uv run python <this folder>/scripts/angles.py      # its angles vs TrackMan
 uv run python <this folder>/scripts/ablate.py      # each rule switched off
+uv run python <this folder>/scripts/sound.py --force    # sound-triggered labelled dumps
+uv run python <this folder>/scripts/misses.py      # why each miss
+uv run python <this folder>/scripts/prior.py       # live fire, speed prior
 uv run python <this folder>/scripts/diag.py 113250_331 x 10   # one shot, frame by frame
 ```
 
