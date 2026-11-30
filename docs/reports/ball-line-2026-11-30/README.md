@@ -48,6 +48,27 @@ dump starts at or after impact. On Robin's dumps the ball leaves the tee within
 ±5 ms of the fire. This corrects the trigger replay's result 1 for Hugo's shots
 (see the note there).
 
+### How late the IWR self-trigger fired
+
+The ball's line gives the impact time (its tee crossing), so each dump's live
+fire (its freeze frame) can be timed against it, on the shots with a
+right-speed line:
+
+| | Shots | Live fire after impact, median | 10-90% |
+| --- | --- | --- | --- |
+| Hugo, 2026-11-01 (IWR self-trigger) | 41 | **+24 ms** | +18 to +34 ms |
+| Robin, 2026-11-21/22/25 | 17 | +3 ms | 0 to +12 ms |
+
+Hugo's dumps keep 18 ms before the fire, so on most of them the impact itself
+is not in the dump, and with the post-impact window ending at bin 82 (3.85 m)
+the ball leaves it after a few frames. Why the same firmware fired late on
+Hugo's setup is open: the dumps do not say which rule fired (hence the fire
+record), and the configured tee (bin 34, 1.59 m) may not have been where the
+ball sat (the static returns left after the shot sit around bin 38 on Hugo's
+dumps, 2 bins beyond the watched bin; on Robin's around bin 40, 2 bins short
+of his). Checking the tee with the IWR's own ball range is in the next session
+plan (step 7b).
+
 ## 2. The fix: find the ball as a straight line
 
 `l3_ball_line` looks at every target after the fire at once instead of frame
