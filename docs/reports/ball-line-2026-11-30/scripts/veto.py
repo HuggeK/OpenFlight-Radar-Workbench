@@ -1,6 +1,6 @@
 """Line search as a veto: does a ball line appear after false triggers?"""
 import sys, pathlib, collections
-sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "trigsim"))
+sys.path.insert(0, str(pathlib.Path(__file__).parents[2] / "trigger-replay-2026-11-30" / "scripts"))
 import dataset, sim
 from openflight.iwr6843 import firmware_replay as fr
 from openflight.iwr6843.dump import parse_dump
