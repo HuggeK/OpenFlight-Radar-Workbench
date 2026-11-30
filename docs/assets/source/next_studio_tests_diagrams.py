@@ -94,7 +94,7 @@ def ball_and_line(bx, by, ux, uy, name, col):
     o.append(f'<line x1="{ux-30}" y1="{uy}" x2="{bx-30}" y2="{by}" stroke="{MUTED}" stroke-width="1"/>')
     for yy in (uy, by):
         o.append(f'<line x1="{ux-35}" y1="{yy}" x2="{ux-25}" y2="{yy}" stroke="{MUTED}" stroke-width="1"/>')
-    o.append(text(ux - 38, (uy + by) / 2 + 4, "~1.6 m", 11, MUTED, "end"))
+    o.append(text(ux - 38, (uy + by) / 2 + 4, "1.98 m (6.5 ft)", 11, MUTED, "end"))
     o.append(text(bx + 12, by + 4, f"ball {name}", 12, INK, "start", "bold"))
 
 # L: unit entirely to the left of the TrackMan alcove, ball inside its hit zone
@@ -114,8 +114,8 @@ o.append(text(lx, 285, "R", 13, "#0969da", weight="bold"))
 for i, s in enumerate(("open right side", "TrackMan: ball + club,", "face impact 1 of 15", "→ Block 0, tuning,", "IWR launch, OPS", "2026-11-01: 0.90° MAE,", "1 of 10 tracks wrong")):
     o.append(text(lx, 303 + 16 * i, s, 11, INK))
 o.append(text(lx, 435, "1 cm off the line", 11, MUTED))
-o.append(text(lx, 451, "≈ 0.36° launch bias", 11, MUTED))
-o.append(text(lx, 467, "at 1.6 m", 11, MUTED))
+o.append(text(lx, 451, "≈ 0.29° launch bias", 11, MUTED))
+o.append(text(lx, 467, "at 1.98 m", 11, MUTED))
 o.append(text(340, 62, "downrange ↑", 12, MUTED, "middle"))
 o.append("</svg>")
 (OUT / "studio-placement.svg").write_text("\n".join(o) + "\n")
