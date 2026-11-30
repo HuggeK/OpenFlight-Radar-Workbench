@@ -47,12 +47,21 @@ with its time.
       [Details](#ops-clean-saved-settings-keep-rolling-buffer-mode-saved-for-now)
 - [ ] **4. Pi.** Journal kept on disk (500 MB cap), old sessions copied off,
       at least 10 GB free. [Details](#pi-logs-that-survive-a-reboot)
-- [ ] **4b. Distance check in the hallway.** Ball on a tee 1.98 m (6.5 ft)
-      from the enclosure front, taped. Start OpenFlight and read the ball
-      detector's range: it should read the tape + 0.030 m (the ball's centre)
-      within ~1 cm. Move the ball 10 cm closer and further and check it
-      follows. Then the IWR's own reading can set the distance in the studio
-      instead of the tape. Screenshot each reading.
+- [ ] **4b. Distance check in the hallway, with the IWR.** Ball on a tee
+      1.98 m (6.5 ft) from the enclosure front, taped. Start with `--debug
+      --iwr6843-ball-detector on` and place the ball. The kiosk log
+      (`log_tails.sh iwr`) prints a line each time the reading changes:
+
+      ```text
+      [IWR6843] Ball detector: state=locked bin=43 range=2.012 m label=too-far move=+41 cm confidence=0.93
+      ```
+
+      `range` is antenna to ball centre: it should be the tape + 0.030 m
+      within ~1 cm (2.01 m here). The banner and `label` say `too-far` and ask
+      you to move 41 cm closer: that is the old 1.45-1.75 m ideal band; ignore
+      it at 1.98 m. Then move the ball 10 cm closer and 10 cm further and check
+      `range` follows each time. If it does, set the studio distance from this
+      line instead of the tape (step 7). Copy the lines into your notes.
 - [ ] **5. Pack.** Tape measure, laser, alignment stick, inclinometer, phone
       and tripod, a time sheet, balls, driver, 7-iron and wedge.
 
@@ -66,6 +75,12 @@ with its time.
 - [ ] **7. Measure** tee and net (tape from the enclosure front), ball height
       (mat + 0.021) and tilt. Write down every raw reading.
       [Details](#measure)
+- [ ] **7b. Check the distance with the IWR:** start with `--debug
+      --iwr6843-ball-detector on` (as in step 4b), place the ball and read
+      `[IWR6843] Ball detector: ... range=` in the log. It should be the tape
+      + 0.030 m (about 2.01 m). More than 2 cm off: move the unit until it
+      reads 2.01 m, then re-tape and write both down. Repeat after the move to
+      R (step 16).
 - [ ] **8. Launcher flags:** the measured `--iwr6843-tee-m`, `--iwr6843-net-m`,
       `--iwr6843-ball-height-m` and `--iwr6843-tilt-deg`, plus
       `--sound-pre-trigger 10`, `--camera-capture-post-ms 100`,
@@ -107,6 +122,10 @@ with its time.
 - [ ] **22. Only if false triggers are left:** block 5 (SNR 1.5 vs 2.0);
       block 6 (ball SNR 2) only with block 2 or 3 on. No watched-bin change
       (block 4 dropped, same reason as block 1).
+- [ ] **22b. Ball-track block at R, `--debug`:** 10 wedge chips, 10 full
+      wedges, 5 drivers, each club and shot written down. These feed the new
+      ball line search, whose misses are slow chips and balls that leave the
+      dump early. [Details](#better-data-for-the-ball-line-search)
 - [ ] **23. Block without `--debug`** at R, with the best settings.
 - [ ] **24. Interference:** `T=-2`, 10 shots at R and 10 at L, only if the
       speeds have not jumped ×1.49 today.
@@ -861,6 +880,24 @@ on both sides offline.
    `trig.pastBins`, `club.*`) and score real fires kept, false fires removed
    and the delay.
 4. Bring the best settings to the next session as their own block.
+
+## Better data for the ball line search
+
+The [ball line report](reports/ball-line-2026-11-30/README.md) found the ball
+at its true speed on 55 of 86 IWR self-trigger shots (arming at the board's
+own fire) and on 65 of 71 sound-triggered dumps with reviewed labels, against
+9 and 25 for the board's ball tracker. What the misses need from a session:
+
+| Miss | Shots | What to record |
+| --- | --- | --- |
+| The dump starts after impact: the ball is already 0.5-1.4 m out (2026-11-01) | most of Hugo's | `gpio_j3_logger.sh 17` (the IWR's fire) beside the camera clip and the phone video, so each dump's start can be set against the impact. If the sound sensor is still fitted, keep its GATE edge in the J3 log as the impact time. |
+| The ball leaves the dump's range window before 5 points | Hugo's late dumps, drivers | The adaptive 47f3ms capture (keeps ~69 ms after impact), one block, if time allows |
+| Slow chips: the ball never separates from the club | Robin's 23-31 m/s | The chips in block 22b; 1.98 m gives the club more room to clear |
+| No angles to score the line search on | Robin's shots | TrackMan's export with **horizontal and vertical launch** for every shot (swingsync CSV), and ask Robin for his |
+
+Afterwards: replay the block with `ReplayConfig(ball_line=BallLineTuning())`
+and score speed and angles against TrackMan (`scripts/angles.py` in the
+report).
 
 ## After the session
 
