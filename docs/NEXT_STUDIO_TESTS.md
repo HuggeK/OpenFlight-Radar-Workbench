@@ -47,6 +47,12 @@ with its time.
       [Details](#ops-clean-saved-settings-keep-rolling-buffer-mode-saved-for-now)
 - [ ] **4. Pi.** Journal kept on disk (500 MB cap), old sessions copied off,
       at least 10 GB free. [Details](#pi-logs-that-survive-a-reboot)
+- [ ] **4b. Distance check in the hallway.** Ball on a tee 1.98 m (6.5 ft)
+      from the enclosure front, taped. Start OpenFlight and read the ball
+      detector's range: it should read the tape + 0.030 m (the ball's centre)
+      within ~1 cm. Move the ball 10 cm closer and further and check it
+      follows. Then the IWR's own reading can set the distance in the studio
+      instead of the tape. Screenshot each reading.
 - [ ] **5. Pack.** Tape measure, laser, alignment stick, inclinometer, phone
       and tripod, a time sheet, balls, driver, 7-iron and wedge.
 
