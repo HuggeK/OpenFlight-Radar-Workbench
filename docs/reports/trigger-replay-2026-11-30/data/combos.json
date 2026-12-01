@@ -1,0 +1,245 @@
+[
+ {
+  "name": "live settings",
+  "real_fired": 67,
+  "real_ontime": 65,
+  "lost": 0,
+  "recovered": 0,
+  "false_fired": 13,
+  "new_false": 0,
+  "by_src": {
+   "hugo-1101": [
+    44,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    5,
+    5
+   ],
+   "robin-11-25": [
+    4,
+    4
+   ]
+  }
+ },
+ {
+  "name": "SNR 2.0",
+  "real_fired": 66,
+  "real_ontime": 62,
+  "lost": 1,
+  "recovered": 0,
+  "false_fired": 12,
+  "new_false": 3,
+  "by_src": {
+   "hugo-1101": [
+    44,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    4,
+    5
+   ],
+   "robin-11-25": [
+    4,
+    4
+   ]
+  }
+ },
+ {
+  "name": "club min confidence 0.4",
+  "real_fired": 66,
+  "real_ontime": 63,
+  "lost": 1,
+  "recovered": 0,
+  "false_fired": 11,
+  "new_false": 2,
+  "by_src": {
+   "hugo-1101": [
+    44,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    4,
+    5
+   ],
+   "robin-11-25": [
+    4,
+    4
+   ]
+  }
+ },
+ {
+  "name": "SNR 2.0 + min confidence 0.4",
+  "real_fired": 66,
+  "real_ontime": 62,
+  "lost": 1,
+  "recovered": 0,
+  "false_fired": 11,
+  "new_false": 2,
+  "by_src": {
+   "hugo-1101": [
+    44,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    4,
+    5
+   ],
+   "robin-11-25": [
+    4,
+    4
+   ]
+  }
+ },
+ {
+  "name": "SNR 2.0 + min confidence 0.6",
+  "real_fired": 65,
+  "real_ontime": 61,
+  "lost": 2,
+  "recovered": 0,
+  "false_fired": 11,
+  "new_false": 2,
+  "by_src": {
+   "hugo-1101": [
+    43,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    4,
+    5
+   ],
+   "robin-11-25": [
+    4,
+    4
+   ]
+  }
+ },
+ {
+  "name": "SNR 3.0 + min confidence 0.4",
+  "real_fired": 65,
+  "real_ontime": 58,
+  "lost": 3,
+  "recovered": 1,
+  "false_fired": 8,
+  "new_false": 1,
+  "by_src": {
+   "hugo-1101": [
+    44,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    3,
+    5
+   ],
+   "robin-11-25": [
+    4,
+    4
+   ]
+  }
+ },
+ {
+  "name": "SNR 2.0 + min conf 0.4 + standing 4",
+  "real_fired": 67,
+  "real_ontime": 55,
+  "lost": 2,
+  "recovered": 2,
+  "false_fired": 15,
+  "new_false": 8,
+  "by_src": {
+   "hugo-1101": [
+    46,
+    60
+   ],
+   "robin-11-21": [
+    14,
+    17
+   ],
+   "robin-11-22": [
+    4,
+    5
+   ],
+   "robin-11-25": [
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "name": "offset +2 bins (plan block 1, 0.4 m)",
+  "real_fired": 49,
+  "real_ontime": 42,
+  "lost": 19,
+  "recovered": 1,
+  "false_fired": 9,
+  "new_false": 3,
+  "by_src": {
+   "hugo-1101": [
+    38,
+    60
+   ],
+   "robin-11-21": [
+    6,
+    17
+   ],
+   "robin-11-22": [
+    3,
+    5
+   ],
+   "robin-11-25": [
+    2,
+    4
+   ]
+  }
+ },
+ {
+  "name": "offset +4 bins (plan block 1, 0.6 m)",
+  "real_fired": 42,
+  "real_ontime": 26,
+  "lost": 29,
+  "recovered": 4,
+  "false_fired": 9,
+  "new_false": 4,
+  "by_src": {
+   "hugo-1101": [
+    32,
+    60
+   ],
+   "robin-11-21": [
+    7,
+    17
+   ],
+   "robin-11-22": [
+    1,
+    5
+   ],
+   "robin-11-25": [
+    2,
+    4
+   ]
+  }
+ }
+]
