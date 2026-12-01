@@ -154,13 +154,48 @@ All day:
 
 ### Firmware and software work (not needed for the session)
 
+Mathijs wants to help develop the IWR self-trigger. None of this needs the
+studio, so it can run in parallel with steps 1-29. Proposed split below; see
+[Working with Mathijs](#working-with-mathijs).
+
 - [ ] **30. IWR firmware 1.0.5**: (a) the ball-direction fit uses the real
       mount heights, (b) it reports which search limit a "search limit"
       failure hit (VLA 60° or -10°, HLA +45° or -45°), (c) a fire record: the
       trigger's state saved with every fire, so false triggers can be replayed.
+      **Hugo: (a) and (b)**, on
+      [`feat/iwr-ball-fit-edge-and-heights`](https://github.com/HuggeK/openflight/tree/feat/iwr-ball-fit-edge-and-heights).
+      **Mathijs: (c)**, the fire record.
       [Details](#firmware-105-mount-heights-search-limit-report-fire-record)
 - [ ] **31. Tune the self-trigger offline** on labelled dumps (Nov 1, Robin's
-      Nov 21-25, the next session). [Details](#improving-the-self-trigger-with-the-data-we-have)
+      Nov 21-25, the next session). **Mathijs.**
+      [Details](#improving-the-self-trigger-with-the-data-we-have)
+
+### Working with Mathijs
+
+- **Start from the replay.** [Trigger replay 2026-11-30](reports/trigger-replay-2026-11-30/README.md)
+  has the 159 labelled dumps, the scripts and what was already tried. The
+  dumps are in the
+  [Nov 1 release](https://github.com/HuggeK/OpenFlight-Radar-Workbench/releases/tag/studio-session-2026-11-01)
+  and Robin's Nov 21-25 release; ask Robin for that link.
+- **What is already settled, so it is not redone.** The rule fires at impact
+  on real shots. Moving the watched bin past the ball loses real shots, so
+  the offset stays at 0.2 m. Most false triggers do not reproduce, because
+  the replay starts cold.
+- **Why the fire record (30c) comes first.** 60 of the 73 false triggers
+  cannot be replayed today. With the trigger's state saved at each fire
+  (noise floor, club track points, which rule fired, tee and band bins), they
+  can. It can be tested on the host through `firmware_replay` before
+  flashing a board.
+- **What comes back to the session.** The best settings from 31 come back
+  as their own block in the next session. The "record loose" block gives him
+  dumps that include the shots a stricter setting would miss.
+- **Hardware.** 31 needs only a PC. 30c needs an IWR6843LEVM to flash and
+  check. If he has one, his own idle and waggle counts at SNR 1.5 and 3.0
+  are useful as a second rig.
+- **Where the code goes.** Use a branch off `feat/iwr-self-trigger` in
+  open-flight/openflight, as the working group agreed, so Cormac, Jamorro,
+  Robin and Hugo see it. Bump the firmware version and quote the git hash
+  in every report: two different images have both been called 1.0.3.
 
 ---
 
