@@ -8,6 +8,22 @@ the combined plan). Change one thing per block, about 15 shots each, and note
 every false shot and every real shot that did not register, with its time or
 shot number.
 
+**New for this session (2026-12-03):**
+
+- **Ball at 2.00 m**, taped from the enclosure front to the ball centre, the
+  standard for every capture we share. Write down the exact reading.
+- **`--debug` on in every block** except block 23. Without it there is no
+  `.l3dump`, so nothing to replay.
+- **Two new blocks:** non-shots on purpose (22c), so the replay has
+  captures that must *not* fire, and an optional distance sweep at 1.7 / 2.0 /
+  2.3 m (22d) for the OPS saturation and the IWR's reach.
+- **Keep the IWR log tail running and saved:** the kiosk saves only the
+  onboard result packet. The trigger's cause, floor and the
+  `impact fit ... refined-trigger` line exist only in the terminal until the
+  host saves the fire log (openflight PR 5a).
+- **Afterwards:** count the OPS samples at the ADC rails per capture, and
+  measure the board → `S!` → OPS delay from the GPIO logs.
+
 ```mermaid
 flowchart LR
   subgraph home["At home"]
@@ -48,18 +64,19 @@ with its time.
 - [ ] **4. Pi.** Journal kept on disk (500 MB cap), old sessions copied off,
       at least 10 GB free. [Details](#pi-logs-that-survive-a-reboot)
 - [ ] **4b. Distance check in the hallway, with the IWR.** Ball on a tee
-      1.98 m (6.5 ft) from the enclosure front, taped. Start with `--debug
+      2.00 m from the enclosure front, taped. Start with `--debug
       --iwr6843-ball-detector on` and place the ball. The kiosk log
       (`log_tails.sh iwr`) prints a line each time the reading changes:
 
       ```text
-      [IWR6843] Ball detector: state=locked bin=43 range=2.012 m label=too-far move=+41 cm confidence=0.93
+      [IWR6843] Ball detector: state=locked bin=43 range=2.031 m label=too-far move=+43 cm confidence=0.93
       ```
 
-      `range` is antenna to ball centre: it should be the tape + 0.030 m
-      within ~1 cm (2.01 m here). The banner and `label` say `too-far` and ask
-      you to move 41 cm closer: that is the old 1.45-1.75 m ideal band; ignore
-      it at 1.98 m. Then move the ball 10 cm closer and 10 cm further and check
+      `range` is antenna to ball centre: it should be the tape plus the
+      array depth the kiosk logs at startup, within ~1 cm (2.03 m with
+      today's 0.030 m; 2.027 m once the 27 mm default from openflight PR 1 is
+      on the Pi). The banner and `label` say `too-far` and ask you to move
+      closer: that is the old 1.45-1.75 m ideal band; ignore it at 2.00 m. Then move the ball 10 cm closer and 10 cm further and check
       `range` follows each time. If it does, set the studio distance from this
       line instead of the tape (step 7). Copy the lines into your notes.
 - [ ] **5. Pack.** Tape measure, laser, alignment stick, inclinometer, phone
@@ -68,8 +85,9 @@ with its time.
 ### In the studio: set up at L
 
 - [ ] **6. Place the unit at L:** entirely to the left of TrackMan's alcove,
-      ball **1.98 m (6.5 ft)** in front of it inside TrackMan's hit zone, so
-      the OPS does not saturate on woods and driver. Alignment stick
+      ball **2.00 m** in front of it inside TrackMan's hit zone, so the OPS
+      does not saturate on woods and driver, and the captures match the
+      standard setup. Alignment stick
       on **TrackMan's target line** through the ball, the unit centred behind
       it and square to it (pointing along the stick). [Details](#placement)
 - [ ] **7. Measure** tee and net (tape from the enclosure front), ball height
@@ -78,8 +96,8 @@ with its time.
 - [ ] **7b. Check the distance with the IWR:** start with `--debug
       --iwr6843-ball-detector on` (as in step 4b), place the ball and read
       `[IWR6843] Ball detector: ... range=` in the log. It should be the tape
-      + 0.030 m (about 2.01 m). More than 2 cm off: move the unit until it
-      reads 2.01 m, then re-tape and write both down. Repeat after the move to
+      plus the logged array depth (about 2.03 m). More than 2 cm off: move the
+      unit until it reads right, then re-tape and write both down. Repeat after the move to
       R (step 16).
 - [ ] **8. Launcher flags:** the measured `--iwr6843-tee-m`, `--iwr6843-net-m`,
       `--iwr6843-ball-height-m` and `--iwr6843-tilt-deg`, plus
@@ -126,6 +144,16 @@ with its time.
       wedges, 5 drivers, each club and shot written down. These feed the new
       ball line search, whose misses are slow chips and balls that leave the
       dump early. [Details](#better-data-for-the-ball-line-search)
+- [ ] **22c. Non-shots at R, `--debug`, kiosk settings:** 10 practice
+      swings, 10 waggles, 5 stopped takeaways, 5 downswings stopped before
+      the ball, walking past the unit twice. Write down each one in order with
+      its time. Every fire here is a false one, and a capture that *must not*
+      fire is what the replay tests are missing (none of the repo's
+      recordings is a non-shot). [Details](#non-shots-on-purpose)
+- [ ] **22d. Distance sweep (only if there is time), `--debug`:** one short
+      block each with the ball at 1.70, 2.00 and 2.30 m: 5 wedges, 5 7-irons,
+      5 drivers. Re-tape and re-check the IWR range (step 7b) at each distance.
+      [Details](#distance-sweep)
 - [ ] **23. Block without `--debug`** at R, with the best settings.
 - [ ] **24. Interference:** `T=-2`, 10 shots at R and 10 at L, only if the
       speeds have not jumped ×1.49 today.
@@ -135,6 +163,8 @@ with its time.
 
 All day:
 
+- `--debug` on, and the IWR and OPS tails running into their files, in every
+  block but 23.
 - After every block, run `triage` on the kiosk log.
 - Watch the J3 window: ~94 ms is right at S#10. If it reads ~140 ms, the OPS
   has slowed down. Stop and query the OPS **before** restarting.
@@ -398,7 +428,7 @@ camera clip (5.8 MB at 150/50 ms, ~7.3 MB at the 150/100 ms planned below);
 
 | Flag | Measure | 2026-11-01 |
 | --- | --- | --- |
-| `--iwr6843-tee-m` | Tape from the **enclosure front** (radar front face, at antenna height, not the bottom lip) → ball centre, horizontal. Enter the reading as it is: the software adds 30 mm for the antenna depth. | 1.57 |
+| `--iwr6843-tee-m` | Tape from the **enclosure front** (radar front face, at antenna height, not the bottom lip) → ball centre, horizontal. Enter the reading as it is: the software adds the antenna depth (30 mm today, 27 mm after openflight PR 1; the kiosk logs which). | 1.57 |
 | `--iwr6843-net-m` | Same start point → net (not ball → net) | 5.30 |
 | `--iwr6843-radar-height-m` | Floor → antenna centre. **0.0525 m without feet**, already saved in the board calibration on the Pi, so no flag. With feet or a raised mount (the validated height is ~0.15 m): pass the real height. | 0.04 (board centre) |
 | `--iwr6843-ball-height-m` | Same floor → ball centre = mat + 0.021 (4 cm mat → 0.061) | 0.04 (should be 0.061) |
@@ -423,7 +453,7 @@ values.
       prints the can's offset and 0.0525.
 - [ ] Tee check with the radar: with `--iwr6843-ball-detector on`, place the
       ball. Once it is locked, the banner's range (from the antenna) should be
-      the tee tape + 0.030 m within one bin (4.7 cm). If they disagree by more
+      the tee tape plus the logged array depth within one bin (4.7 cm). If they disagree by more
       than a bin, trust the radar and re-measure.
 - [ ] `session_tools/build_info.sh studio` and `session_tools/gpio_j3_logger.sh`.
 - [ ] Clock synced (`timedatectl`), battery charged above 0 °C.
@@ -476,7 +506,7 @@ speed, launch, spin, club speed, smash, attack angle, club path and face came
 through on every shot at both positions. Only TrackMan's extra club numbers
 (face impact, low point, swing radius, D-plane tilt) came more often at L.
 
-![Studio from above: the net downrange, TrackMan in the back wall's alcove with its hit zone in front of it, OpenFlight at L entirely to the left of the alcove and at R on the open right side, both balls inside the hit zone, each 1.98 m (6.5 ft) behind its ball on a target line to the net](assets/studio-placement.svg)
+![Studio from above: the net downrange, TrackMan in the back wall's alcove with its hit zone in front of it, OpenFlight at L entirely to the left of the alcove and at R on the open right side, both balls inside the hit zone, each 2.00 m behind its ball on a target line to the net](assets/studio-placement.svg)
 
 | Position | Where | TrackMan gives | 2026-11-01 |
 | --- | --- | --- | --- |
@@ -488,25 +518,26 @@ Set-up at each position, and again after every move:
 - [ ] Lay an alignment stick on the target line through the ball, the same
       target TrackMan uses. Put the unit behind the ball, centred on the
       stick, pointing along it. Each 1 cm sideways off the line biases
-      horizontal launch by ~0.29° at 1.98 m.
+      horizontal launch by ~0.29° at 2.00 m.
 - [ ] Check that TrackMan's target is where the stick points: the target set
       in TrackMan's software, and one test shot along the stick should read
       close to 0° horizontal launch on TrackMan. Otherwise OpenFlight and
       TrackMan measure against different lines, and the difference shows up
       as a constant horizontal offset (it would look like a calibration
       error).
-- [ ] Ball **1.98 m (6.5 ft)** from the unit, tape from the enclosure front
+- [ ] Ball **2.00 m** from the unit, tape from the enclosure front
       to the ball's centre. Measure tee, net and heights as in
       [Measure](#measure).
 
       Why not ~1.6 m as on 2026-11-01: Robin found the OPS saturates on woods
-      and driver at 6 ft (1.83 m); at 6.5 ft it did not. A saturated OPS clips
+      and driver at 6 ft (1.83 m); at 6.5 ft (1.98 m) it did not. 2.00 m is
+      that distance rounded to the standard every shared capture uses. A saturated OPS clips
       its signal, which puts false peaks and a raised floor in its spectrum,
       so ball speed, club speed, spin and carry can come out wrong. The Pi's
       horizontal launch is corrected with the OPS ball speed, so a wrong speed
       also rotates horizontal launch (36-69 mph off gave 66-84° off on
-      2026-11-01). The cost is a weaker echo for the IWR: about 3.7 dB less
-      than at 1.6 m ((1.98/1.6)⁴ ≈ 2.3), mostly felt on wedges and chips at
+      2026-11-01). The cost is a weaker echo for the IWR: about 3.9 dB less
+      than at 1.6 m ((2.00/1.6)⁴ ≈ 2.4, 3.9 dB), mostly felt on wedges and chips at
       the far end of the ball's track. The branch's "ideal" band is
       1.45-1.75 m, so the ball detector's banner may not read ideal; that is
       expected here.
@@ -516,7 +547,7 @@ Set-up at each position, and again after every move:
       note it with the shot time (that is the saturation to look for in the
       raw OPS I/Q afterwards).
 - [ ] Ball detector (block 2) first: the banner should read **ideal**, with a
-      range of the tee tape + 0.030 m and a ball azimuth near 0° (with the can
+      range of the tee tape plus the logged array depth and a ball azimuth near 0° (with the can
       calibration saved, what is left is the unit's aim error).
 - [ ] Camera reference still, with the stick and the ball in place and nobody in
       view (see [Camera](#camera-record-every-trigger-for-offline-tests)).
@@ -916,6 +947,38 @@ on both sides offline.
    and the delay.
 4. Bring the best settings to the next session as their own block.
 
+## Non-shots on purpose
+
+The replay test (`tests/test_iwr6843_labelled_replay.py`) scores real shots
+only: every recording in the repo is a swing that hit a ball. A setting that
+fires earlier or on less can look better there and fire on a waggle at the
+range. Block 22c gives the replay its first captures that must not fire.
+
+- Run it with the kiosk's own settings, not the loose ones, so each fire is a
+  false trigger the kiosk would really have made.
+- Clap and note `date +%T` before each kind (practice swings, waggles, ...),
+  and write down every motion in order. Most of them should leave **no** dump;
+  each one that does is labelled `false` with its motion.
+- Afterwards these dumps go into the repo's replay manifest as
+  `expect: fires: false` (openflight PR 5). Until the board records why it
+  fired (firmware 1.0.5, the fire record), many will not reproduce from cold:
+  keep them anyway.
+
+## Distance sweep
+
+One session per distance answers two open questions at once: where the OPS
+starts to clip on fast clubs, and how far out the IWR still sees the ball.
+
+- Same position (R), same clubs and order at each distance: 5 wedges, 5
+  7-irons, 5 drivers. Change only the tee (and the tee flags).
+- `--debug` on, so each shot keeps its `.l3dump`. The OPS raw I/Q is already
+  saved for every shot (`rolling_buffer_capture` in the session JSONL).
+- At each distance: re-tape, run the IWR range check (step 7b), and write down
+  both. Note the start time of each distance.
+- Afterwards: count the OPS samples at the ADC rails per capture
+  ([After the session](#after-the-session)), and plot the IWR's ball track
+  length against distance and club.
+
 ## Better data for the ball line search
 
 The [ball line report](reports/ball-line-2026-11-30/README.md) found the ball
@@ -927,7 +990,7 @@ own fire) and on 65 of 71 sound-triggered dumps with reviewed labels, against
 | --- | --- | --- |
 | The dump starts after impact: the ball is already 0.5-1.4 m out (2026-11-01) | most of Hugo's | `gpio_j3_logger.sh 17` (the IWR's fire) beside the camera clip and the phone video, so each dump's start can be set against the impact. If the sound sensor is still fitted, keep its GATE edge in the J3 log as the impact time. |
 | The ball leaves the dump's range window before 5 points | Hugo's late dumps, drivers | The adaptive 47f3ms capture (keeps ~69 ms after impact), one block, if time allows |
-| Slow chips: the ball never separates from the club | Robin's 23-31 m/s | The chips in block 22b; 1.98 m gives the club more room to clear |
+| Slow chips: the ball never separates from the club | Robin's 23-31 m/s | The chips in block 22b; 2.00 m gives the club more room to clear |
 | No angles to score the line search on | Robin's shots | TrackMan's export with **horizontal and vertical launch** for every shot (swingsync CSV), and ask Robin for his |
 
 Afterwards: replay the block with `ReplayConfig(ball_line=BallLineTuning())`
@@ -952,4 +1015,19 @@ report).
       `azimuth_offset_rad` 0 and with the saved value, and compare both
       horizontal launches with TrackMan's
       ([details](#iwr-azimuth-re-measure-with-the-can-then-save)).
+- [ ] **OPS saturation:** for every `rolling_buffer_capture`, count the I/Q
+      samples at the ADC rails and where they fall against the club and ball
+      times; compare club and ball speed with TrackMan on the shots that clip.
+      On 2026-05-01, 37 of 41 captures hit the rails.
+- [ ] **Board → `S!` → OPS delay:** from `gpio_j3_logger.sh 17` (the IWR's
+      fire edge) and `gpio_j3_logger.sh` (the OPS J3 output), per shot, against
+      the impact frame in the camera clip. Robin's logs showed 27-50 ms from
+      impact to `S!`.
+- [ ] **Trigger timing from the tail:** grep the saved IWR tail for
+      `impact fit` and list `refined-trigger` per shot, with the verdict.
+- [ ] **Setup notes** in the release README, as every shared capture needs:
+      openflight commit and IWR firmware (from `build_info.sh`), cfg, OPS
+      firmware and baud, trigger mode and flags, calibration file, tee, net,
+      array depth, radar and ball height, tilt, position (L/R) per block, and
+      the TrackMan export. Data is shared as CC BY 4.0: add a line saying so.
 - [ ] Publish the session as a release, with the `.l3dump` files.
