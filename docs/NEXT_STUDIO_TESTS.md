@@ -10,13 +10,15 @@ shot number.
 
 **New for this session (2026-12-03):**
 
-- **Ball at 2.00 m**, taped from the enclosure front to the ball centre, the
-  standard for every capture we share. Write down the exact reading.
+- **Ball at 2.00 m for the main blocks**, taped from the enclosure front to
+  the ball centre; write down the exact reading. This is *not* a decided
+  standard: the lean is about 1.8 m, and block 22d benchmarks it
+  ([openflight#385](https://github.com/open-flight/openflight/issues/385)).
 - **`--debug` on in every block** except block 23. Without it there is no
   `.l3dump`, so nothing to replay.
 - **Two new blocks:** non-shots on purpose (22c), so the replay has
-  captures that must *not* fire, and an optional distance sweep at 1.7 / 2.0 /
-  2.3 m (22d) for the OPS saturation and the IWR's reach.
+  captures that must *not* fire, and a distance benchmark at 1.7 / 1.8 / 2.0 /
+  2.3 m (22d): IWR noise, launch angles and OPS saturation per distance.
 - **Keep the IWR log tail running and saved:** the kiosk saves only the
   onboard result packet. The trigger's cause, floor and the
   `impact fit ... refined-trigger` line exist only in the terminal until the
@@ -86,8 +88,8 @@ with its time.
 
 - [ ] **6. Place the unit at L:** entirely to the left of TrackMan's alcove,
       ball **2.00 m** in front of it inside TrackMan's hit zone, so the OPS
-      does not saturate on woods and driver, and the captures match the
-      standard setup. Alignment stick
+      does not saturate on woods and driver (Robin saw none at 6.5 ft). The
+      standard distance is still open: see block 22d. Alignment stick
       on **TrackMan's target line** through the ball, the unit centred behind
       it and square to it (pointing along the stick). [Details](#placement)
 - [ ] **7. Measure** tee and net (tape from the enclosure front), ball height
@@ -150,10 +152,12 @@ with its time.
       its time. Every fire here is a false one, and a capture that *must not*
       fire is what the replay tests are missing (none of the repo's
       recordings is a non-shot). [Details](#non-shots-on-purpose)
-- [ ] **22d. Distance sweep (only if there is time), `--debug`:** one short
-      block each with the ball at 1.70, 2.00 and 2.30 m: 5 wedges, 5 7-irons,
-      5 drivers. Re-tape and re-check the IWR range (step 7b) at each distance.
-      [Details](#distance-sweep)
+- [ ] **22d. Distance benchmark at R, `--debug` (priority):** at 1.80 and
+      2.00 m, then 1.70 and 2.30 m if time allows. At each distance: the
+      noise check (stop the kiosk, `test_iwr_firmware.py --ball` three times),
+      then 5 wedges, 5 7-irons and 5 drivers with TrackMan. Re-tape and
+      re-check the IWR range (step 7b) each time. This decides the standard
+      distance. [Details](#distance-benchmark)
 - [ ] **23. Block without `--debug`** at R, with the best settings.
 - [ ] **24. Interference:** `T=-2`, 10 shots at R and 10 at L, only if the
       speeds have not jumped ×1.49 today.
@@ -531,7 +535,8 @@ Set-up at each position, and again after every move:
 
       Why not ~1.6 m as on 2026-11-01: Robin found the OPS saturates on woods
       and driver at 6 ft (1.83 m); at 6.5 ft (1.98 m) it did not. 2.00 m is
-      that distance rounded to the standard every shared capture uses. A saturated OPS clips
+      that distance rounded; whether 1.8 m is good enough is what block 22d
+      measures. A saturated OPS clips
       its signal, which puts false peaks and a raised floor in its spectrum,
       so ball speed, club speed, spin and carry can come out wrong. The Pi's
       horizontal launch is corrected with the OPS ball speed, so a wrong speed
@@ -964,20 +969,40 @@ range. Block 22c gives the replay its first captures that must not fire.
   fired (firmware 1.0.5, the fire record), many will not reproduce from cold:
   keep them anyway.
 
-## Distance sweep
+## Distance benchmark
 
-One session per distance answers two open questions at once: where the OPS
-starts to clip on fast clubs, and how far out the IWR still sees the ball.
+The standard tee distance is not decided: the lean is about 1.8 m, against
+the 2.00 m used for the other blocks
+([openflight#385](https://github.com/open-flight/openflight/issues/385),
+[#392](https://github.com/open-flight/openflight/issues/392)). Closer, the
+OPS clips on fast clubs; further, the IWR's ball echo is weaker and its launch
+angles may be noisier. This block measures both at each distance.
 
-- Same position (R), same clubs and order at each distance: 5 wedges, 5
-  7-irons, 5 drivers. Change only the tee (and the tee flags).
+- Order: **1.80 m and 2.00 m first** (the two candidates), then 1.70 and
+  2.30 m if time allows. Same position (R), same clubs and order at each
+  distance. Change only the tee (and `--iwr6843-tee-m`).
+- **Noise check, at each distance, before the shots.** Stop the kiosk, then
+  run the firmware suite's ball check three times with the tape you just
+  measured:
+
+  ```bash
+  uv run python scripts/hardware-test/test_iwr_firmware.py --ball --tee-m 1.80
+  ```
+
+  It scans the empty tee, then the ball, and prints `baseline=`, `occupied=`
+  and `ratio=` (how far the ball stands above the empty-tee noise) and the
+  detected bin. Copy all three lines into the notes. A ratio that drops
+  sharply with distance is the IWR running out of signal.
+- **Shots:** 5 wedges, 5 7-irons, 5 drivers with TrackMan running, so each
+  distance gets launch angles to compare.
 - `--debug` on, so each shot keeps its `.l3dump`. The OPS raw I/Q is already
   saved for every shot (`rolling_buffer_capture` in the session JSONL).
 - At each distance: re-tape, run the IWR range check (step 7b), and write down
   both. Note the start time of each distance.
-- Afterwards: count the OPS samples at the ADC rails per capture
-  ([After the session](#after-the-session)), and plot the IWR's ball track
-  length against distance and club.
+- Afterwards, per distance: the ball's noise ratio, IWR ball frames per
+  shot, how often launch V/H is shown, launch-angle error against TrackMan,
+  and OPS samples at the ADC rails ([After the session](#after-the-session)).
+  Post the table on openflight#385.
 
 ## Better data for the ball line search
 
@@ -1021,8 +1046,8 @@ report).
       On 2026-05-01, 37 of 41 captures hit the rails.
 - [ ] **Board → `S!` → OPS delay:** from `gpio_j3_logger.sh 17` (the IWR's
       fire edge) and `gpio_j3_logger.sh` (the OPS J3 output), per shot, against
-      the impact frame in the camera clip. Robin's logs showed 27-50 ms from
-      impact to `S!`.
+      the impact frame in the camera clip. Keep the OPS's own internal trigger
+      off, so only `S!` can freeze it.
 - [ ] **Trigger timing from the tail:** grep the saved IWR tail for
       `impact fit` and list `refined-trigger` per shot, with the verdict.
 - [ ] **Setup notes** in the release README, as every shared capture needs:
