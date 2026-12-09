@@ -8,7 +8,29 @@ the combined plan). Change one thing per block, about 15 shots each, and note
 every false shot and every real shot that did not register, with its time or
 shot number.
 
-**New for this session (2026-12-03):**
+**New since 2026-12-03 (updated 2026-12-09):**
+
+- **IWR firmware 1.0.6 and the PR 421 host.** Every fire now saves its fire
+  record in the dump (version 12): why it fired, the floor and threshold,
+  where it aimed, the club points. Every false trigger of the session can be
+  replayed and read in the dump viewer, which is what [openflight #424](https://github.com/open-flight/openflight/issues/424), [openflight #425](https://github.com/open-flight/openflight/issues/425) and [openflight #426](https://github.com/open-flight/openflight/issues/426)
+  need. Flash it at home (step 0); the Pi must run the
+  [PR 421](https://github.com/open-flight/openflight/pull/421) branch, which
+  reads version 12 dumps and asks for 1.0.6.
+- **Trigger defaults stay as they are.** SNR stays 1: SNR 3 halves the false
+  fires in replay but loses real shots ([openflight #424](https://github.com/open-flight/openflight/issues/424)). Block 0 still measures the bay.
+- **Three new blocks:** an empty room (22e, [openflight #424](https://github.com/open-flight/openflight/issues/424)), the follow lead 0 vs 2
+  (21b, whether the aim needs its own bin), and the non-shots (22c) now
+  matter most: each fire there is a labelled false trigger with its record
+  ([openflight #425](https://github.com/open-flight/openflight/issues/425) no-ball verdict, [openflight #426](https://github.com/open-flight/openflight/issues/426) waggles).
+- **Write down every ball that did not register,** with its time. The board
+  does not log near misses yet ([openflight #427](https://github.com/open-flight/openflight/issues/427)), so the notes are the only trace.
+- **Pass the radar height** (`--iwr6843-radar-height-m`), so the session log
+  records it and the dump viewer replays with it ([openflight #431](https://github.com/open-flight/openflight/issues/431)).
+- **The startup warning at S#10 is expected:** the kiosk now warns when the
+  self-trigger runs below `--sound-pre-trigger 16`. Test 1 is what decides it.
+
+**From 2026-12-03, still true:**
 
 - **Ball at 2.00 m**, taped from the enclosure front to the ball centre, the
   standard for every capture we share. Write down the exact reading.
@@ -49,6 +71,14 @@ with its time.
 
 ### Days before, at home
 
+- [ ] **0. IWR firmware 1.0.6 and the host.** On the Pi, check out the
+      PR 421 branch (`feat/iwr-trigger-aim` on HuggeK/openflight) and
+      `uv sync`. Flash `firmware/releases/openflight_iwr6843_v1.0.6.bin`
+      (521,156 bytes, SHA-256 `ead2f7f9…52d4`) with `firmware/flash_iwr6843.py`
+      as in the flashing guide. Start the kiosk: the log shows
+      `[IWR6843] Firmware 1.0.6` and no "flash" warning. Swing once with
+      `--debug`, then open the dump in the dump viewer: the **board fire**
+      chip shows the record. [Details](#firmware-106-the-aim-and-the-fire-record)
 - [ ] **1. Can calibration.** Laser line from the antenna centre, tape squared
       3-4-5 with its zero on the 0 cross, right side cleared, 10 min warm-up.
       Run `bash run_session.sh --line-m 1.285`, save with `--save` only if the
@@ -100,7 +130,8 @@ with its time.
       unit until it reads right, then re-tape and write both down. Repeat after the move to
       R (step 16).
 - [ ] **8. Launcher flags:** the measured `--iwr6843-tee-m`, `--iwr6843-net-m`,
-      `--iwr6843-ball-height-m` and `--iwr6843-tilt-deg`, plus
+      `--iwr6843-radar-height-m`, `--iwr6843-ball-height-m` and
+      `--iwr6843-tilt-deg`, plus
       `--sound-pre-trigger 10`, `--camera-capture-post-ms 100`,
       `--iwr6843-azimuth-offset-deg 0` and `--session-location studio`.
 - [ ] **9. Start** OpenFlight from the desktop icon. The log shows
@@ -137,6 +168,11 @@ with its time.
 - [ ] **20. Block 3:** `--iwr6843-veto-no-ball`.
 - [ ] **21. Block 2:** `--iwr6843-ball-detector on`, then `follow`.
       *Short on time: stop the tuning here.*
+- [ ] **21b. Follow lead:** `--iwr6843-ball-detector follow` with
+      `--iwr6843-follow-lead-bins 0`, then `2`, 15 shots each. Lead 2 aims
+      the trigger two bins short of the ball, so it should fire a little
+      earlier. If it gains nothing here (and [openflight #388](https://github.com/open-flight/openflight/issues/388) does not need the time),
+      the lead and the separate aim bin can go. [Details](#self-trigger-tuning)
 - [ ] **22. Only if false triggers are left:** block 5 (SNR 1.5 vs 2.0);
       block 6 (ball SNR 2) only with block 2 or 3 on. No watched-bin change
       (block 4 dropped, same reason as block 1).
@@ -150,6 +186,11 @@ with its time.
       its time. Every fire here is a false one, and a capture that *must not*
       fire is what the replay tests are missing (none of the repo's
       recordings is a non-shot). [Details](#non-shots-on-purpose)
+- [ ] **22e. Empty room at R, `--debug`, kiosk settings (SNR 1):** 5 min
+      with nobody in the bay, then 5 min with you standing still at address
+      without a ball. Note the start times. Every fire is false and now
+      carries its record: the floor, the threshold and the strongest return
+      per bin, against the clutter map ([openflight #424](https://github.com/open-flight/openflight/issues/424)). [Details](#non-shots-on-purpose)
 - [ ] **22d. Distance sweep (only if there is time), `--debug`:** one short
       block each with the ball at 1.70, 2.00 and 2.30 m: 5 wedges, 5 7-irons,
       5 drivers. Re-tape and re-check the IWR range (step 7b) at each distance.
@@ -180,27 +221,29 @@ All day:
 - [ ] **28. Label the camera clips** in `camera_labels.csv` (shot, false,
       early, unclear, plus the impact frame), then run `latency`, `triage` and
       `compare`. [Details](#after-the-session)
+- [ ] **28b. Review every false fire in the dump viewer:** the **board fire**
+      chip (rule, floor, threshold, aim), the **Static scene** card, and the
+      board's club points on the range map. Label the non-shot dumps
+      (22c, 22e) with what moved. [Details](#after-the-session)
 - [ ] **29. Publish** the session as a release.
 
 ### Firmware and software work (not needed for the session)
 
-Mathijs wants to help develop the IWR self-trigger. None of this needs the
-studio, so it can run in parallel with steps 1-29. Proposed split below; see
-[Working with Mathijs](#working-with-mathijs).
+None of this needs the studio.
 
-- [ ] **30. IWR firmware 1.0.5**: (a) the ball-direction fit uses the real
-      mount heights, (b) it reports which search limit a "search limit"
-      failure hit (VLA 60° or -10°, HLA +45° or -45°), (c) a fire record: the
-      trigger's state saved with every fire, so false triggers can be replayed.
-      **Hugo: (a) and (b)**, on
-      [`feat/iwr-ball-fit-edge-and-heights`](https://github.com/HuggeK/openflight/tree/feat/iwr-ball-fit-edge-and-heights).
-      **Mathijs: (c)**, the fire record.
-      [Details](#firmware-105-mount-heights-search-limit-report-fire-record)
+- [x] **30. IWR firmware 1.0.5** (real mount heights, which search limit
+      the fit hit, the fire record) and **1.0.6** (the aim in the fire
+      record, the follow lead). [Details](#firmware-106-the-aim-and-the-fire-record)
 - [ ] **31. Tune the self-trigger offline** on labelled dumps (Nov 1, Robin's
-      Nov 21-25, the next session). **Mathijs.**
-      [Details](#improving-the-self-trigger-with-the-data-we-have)
+      Nov 21-25, Max's and Mathijs's December range sessions, the next
+      session). [Details](#improving-the-self-trigger-with-the-data-we-have)
+- [ ] **32. Open issues the next session feeds:** [openflight #424](https://github.com/open-flight/openflight/issues/424) floor model, [openflight #425](https://github.com/open-flight/openflight/issues/425)
+      no-ball verdict, [openflight #426](https://github.com/open-flight/openflight/issues/426) waggles, [openflight #427](https://github.com/open-flight/openflight/issues/427) near misses, [openflight #428](https://github.com/open-flight/openflight/issues/428) detector CPU,
+      [openflight #429](https://github.com/open-flight/openflight/issues/429) still-return tracks, [openflight #430](https://github.com/open-flight/openflight/issues/430) Adaptive16, [openflight #432](https://github.com/open-flight/openflight/issues/432) host bugs.
 
-### Working with Mathijs
+### Testing with Mathijs
+
+Mathijs tests the IWR firmware builds on his rig; the development stays here.
 
 - **Start from the replay.** [Trigger replay 2026-11-30](reports/trigger-replay-2026-11-30/README.md)
   has the 159 labelled dumps, the scripts and what was already tried. The
@@ -217,11 +260,10 @@ studio, so it can run in parallel with steps 1-29. Proposed split below; see
   can. It can be tested on the host through `firmware_replay` before
   flashing a board.
 - **What comes back to the session.** The best settings from 31 come back
-  as their own block in the next session. The "record loose" block gives him
+  as their own block in the next session. The "record loose" block gives
   dumps that include the shots a stricter setting would miss.
-- **Hardware.** 31 needs only a PC. 30c needs an IWR6843LEVM to flash and
-  check. If he has one, his own idle and waggle counts at SNR 1.5 and 3.0
-  are useful as a second rig.
+- **His rig as a second one.** Idle and waggle counts at SNR 1 and 3 on
+  firmware 1.0.6, with `--debug`, so each false fire keeps its record.
 - **Where the code goes.** Use a branch off `feat/iwr-self-trigger` in
   open-flight/openflight, as the working group agreed, so Cormac, Jamorro,
   Robin and Hugo see it. Bump the firmware version and quote the git hash
@@ -816,10 +858,26 @@ Export TrackMan through SwingSync again and run
 - Practice swings away from the radar's beam, to confirm they are the cause.
 - `--debug` UI request: show shot times (HH:MM:SS) in the history tab.
 
+## Firmware 1.0.6: the aim and the fire record
+
+**Done.** 1.0.5 shipped all three changes below. 1.0.6 adds where the trigger
+aimed to the fire record: `tee`, `ball` or `fallback`, the locked ball, the
+follow lead, and the time from the frame to `Triggered`. The kiosk on the
+PR 421 branch asks for 1.0.6.
+
+What to check on the first swing:
+
+| Where | What |
+| --- | --- |
+| Kiosk log | `[IWR6843] Firmware 1.0.6`; the trigger aim line at startup (`unmeasured` until a range correction is set) |
+| `triggerLog fire` | A `fireaim dest=... locked=... lead=... noticeus=...` line after the record |
+| Dump viewer | **board fire** chip, the board's club points (diamonds), the **mount** chip with your heights from the session log |
+| Setup banner | With the ball detector on: a warning if the locked ball is more than a bin off the tape |
+
 ## Firmware 1.0.5: mount heights, search-limit report, fire record
 
-Three changes, built and flashed together as 1.0.5: two to the board's
-ball-direction fit and one to the self-trigger.
+Kept for reference. Three changes, built and flashed together as 1.0.5: two
+to the board's ball-direction fit and one to the self-trigger.
 
 ### (a) Real mount heights
 
@@ -960,9 +1018,15 @@ range. Block 22c gives the replay its first captures that must not fire.
   and write down every motion in order. Most of them should leave **no** dump;
   each one that does is labelled `false` with its motion.
 - Afterwards these dumps go into the repo's replay manifest as
-  `expect: fires: false` (openflight PR 5). Until the board records why it
-  fired (firmware 1.0.5, the fire record), many will not reproduce from cold:
-  keep them anyway.
+  `expect: fires: false` (openflight PR 5). On firmware 1.0.6 each one carries
+  its fire record, so the replay starts from the board's own floor instead of
+  cold, and the dump viewer shows why it fired.
+- **The empty room (22e)** answers a different question: how often the bay
+  alone fires at SNR 1 (about 6 a minute in an empty room, [openflight #424](https://github.com/open-flight/openflight/issues/424)), and in which
+  bins. The record's strongest return per bin, against the dump's clutter
+  map, shows whether a per-bin floor ([openflight #424](https://github.com/open-flight/openflight/issues/424)) would have held.
+- **Air swings** are what the no-ball verdict ([openflight #425](https://github.com/open-flight/openflight/issues/425)) must call practice
+  swings, without ever calling a real shot one. Note each with its time.
 
 ## Distance sweep
 
@@ -1019,12 +1083,25 @@ report).
       samples at the ADC rails and where they fall against the club and ball
       times; compare club and ball speed with TrackMan on the shots that clip.
       On 2026-05-01, 37 of 41 captures hit the rails.
-- [ ] **Board → `S!` → OPS delay:** from `gpio_j3_logger.sh 17` (the IWR's
-      fire edge) and `gpio_j3_logger.sh` (the OPS J3 output), per shot, against
-      the impact frame in the camera clip. Robin's logs showed 27-50 ms from
-      impact to `S!`.
+- [ ] **Board → `S!` → OPS delay ([openflight #388](https://github.com/open-flight/openflight/issues/388)):** from `gpio_j3_logger.sh 17`
+      (the IWR's fire edge) and `gpio_j3_logger.sh` (the OPS J3 output), per
+      shot, against the impact frame in the camera clip. The fire record's
+      notice time (frame to `Triggered`) splits the board's share. There is
+      no valid earlier figure: Robin's 27-50 ms was measured with the OPS
+      trigger on.
 - [ ] **Trigger timing from the tail:** grep the saved IWR tail for
       `impact fit` and list `refined-trigger` per shot, with the verdict.
+- [ ] **False fires in the dump viewer:** open each one. Read the board
+      fire chip (rule, floor, threshold, aim), the Static scene card (what
+      stood still, and the strongest return per bin) and the club points on
+      the range map. Label the non-shot dumps with what moved.
+- [ ] **Label more of the range sessions:** the ball and club points of
+      Max's (2026-12-03) and Mathijs's (2026-12-04) dumps, in annotate mode.
+      The labelled replay test has 34 swings; the no-ball verdict ([openflight #425](https://github.com/open-flight/openflight/issues/425)) and
+      the still-return fix ([openflight #429](https://github.com/open-flight/openflight/issues/429)) need more labelled real shots, and the
+      non-shots, to prove they lose none.
+- [ ] **Host issues to watch ([openflight #432](https://github.com/open-flight/openflight/issues/432)):** the trigger is logged as `sound`
+      even when the IWR fired; note the inclinometer's tilt per block.
 - [ ] **Setup notes** in the release README, as every shared capture needs:
       openflight commit and IWR firmware (from `build_info.sh`), cfg, OPS
       firmware and baud, trigger mode and flags, calibration file, tee, net,
