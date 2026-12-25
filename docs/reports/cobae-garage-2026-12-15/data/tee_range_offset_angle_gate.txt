@@ -1,0 +1,24 @@
+| Session | Tape (m) | Depth (m) | Tape bin | Kiosk trigger bin | Ball bin (median) | Ball - tape (bins) | Spread | Found | Offset (m) | Range bias in cal (m) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| iwr6843 | 1.702 | 0.006 | 36 | 38 | 41.2 | +5.2 | 38.8-43.1 | 7/17 | +0.222 | 0.066 |
+
+Conclusion: over 7 balls the radar puts the resting ball +0.222 m (+4.7 bins) past tape + array depth (10-90%: +0.115 to +0.281 m); per session medians +0.222 m.
+
+Per dump:
+  iwr6843                      iwr6843_20261215_171250_015_001.l3dump       none: no peak where a ball on the tee would be ratio  207.8
+  iwr6843                      iwr6843_20261215_171314_466_002.l3dump       none: no peak where a ball on the tee would be ratio  104.0
+  iwr6843                      iwr6843_20261215_171329_885_003.l3dump       none: no peak where a ball on the tee would be ratio  109.3
+  iwr6843                      iwr6843_20261215_171345_820_004.l3dump       none: no peak where a ball on the tee would be ratio   60.4
+  iwr6843                      iwr6843_20261215_171408_279_005.l3dump       rest-gone                                  ratio   17.0 bin  39.0 lat +0.16 m h +0.19 m
+  iwr6843                      iwr6843_20261215_171427_273_006.l3dump       none: no peak where a ball on the tee would be ratio   27.0
+  iwr6843                      iwr6843_20261215_171443_531_007.l3dump       none: no peak where a ball on the tee would be ratio  888.1
+  iwr6843                      iwr6843_20261215_171507_615_008.l3dump       rest-gone                                  ratio    4.7 bin  42.0 lat +0.09 m h +0.23 m
+  iwr6843                      iwr6843_20261215_171527_153_009.l3dump       rest-gone                                  ratio    7.3 bin  43.1 lat +0.15 m h +0.19 m
+  iwr6843                      iwr6843_20261215_171545_916_010.l3dump       rest-gone                                  ratio   22.2 bin  38.8 lat +0.19 m h +0.18 m
+  iwr6843                      iwr6843_20261215_171600_817_011.l3dump       none: no peak where a ball on the tee would be ratio   15.6
+  iwr6843                      iwr6843_20261215_171616_344_012.l3dump       rest-gone                                  ratio   21.4 bin  41.2 lat +0.20 m h +0.20 m
+  iwr6843                      iwr6843_20261215_171630_961_013.l3dump       none: no peak where a ball on the tee would be ratio   11.7
+  iwr6843                      iwr6843_20261215_171649_024_014.l3dump       rest-gone                                  ratio    4.0 bin  39.0 lat +0.11 m h +0.22 m
+  iwr6843                      iwr6843_20261215_171703_589_015.l3dump       rest-gone                                  ratio    4.8 bin  41.7 lat +0.23 m h +0.18 m
+  iwr6843                      iwr6843_20261215_171744_058_016.l3dump       none: no peak where a ball on the tee would be ratio    8.1
+  iwr6843                      iwr6843_20261215_171841_992_017.l3dump       none: no peak where a ball on the tee would be ratio   28.1

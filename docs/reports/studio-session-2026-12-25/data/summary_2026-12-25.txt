@@ -1,0 +1,129 @@
+TrackMan shots: 81; OpenFlight shots: 67; rejected triggers: 42
+Clock: TrackMan (UTC) minus Pi (CET, taken as UTC+1) = +446.2 s, from 62 shots within 2 s
+Paired: 62 shots, plus 10 TrackMan shots whose trigger was rejected; TrackMan shots with no trigger: 9; OpenFlight shots with no TrackMan shot: 5
+
+== session_20261225_141657_studio.jsonl  club 7 Iron  tee 1.8 m  triggerCfg 41 1.0 1
+  OpenFlight shots 0, paired with TrackMan 0, rejected triggers on a TrackMan shot 2, other rejected 0
+
+== session_20261225_141924_studio.jsonl  club 7 Iron  tee 1.8 m  triggerCfg 41 3.0 1
+  OpenFlight shots 1, paired with TrackMan 1, rejected triggers on a TrackMan shot 0, other rejected 0
+  OPS ball speed within 10% of TrackMan: 1 of 1; error on those (mph): n=1 median -0.2 sd 0.0 mean|err| 0.2
+  OPS club speed error on those (mph): n=1 median -4.4 sd 0.0 mean|err| 4.4
+  OPS club speed within 5 mph: 1 of 1
+  Pi LCMF vertical launch shown on 1 of 1; error (deg): n=1 median -3.9 sd 0.0 mean|err| 3.9; within 2 deg 0, over 5 deg 0
+  Board vertical launch usable on 0 of 1; error (deg): n=0
+  Board ball speed usable on 1 of 1; error (mph): n=1 median -2.9 sd 0.0 mean|err| 2.9
+  Board ball speed reported on 1, within 10% of TrackMan on 1
+  Outward line found on 1 of 1, within 10% of TrackMan's ball speed on 1; error on those (mph): n=1 median -2.9 sd 0.0 mean|err| 2.9
+  Board said no ball on 0 of 1 TrackMan shots; fired on the leave rule on 0
+  Board verdict: valid 0, partial 1, invalid 0
+  Spin error (rpm): n=1 median +5246.6 sd 0.0 mean|err| 5246.6
+  Trigger timing: on_time 1, early 0, backswing 0
+
+== session_20261225_142828_studio.jsonl  club 7 Iron  tee 1.8 m  triggerCfg 41 3.0 1
+  OpenFlight shots 15, paired with TrackMan 15, rejected triggers on a TrackMan shot 3, other rejected 0
+  OPS ball speed within 10% of TrackMan: 13 of 15; error on those (mph): n=13 median -0.2 sd 0.6 mean|err| 0.6
+  OPS club speed error on those (mph): n=13 median -6.6 sd 2.4 mean|err| 7.3
+  OPS club speed within 5 mph: 2 of 13
+  Pi LCMF vertical launch shown on 9 of 15; error (deg): n=9 median -5.5 sd 1.8 mean|err| 5.6; within 2 deg 0, over 5 deg 7
+  Board vertical launch usable on 1 of 15; error (deg): n=1 median -10.6 sd 0.0 mean|err| 10.6
+  Board ball speed usable on 7 of 15; error (mph): n=7 median -1.6 sd 33.2 mean|err| 15.3
+  Board ball speed reported on 10, within 10% of TrackMan on 9
+  Outward line found on 8 of 15, within 10% of TrackMan's ball speed on 7; error on those (mph): n=7 median -2.9 sd 2.4 mean|err| 3.7
+  Board said no ball on 6 of 15 TrackMan shots; fired on the leave rule on 3
+  Board verdict: valid 0, partial 10, invalid 5
+  Spin error (rpm): n=13 median +478.4 sd 2859.5 mean|err| 2438.7
+  Trigger timing: on_time 9, early 4, backswing 2
+
+== session_20261225_142828_studio.jsonl  club Driver  tee 1.8 m  triggerCfg 41 3.0 1
+  OpenFlight shots 9, paired with TrackMan 9, rejected triggers on a TrackMan shot 0, other rejected 0
+  OPS ball speed within 10% of TrackMan: 4 of 9; error on those (mph): n=4 median +1.5 sd 0.2 mean|err| 1.4
+  OPS club speed error on those (mph): n=4 median -32.3 sd 10.6 mean|err| 26.9
+  OPS club speed within 5 mph: 0 of 4
+  Pi LCMF vertical launch shown on 1 of 9; error (deg): n=1 median +9.0 sd 0.0 mean|err| 9.0; within 2 deg 0, over 5 deg 1
+  Board vertical launch usable on 0 of 9; error (deg): n=0
+  Board ball speed usable on 1 of 9; error (mph): n=1 median -1.2 sd 0.0 mean|err| 1.2
+  Board ball speed reported on 3, within 10% of TrackMan on 1
+  Outward line found on 4 of 9, within 10% of TrackMan's ball speed on 1; error on those (mph): n=1 median -1.2 sd 0.0 mean|err| 1.2
+  Board said no ball on 3 of 9 TrackMan shots; fired on the leave rule on 3
+  Board verdict: valid 0, partial 4, invalid 5
+  Spin error (rpm): n=4 median +6750.6 sd 1377.4 mean|err| 6916.9
+  Trigger timing: on_time 6, early 0, backswing 3
+
+== session_20261225_142828_studio.jsonl  club driver  tee 1.8 m  triggerCfg 41 3.0 1
+  OpenFlight shots 1, paired with TrackMan 0, rejected triggers on a TrackMan shot 0, other rejected 0
+
+== session_20261225_142828_studio.jsonl  club Sand Wedge  tee 1.8 m  triggerCfg 41 3.0 1
+  OpenFlight shots 14, paired with TrackMan 14, rejected triggers on a TrackMan shot 4, other rejected 0
+  OPS ball speed within 10% of TrackMan: 12 of 14; error on those (mph): n=12 median -0.2 sd 1.0 mean|err| 0.8
+  OPS club speed error on those (mph): n=12 median +5.6 sd 2.5 mean|err| 5.1
+  OPS club speed within 5 mph: 6 of 12
+  Pi LCMF vertical launch shown on 6 of 14; error (deg): n=6 median +1.5 sd 4.2 mean|err| 3.4; within 2 deg 2, over 5 deg 1
+  Board vertical launch usable on 0 of 14; error (deg): n=0
+  Board ball speed usable on 4 of 14; error (mph): n=4 median -4.0 sd 17.0 mean|err| 13.7
+  Board ball speed reported on 7, within 10% of TrackMan on 6
+  Outward line found on 1 of 14, within 10% of TrackMan's ball speed on 1; error on those (mph): n=1 median -4.7 sd 0.0 mean|err| 4.7
+  Board said no ball on 8 of 14 TrackMan shots; fired on the leave rule on 6
+  Board verdict: valid 0, partial 7, invalid 7
+  Spin error (rpm): n=12 median +26.2 sd 2718.4 mean|err| 1944.3
+  Trigger timing: on_time 6, early 6, backswing 2
+
+== session_20261225_145010_studio.jsonl  club Sand Wedge  tee 2.0 m  triggerCfg 45 3.0 1
+  OpenFlight shots 1, paired with TrackMan 1, rejected triggers on a TrackMan shot 0, other rejected 0
+  OPS ball speed within 10% of TrackMan: 0 of 1; error on those (mph): n=0
+  OPS club speed error on those (mph): n=0
+  OPS club speed within 5 mph: 0 of 0
+  Pi LCMF vertical launch shown on 1 of 1; error (deg): n=1 median +13.1 sd 0.0 mean|err| 13.1; within 2 deg 0, over 5 deg 1
+  Board vertical launch usable on 0 of 1; error (deg): n=0
+  Board ball speed usable on 0 of 1; error (mph): n=0
+  Board ball speed reported on 0, within 10% of TrackMan on 0
+  Outward line found on 1 of 1, within 10% of TrackMan's ball speed on 0; error on those (mph): n=0
+  Board said no ball on 0 of 1 TrackMan shots; fired on the leave rule on 0
+  Board verdict: valid 0, partial 1, invalid 0
+  Spin error (rpm): n=0
+  Trigger timing: on_time 1, early 0, backswing 0
+
+== session_20261225_145010_studio.jsonl  club Driver  tee 2.0 m  triggerCfg 45 3.0 1
+  OpenFlight shots 11, paired with TrackMan 11, rejected triggers on a TrackMan shot 1, other rejected 0
+  OPS ball speed within 10% of TrackMan: 7 of 11; error on those (mph): n=7 median +0.9 sd 0.3 mean|err| 0.9
+  OPS club speed error on those (mph): n=7 median -29.7 sd 10.5 mean|err| 29.0
+  OPS club speed within 5 mph: 0 of 7
+  Pi LCMF vertical launch shown on 6 of 11; error (deg): n=6 median +13.0 sd 13.6 mean|err| 15.6; within 2 deg 0, over 5 deg 4
+  Board vertical launch usable on 0 of 11; error (deg): n=0
+  Board ball speed usable on 2 of 11; error (mph): n=2 median -96.8 sd 0.9 mean|err| 96.8
+  Board ball speed reported on 5, within 10% of TrackMan on 0
+  Outward line found on 4 of 11, within 10% of TrackMan's ball speed on 0; error on those (mph): n=0
+  Board said no ball on 5 of 11 TrackMan shots; fired on the leave rule on 3
+  Board verdict: valid 0, partial 5, invalid 6
+  Spin error (rpm): n=7 median +7536.1 sd 1812.5 mean|err| 7202.4
+  Trigger timing: on_time 7, early 3, backswing 1
+
+== session_20261225_145840_studio.jsonl  club Driver  tee 2.0 m  triggerCfg 45 2.0 1
+  OpenFlight shots 11, paired with TrackMan 11, rejected triggers on a TrackMan shot 0, other rejected 0
+  OPS ball speed within 10% of TrackMan: 4 of 11; error on those (mph): n=4 median +1.8 sd 1.4 mean|err| 2.5
+  OPS club speed error on those (mph): n=4 median -12.7 sd 8.4 mean|err| 15.0
+  OPS club speed within 5 mph: 0 of 4
+  Pi LCMF vertical launch shown on 3 of 11; error (deg): n=3 median +16.3 sd 3.5 mean|err| 18.0; within 2 deg 0, over 5 deg 3
+  Board vertical launch usable on 0 of 11; error (deg): n=0
+  Board ball speed usable on 1 of 11; error (mph): n=1 median -1.5 sd 0.0 mean|err| 1.5
+  Board ball speed reported on 4, within 10% of TrackMan on 3
+  Outward line found on 1 of 11, within 10% of TrackMan's ball speed on 1; error on those (mph): n=1 median -2.3 sd 0.0 mean|err| 2.3
+  Board said no ball on 5 of 11 TrackMan shots; fired on the leave rule on 1
+  Board verdict: valid 0, partial 8, invalid 3
+  Spin error (rpm): n=4 median -928.8 sd 5697.3 mean|err| 4446.5
+  Trigger timing: on_time 8, early 3, backswing 0
+
+== session_20261225_145840_studio.jsonl  club driver  tee 2.0 m  triggerCfg 45 2.0 1
+  OpenFlight shots 4, paired with TrackMan 0, rejected triggers on a TrackMan shot 0, other rejected 0
+
+Trigger timing against TrackMan's shot time, all paired shots:
+  on_time: 38 shots, -11 to +20 ms early (median -0); OPS ball speed within 10% on 29; board said no ball on 3; Pi angle shown on 26; leave-rule fires 1
+    OPS buffer, impact after the trigger on 28 of them: -21 to +29 ms (median +2)
+  early: 16 shots, +23 to +69 ms early (median +41); OPS ball speed within 10% on 12; board said no ball on 16; Pi angle shown on 1; leave-rule fires 11
+    OPS buffer, impact after the trigger on 11 of them: +25 to +51 ms (median +40)
+  backswing: 8 shots, +767 to +919 ms early (median +822); OPS ball speed within 10% on 0; board said no ball on 8; Pi angle shown on 0; leave-rule fires 4
+    OPS buffer, impact after the trigger on 1 of them: +37 to +37 ms (median +37)
+
+TrackMan shots with no OpenFlight trigger (Pi clock): #1 14:17:55 7 Iron, #6 14:30:02 7 Iron, #28 14:41:15 Driver, #34 14:43:33 Driver, #46 14:46:38 Sand Wedge, #54 14:49:08 Sand Wedge, #55 14:49:53 Sand Wedge, #67 14:56:44 Driver, #79 15:07:21 Driver
+
+OpenFlight shots with no TrackMan shot: 142828#25 14:43:18 36 mph, 145840#3 15:03:05 77 mph, 145840#5 15:03:33 72 mph, 145840#7 15:04:53 75 mph, 145840#9 15:05:35 79 mph
