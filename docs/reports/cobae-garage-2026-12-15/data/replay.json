@@ -1,0 +1,6211 @@
+[
+ {
+  "dump": "iwr6843_20261215_171250_015_001.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "end",
+   "fire_frame": 8,
+   "impact_ms": 14.0,
+   "floor": 141852.765625,
+   "threshold": 425558.3125,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 5,
+     "range_bin": 32.938446044921875,
+     "radial_velocity_mps": 0.0,
+     "energy": 82836904.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 34.07708740234375,
+     "radial_velocity_mps": 26.686904907226562,
+     "energy": 98610920.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.104270935058594,
+     "radial_velocity_mps": 25.38075828552246,
+     "energy": 99156480.0
+    }
+   ],
+   "points_held": 3,
+   "track_why": "coasted",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     12935551.0
+    ],
+    [
+     27,
+     12438952.0
+    ],
+    [
+     28,
+     8252116.0
+    ],
+    [
+     29,
+     4998479.0
+    ],
+    [
+     30,
+     6394306.0
+    ],
+    [
+     31,
+     7558919.5
+    ],
+    [
+     32,
+     6386305.0
+    ],
+    [
+     33,
+     9058185.0
+    ],
+    [
+     34,
+     11078988.0
+    ],
+    [
+     35,
+     13114237.0
+    ],
+    [
+     36,
+     7526384.0
+    ],
+    [
+     37,
+     5939617.0
+    ],
+    [
+     38,
+     10772676.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=end offsetms=-2.00 t=12000 pending=1 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=15 impact=17314 source=range origin=1.69,0.00,0.28 club=3 post=8 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=lost count=4 origin=43.00 bin=57.29 impact=12000 acq=1 slow=0 fast=0 lost=9 rec=0",
+   "club_points": 5,
+   "ball_points": 4,
+   "club_speed_mps": 25.380836486816406,
+   "launch": null,
+   "live_launch": null,
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 12.710000038146973,
+    "why": "few",
+    "points": 3,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 17313.732421875,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": 5313.732421875,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 3,
+      "time_us": 17313.732421875,
+      "sigma_us": 533.1459350585938,
+      "speed_mps": 25.38075828552246
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "speed_bounds",
+      "points": 4,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 104.65640258789062
+     }
+    }
+   },
+   "trigger_summary": "trig frames=35220 floor=136144.5 thr=408433.4 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 12.710000038146973,
+   "first_frame": 17,
+   "start_bin": 43,
+   "bins_per_frame": 3.0266666412353516,
+   "points": 7
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=end offsetms=-2.00 t=12000 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 5,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=end offsetms=-2.00 t=12000 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 5,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=end offsetms=-2.00 t=12000 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 5,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.03 t=15033 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171314_466_002.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 19.872,
+   "floor": 149912.6875,
+   "threshold": 449738.0625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 5,
+     "range_bin": 33.2446174621582,
+     "radial_velocity_mps": 0.0,
+     "energy": 49832816.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 33.787540435791016,
+     "radial_velocity_mps": 12.724756240844727,
+     "energy": 49215580.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.25063705444336,
+     "radial_velocity_mps": 23.508041381835938,
+     "energy": 22108860.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.067420959472656,
+     "radial_velocity_mps": 21.325706481933594,
+     "energy": 33863572.0
+    }
+   ],
+   "points_held": 4,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     16441713.0
+    ],
+    [
+     27,
+     5799146.5
+    ],
+    [
+     28,
+     4566670.0
+    ],
+    [
+     29,
+     7608135.5
+    ],
+    [
+     30,
+     4997387.5
+    ],
+    [
+     31,
+     7119377.5
+    ],
+    [
+     32,
+     4986492.0
+    ],
+    [
+     33,
+     7770683.5
+    ],
+    [
+     34,
+     5638880.0
+    ],
+    [
+     35,
+     2732747.0
+    ],
+    [
+     36,
+     5903168.0
+    ],
+    [
+     37,
+     2639011.75
+    ],
+    [
+     38,
+     909229.6875
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.87 t=17872 pending=1 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=17 impact=16606 source=range origin=1.69,0.00,0.28 club=4 post=10 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=lost count=4 origin=43.00 bin=59.20 impact=17872 acq=2 slow=0 fast=1 lost=7 rec=0",
+   "club_points": 7,
+   "ball_points": 5,
+   "club_speed_mps": 23.276966094970703,
+   "launch": {
+    "points": 3,
+    "speed_mps": 72.73636627197266,
+    "radial_speed_mps": 70.78108978271484,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 0.47987276315689087,
+    "confidence": 0.0,
+    "velocity": [
+     70.78108978271484,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 2,
+    "angle_rms_deg": 0.0,
+    "angle_why": "few_angles",
+    "angle_edges": [],
+    "doppler_points": 4
+   },
+   "live_launch": {
+    "points": 3,
+    "speed_mps": 72.73636627197266,
+    "radial_speed_mps": 70.78108978271484,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 0.47987276315689087,
+    "confidence": 0.0,
+    "velocity": [
+     70.78108978271484,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 2,
+    "angle_rms_deg": 0.0,
+    "angle_why": "few_angles",
+    "angle_edges": [],
+    "doppler_points": 4
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 12.039999961853027,
+    "why": "few",
+    "points": 5,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "consistent",
+    "impact_us": 16606.359375,
+    "spread_us": 4398.31640625,
+    "refined_minus_trigger_us": -1265.640625,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 17871.9609375,
+      "sigma_us": 865.3895874023438,
+      "speed_mps": 23.27695655822754
+     },
+     "club_out": {
+      "why": "few_points",
+      "points": 1,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 13473.64453125,
+      "sigma_us": 1361.5177001953125,
+      "speed_mps": 82.50869750976562
+     }
+    }
+   },
+   "trigger_summary": "trig frames=43798 floor=142294.6 thr=426883.8 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 12.039999961853027,
+   "first_frame": 14,
+   "start_bin": 44,
+   "bins_per_frame": 2.2266666889190674,
+   "points": 10
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.87 t=17872 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 5,
+    "launch_speed_mps": 72.73636627197266,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.87 t=17872 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 5,
+    "launch_speed_mps": 72.73636627197266,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.87 t=17872 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 5,
+    "launch_speed_mps": 72.73636627197266,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.87 t=17872 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 5,
+    "launch_speed_mps": 72.73636627197266,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171329_885_003.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 19.748,
+   "floor": 142622.546875,
+   "threshold": 427867.625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 5,
+     "range_bin": 33.17942810058594,
+     "radial_velocity_mps": 0.0,
+     "energy": 50877836.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 34.18362808227539,
+     "radial_velocity_mps": 23.53593635559082,
+     "energy": 80691616.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.023963928222656,
+     "radial_velocity_mps": 21.61565399169922,
+     "energy": 69560816.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.209747314453125,
+     "radial_velocity_mps": 24.703725814819336,
+     "energy": 30992180.0
+    }
+   ],
+   "points_held": 4,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     49959596.0
+    ],
+    [
+     27,
+     35193536.0
+    ],
+    [
+     28,
+     13614909.0
+    ],
+    [
+     29,
+     6966173.0
+    ],
+    [
+     30,
+     3895986.75
+    ],
+    [
+     31,
+     7112425.5
+    ],
+    [
+     32,
+     6679831.0
+    ],
+    [
+     33,
+     5786304.0
+    ],
+    [
+     34,
+     9069133.0
+    ],
+    [
+     35,
+     7005401.5
+    ],
+    [
+     36,
+     4529813.5
+    ],
+    [
+     37,
+     2898590.75
+    ],
+    [
+     38,
+     1352987.375
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.75 t=17748 pending=1 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=17 impact=17748 source=range origin=1.69,0.00,0.28 club=4 post=10 transitions=7",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=lost count=6 origin=43.00 bin=58.51 impact=17748 acq=1 slow=0 fast=0 lost=7 rec=0",
+   "club_points": 6,
+   "ball_points": 6,
+   "club_speed_mps": 23.27647590637207,
+   "launch": {
+    "points": 3,
+    "speed_mps": 55.28106689453125,
+    "radial_speed_mps": 53.087284088134766,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 0.5811264514923096,
+    "confidence": 0.0,
+    "velocity": [
+     53.087284088134766,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 3,
+    "angle_rms_deg": 0.0,
+    "angle_why": "few_angles",
+    "angle_edges": [],
+    "doppler_points": 6
+   },
+   "live_launch": {
+    "points": 3,
+    "speed_mps": 55.28106689453125,
+    "radial_speed_mps": 53.087284088134766,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 0.5811264514923096,
+    "confidence": 0.0,
+    "velocity": [
+     53.087284088134766,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 3,
+    "angle_rms_deg": 0.0,
+    "angle_why": "few_angles",
+    "angle_edges": [],
+    "doppler_points": 6
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 17.280000686645508,
+    "why": "few",
+    "points": 3,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "inconsistent",
+    "impact_us": 17747.978515625,
+    "spread_us": 6560.826171875,
+    "refined_minus_trigger_us": -0.021484375,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 17747.978515625,
+      "sigma_us": 581.3446044921875,
+      "speed_mps": 23.276466369628906
+     },
+     "club_out": {
+      "why": "few_points",
+      "points": 1,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 11187.15234375,
+      "sigma_us": 1547.1041259765625,
+      "speed_mps": 67.12165069580078
+     }
+    }
+   },
+   "trigger_summary": "trig frames=47858 floor=130894.1 thr=392682.4 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 17.280000686645508,
+   "first_frame": 17,
+   "start_bin": 44,
+   "bins_per_frame": 2.626666784286499,
+   "points": 7
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.75 t=17748 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 6,
+    "launch_speed_mps": 55.28106689453125,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.75 t=17748 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 6,
+    "launch_speed_mps": 55.28106689453125,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.75 t=17748 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 6,
+    "launch_speed_mps": 55.28106689453125,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.75 t=17748 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 6,
+    "launch_speed_mps": 55.28106689453125,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171345_820_004.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 16.848,
+   "floor": 130837.3203125,
+   "threshold": 392511.96875,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 6,
+     "range_bin": 35.88410186767578,
+     "radial_velocity_mps": 0.0,
+     "energy": 45691228.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 36.595096588134766,
+     "radial_velocity_mps": 16.663938522338867,
+     "energy": 55224596.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 37.681640625,
+     "radial_velocity_mps": 21.06490707397461,
+     "energy": 33360448.0
+    }
+   ],
+   "points_held": 3,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     29374490.0
+    ],
+    [
+     27,
+     44439076.0
+    ],
+    [
+     28,
+     10142745.0
+    ],
+    [
+     29,
+     4885742.0
+    ],
+    [
+     30,
+     5941031.0
+    ],
+    [
+     31,
+     4886754.0
+    ],
+    [
+     32,
+     4209192.0
+    ],
+    [
+     33,
+     5953455.0
+    ],
+    [
+     34,
+     3548938.25
+    ],
+    [
+     35,
+     5999917.0
+    ],
+    [
+     36,
+     9406152.0
+    ],
+    [
+     37,
+     7540151.0
+    ],
+    [
+     38,
+     5918689.5
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.85 t=14849 pending=0 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=idle start=45.62 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=14849 source=range origin=1.69,0.00,0.28 club=3 post=15 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=confirmed count=2 origin=43.00 bin=62.04 impact=14849 acq=2 slow=0 fast=0 lost=0 rec=0",
+   "club_points": 6,
+   "ball_points": 11,
+   "club_speed_mps": 21.057464599609375,
+   "launch": null,
+   "live_launch": null,
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 10.770000457763672,
+    "why": "few",
+    "points": 4,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 14849.18359375,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": 0.18359375,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 3,
+      "time_us": 14849.18359375,
+      "sigma_us": 642.604248046875,
+      "speed_mps": 21.057514190673828
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "few_points",
+      "points": 1,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     }
+    }
+   },
+   "trigger_summary": "trig frames=52167 floor=122719.6 thr=368158.7 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 10.770000457763672,
+   "first_frame": 17,
+   "start_bin": 46,
+   "bins_per_frame": 2.2266666889190674,
+   "points": 7
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.85 t=14849 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 11,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.85 t=14849 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 11,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.85 t=14849 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 11,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.85 t=14849 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 11,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171408_279_005.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 17.541,
+   "floor": 152889.328125,
+   "threshold": 458668.0,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 2,
+     "range_bin": 28.99900245666504,
+     "radial_velocity_mps": 0.0,
+     "energy": 59498452.0
+    },
+    {
+     "dump_frame": 3,
+     "range_bin": 29.806875228881836,
+     "radial_velocity_mps": 9.46725845336914,
+     "energy": 49616072.0
+    },
+    {
+     "dump_frame": 4,
+     "range_bin": 31.13642692565918,
+     "radial_velocity_mps": 20.314311981201172,
+     "energy": 126344344.0
+    },
+    {
+     "dump_frame": 5,
+     "range_bin": 31.99576759338379,
+     "radial_velocity_mps": 20.227554321289062,
+     "energy": 258351344.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 33.056480407714844,
+     "radial_velocity_mps": 22.544004440307617,
+     "energy": 117585784.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.21154022216797,
+     "radial_velocity_mps": 36.526607513427734,
+     "energy": 923844416.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.77054977416992,
+     "radial_velocity_mps": 36.5329475402832,
+     "energy": 367031616.0
+    }
+   ],
+   "points_held": 8,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     26659038.0
+    ],
+    [
+     27,
+     29661380.0
+    ],
+    [
+     28,
+     15290121.0
+    ],
+    [
+     29,
+     9763368.0
+    ],
+    [
+     30,
+     7827724.0
+    ],
+    [
+     31,
+     19423070.0
+    ],
+    [
+     32,
+     32359852.0
+    ],
+    [
+     33,
+     25581690.0
+    ],
+    [
+     34,
+     55433960.0
+    ],
+    [
+     35,
+     146383776.0
+    ],
+    [
+     36,
+     98747888.0
+    ],
+    [
+     37,
+     59002952.0
+    ],
+    [
+     38,
+     18361334.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.54 t=15541 pending=5 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=slow start=44.24 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=14830 source=range origin=1.69,0.00,0.28 club=8 post=15 transitions=6",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=10 origin=43.00 bin=67.87 impact=15541 acq=4 slow=0 fast=0 lost=0 rec=0",
+   "club_points": 8,
+   "ball_points": 14,
+   "club_speed_mps": 28.22714614868164,
+   "launch": {
+    "points": 6,
+    "speed_mps": 46.59273147583008,
+    "radial_speed_mps": 45.115753173828125,
+    "hla_deg": null,
+    "vla_deg": 15.360000905544183,
+    "residual_m": 1.2330198287963867,
+    "confidence": 0.0,
+    "velocity": [
+     44.928462982177734,
+     0.0,
+     12.341623306274414
+    ],
+    "angles_accepted": 10,
+    "angle_rms_deg": 6.444137913500344,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 10
+   },
+   "live_launch": {
+    "points": 6,
+    "speed_mps": 46.59273147583008,
+    "radial_speed_mps": 45.115753173828125,
+    "hla_deg": null,
+    "vla_deg": 15.360000905544183,
+    "residual_m": 1.2330198287963867,
+    "confidence": 0.0,
+    "velocity": [
+     44.928462982177734,
+     0.0,
+     12.341623306274414
+    ],
+    "angles_accepted": 10,
+    "angle_rms_deg": 6.444137913500344,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 10
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 10.520000457763672,
+    "why": "live",
+    "points": 14,
+    "coherent": 11,
+    "speed_mps": 45.84678649902344,
+    "offset_mps": -1.9291701316833496,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "consistent",
+    "impact_us": 14830.2431640625,
+    "spread_us": 1457.9326171875,
+    "refined_minus_trigger_us": -710.7568359375,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 15540.7197265625,
+      "sigma_us": 439.6977233886719,
+      "speed_mps": 38.62359619140625
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 14082.787109375,
+      "sigma_us": 450.996337890625,
+      "speed_mps": 43.2252197265625
+     }
+    }
+   },
+   "trigger_summary": "trig frames=59742 floor=153871.6 thr=461614.9 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 10.520000457763672,
+   "first_frame": 9,
+   "start_bin": 40,
+   "bins_per_frame": 2.0266666412353516,
+   "points": 15
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.54 t=15541 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 14,
+    "launch_speed_mps": 46.59273147583008,
+    "launch_vla_deg": 15.360000905544183
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.54 t=15541 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 14,
+    "launch_speed_mps": 46.59273147583008,
+    "launch_vla_deg": 15.360000905544183
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.54 t=15541 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 14,
+    "launch_speed_mps": 46.59273147583008,
+    "launch_vla_deg": 15.360000905544183
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.54 t=15541 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 14,
+    "launch_speed_mps": 46.59273147583008,
+    "launch_vla_deg": 15.360000905544183
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171427_273_006.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "leave",
+   "cause": "none",
+   "fire_frame": 8,
+   "impact_ms": 8.281,
+   "floor": 169810.90625,
+   "threshold": 509432.71875,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 8,
+     "range_bin": 28.912214279174805,
+     "radial_velocity_mps": 0.0,
+     "energy": 60300808.0
+    }
+   ],
+   "points_held": 4,
+   "track_why": "acquired",
+   "leave_fired": true,
+   "max_stat": [
+    [
+     26,
+     115330.453125
+    ],
+    [
+     27,
+     1300065.5
+    ],
+    [
+     28,
+     6462240.5
+    ],
+    [
+     29,
+     11129831.0
+    ],
+    [
+     30,
+     5126492.0
+    ],
+    [
+     31,
+     259770.234375
+    ],
+    [
+     32,
+     138885.078125
+    ],
+    [
+     33,
+     137549.5625
+    ],
+    [
+     34,
+     173478.578125
+    ],
+    [
+     35,
+     167086.0
+    ],
+    [
+     36,
+     479656.09375
+    ],
+    [
+     37,
+     731712.5
+    ],
+    [
+     38,
+     344275.5
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 19,
+   "range_frame": null,
+   "leave_frame": 19,
+   "impact_status": "impact fired=0 why=nodelivery cause=none offsetms=0.00 t=0 pending=0 passed=0 fired_n=0 armed=0",
+   "leave_status": "leave fired=1 why=fired start=43.97 speed=30.74 t=27665 fired_n=1",
+   "shot_status": "shot state=result since=23 impact=27665 source=range origin=1.69,0.00,0.28 club=2 post=4 transitions=11",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=lost count=2 origin=41.00 bin=45.28 impact=27665 acq=0 slow=0 fast=0 lost=1 rec=0",
+   "club_points": 6,
+   "ball_points": 2,
+   "club_speed_mps": 0.0,
+   "launch": null,
+   "live_launch": null,
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 5.820000171661377,
+    "why": "few",
+    "points": 3,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "none",
+    "impact_us": null,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": null,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "few_points",
+      "points": 2,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "few_points",
+      "points": 2,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     }
+    }
+   },
+   "trigger_summary": "trig frames=65585 floor=471300.0 thr=1413900.0 traced=14"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 5.820000171661377,
+   "first_frame": 16,
+   "start_bin": 41,
+   "bins_per_frame": 2.626666784286499,
+   "points": 8
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 19,
+    "range_frame": null,
+    "leave_frame": 19,
+    "impact_status": "impact fired=0 why=nodelivery cause=none offsetms=0.00 t=0 pending=0 passed=0 fired_n=0 armed=0",
+    "club_points": 7,
+    "ball_points": 2,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 19,
+    "range_frame": null,
+    "leave_frame": 19,
+    "impact_status": "impact fired=0 why=nodelivery cause=none offsetms=0.00 t=0 pending=0 passed=0 fired_n=0 armed=0",
+    "club_points": 6,
+    "ball_points": 2,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 19,
+    "range_frame": null,
+    "leave_frame": 19,
+    "impact_status": "impact fired=0 why=nodelivery cause=none offsetms=0.00 t=0 pending=0 passed=0 fired_n=0 armed=0",
+    "club_points": 6,
+    "ball_points": 2,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 19,
+    "range_frame": null,
+    "leave_frame": 19,
+    "impact_status": "impact fired=0 why=nodelivery cause=none offsetms=0.00 t=0 pending=0 passed=0 fired_n=0 armed=0",
+    "club_points": 6,
+    "ball_points": 2,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171443_531_007.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 17.521,
+   "floor": 128749.75,
+   "threshold": 386249.25,
+   "snr": 3.0,
+   "band": [
+    37.0,
+    42.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 6,
+     "range_bin": 33.175846099853516,
+     "radial_velocity_mps": 0.0,
+     "energy": 6748576.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.14962387084961,
+     "radial_velocity_mps": 46.260414123535156,
+     "energy": 20846788.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.609127044677734,
+     "radial_velocity_mps": 40.233760833740234,
+     "energy": 6668332.0
+    }
+   ],
+   "points_held": 3,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     233894.125
+    ],
+    [
+     27,
+     223845.4375
+    ],
+    [
+     28,
+     347089.0
+    ],
+    [
+     29,
+     296995.46875
+    ],
+    [
+     30,
+     334778.6875
+    ],
+    [
+     31,
+     550816.875
+    ],
+    [
+     32,
+     883644.0
+    ],
+    [
+     33,
+     1058921.375
+    ],
+    [
+     34,
+     1766203.875
+    ],
+    [
+     35,
+     2961709.5
+    ],
+    [
+     36,
+     3754781.5
+    ],
+    [
+     37,
+     5871584.5
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.52 t=15521 pending=0 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=idle start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=16 impact=15521 source=range origin=1.69,0.00,0.28 club=3 post=9 transitions=7",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=lost count=2 origin=42.00 bin=49.76 impact=15521 acq=3 slow=0 fast=0 lost=8 rec=0",
+   "club_points": 4,
+   "ball_points": 4,
+   "club_speed_mps": 40.2318229675293,
+   "launch": null,
+   "live_launch": null,
+   "ball_line": {
+    "no_ball": true,
+    "score_db": 0.6899999976158142,
+    "why": "none",
+    "points": 0,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 15520.84375,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": -0.15625,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 3,
+      "time_us": 15520.8427734375,
+      "sigma_us": 336.3426513671875,
+      "speed_mps": 40.23173522949219
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "few_points",
+      "points": 2,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     }
+    }
+   },
+   "trigger_summary": "trig frames=70046 floor=128219.0 thr=384656.9 traced=8"
+  },
+  "outward": {
+   "no_ball": true,
+   "found": true,
+   "score_db": 0.6899999976158142,
+   "first_frame": 12,
+   "start_bin": 41,
+   "bins_per_frame": 2.626666784286499,
+   "points": 12
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.52 t=15521 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 5,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.52 t=15521 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 5,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.52 t=15521 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 4,
+    "ball_points": 4,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": null,
+    "range_frame": null,
+    "leave_frame": null,
+    "impact_status": "impact fired=0 why=nodelivery cause=none offsetms=0.00 t=0 pending=0 passed=0 fired_n=0 armed=0",
+    "club_points": 2,
+    "ball_points": 0,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171507_615_008.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 16.862,
+   "floor": 139457.1875,
+   "threshold": 418371.5625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 3,
+     "range_bin": 30.4499568939209,
+     "radial_velocity_mps": 0.0,
+     "energy": 47412176.0
+    },
+    {
+     "dump_frame": 4,
+     "range_bin": 31.445093154907227,
+     "radial_velocity_mps": 23.323505401611328,
+     "energy": 212547680.0
+    },
+    {
+     "dump_frame": 5,
+     "range_bin": 32.43067932128906,
+     "radial_velocity_mps": 23.211589813232422,
+     "energy": 75611976.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 34.132713317871094,
+     "radial_velocity_mps": 31.551504135131836,
+     "energy": 79810496.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.20497512817383,
+     "radial_velocity_mps": 28.341320037841797,
+     "energy": 35211068.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 37.54773712158203,
+     "radial_velocity_mps": 41.624900817871094,
+     "energy": 92431656.0
+    }
+   ],
+   "points_held": 6,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     12008756.0
+    ],
+    [
+     27,
+     14498322.0
+    ],
+    [
+     28,
+     16892648.0
+    ],
+    [
+     29,
+     12166280.0
+    ],
+    [
+     30,
+     8983681.0
+    ],
+    [
+     31,
+     37707100.0
+    ],
+    [
+     32,
+     33786164.0
+    ],
+    [
+     33,
+     8697978.0
+    ],
+    [
+     34,
+     15088020.0
+    ],
+    [
+     35,
+     8091145.5
+    ],
+    [
+     36,
+     6724576.0
+    ],
+    [
+     37,
+     13511602.0
+    ],
+    [
+     38,
+     16195185.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.86 t=14862 pending=5 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=slow start=44.43 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=14711 source=range origin=1.69,0.00,0.28 club=8 post=15 transitions=6",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=11 origin=43.00 bin=70.79 impact=14862 acq=2 slow=1 fast=0 lost=0 rec=0",
+   "club_points": 8,
+   "ball_points": 13,
+   "club_speed_mps": 29.533458709716797,
+   "launch": {
+    "points": 6,
+    "speed_mps": 48.964149475097656,
+    "radial_speed_mps": 49.77729797363281,
+    "hla_deg": null,
+    "vla_deg": 17.592000858372213,
+    "residual_m": 0.2177945375442505,
+    "confidence": 0.0,
+    "velocity": [
+     46.67423629760742,
+     0.0,
+     14.798768997192383
+    ],
+    "angles_accepted": 11,
+    "angle_rms_deg": 7.852465290635852,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 11
+   },
+   "live_launch": {
+    "points": 6,
+    "speed_mps": 48.964149475097656,
+    "radial_speed_mps": 49.77729797363281,
+    "hla_deg": null,
+    "vla_deg": 17.592000858372213,
+    "residual_m": 0.2177945375442505,
+    "confidence": 0.0,
+    "velocity": [
+     46.67423629760742,
+     0.0,
+     14.798768997192383
+    ],
+    "angles_accepted": 11,
+    "angle_rms_deg": 7.852465290635852,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 11
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 11.90999984741211,
+    "why": "incoherent",
+    "points": 7,
+    "coherent": 4,
+    "speed_mps": 84.10646057128906,
+    "offset_mps": 4.774502754211426,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "consistent",
+    "impact_us": 14710.8994140625,
+    "spread_us": 614.7177734375,
+    "refined_minus_trigger_us": -151.1005859375,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 14861.5810546875,
+      "sigma_us": 457.2003173828125,
+      "speed_mps": 38.49201583862305
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 14246.86328125,
+      "sigma_us": 802.3277587890625,
+      "speed_mps": 47.98564147949219
+     }
+    }
+   },
+   "trigger_summary": "trig frames=78441 floor=136140.8 thr=408422.3 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 11.90999984741211,
+   "first_frame": 15,
+   "start_bin": 45,
+   "bins_per_frame": 3.426666736602783,
+   "points": 9
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.86 t=14862 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 48.964149475097656,
+    "launch_vla_deg": 17.592000858372213
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.86 t=14862 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 48.964149475097656,
+    "launch_vla_deg": 17.592000858372213
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.86 t=14862 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 48.964149475097656,
+    "launch_vla_deg": 17.592000858372213
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=0.86 t=14862 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 48.964149475097656,
+    "launch_vla_deg": 17.592000858372213
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171527_153_009.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 19.224,
+   "floor": 149205.5,
+   "threshold": 447616.5,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 4,
+     "range_bin": 29.763402938842773,
+     "radial_velocity_mps": 0.0,
+     "energy": 75249488.0
+    },
+    {
+     "dump_frame": 5,
+     "range_bin": 30.936864852905273,
+     "radial_velocity_mps": 27.50301170349121,
+     "energy": 321775264.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 32.452552795410156,
+     "radial_velocity_mps": 31.513473510742188,
+     "energy": 146732448.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 34.14500045776367,
+     "radial_velocity_mps": 35.59010696411133,
+     "energy": 334360864.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 35.461448669433594,
+     "radial_velocity_mps": 33.22218322753906,
+     "energy": 295298432.0
+    }
+   ],
+   "points_held": 5,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     1824342.5
+    ],
+    [
+     27,
+     12188556.0
+    ],
+    [
+     28,
+     29435438.0
+    ],
+    [
+     29,
+     24588368.0
+    ],
+    [
+     30,
+     21055018.0
+    ],
+    [
+     31,
+     47198212.0
+    ],
+    [
+     32,
+     19937350.0
+    ],
+    [
+     33,
+     18807774.0
+    ],
+    [
+     34,
+     45177228.0
+    ],
+    [
+     35,
+     66803752.0
+    ],
+    [
+     36,
+     60746260.0
+    ],
+    [
+     37,
+     20630076.0
+    ],
+    [
+     38,
+     912256.6875
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.22 t=17224 pending=2 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=17224 source=range origin=1.69,0.00,0.28 club=5 post=15 transitions=7",
+   "ball_status": "balltrack armed=1 confirmed=0 done=0 why=stalled count=0 origin=43.00 bin=0.00 impact=17224 acq=1 slow=0 fast=0 lost=0 rec=0",
+   "club_points": 7,
+   "ball_points": 12,
+   "club_speed_mps": 34.22871017456055,
+   "launch": null,
+   "live_launch": null,
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 11.09000015258789,
+    "why": "incoherent",
+    "points": 6,
+    "coherent": 0,
+    "speed_mps": 61.531288146972656,
+    "offset_mps": -6.475389003753662,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 17224.25390625,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": 0.25390625,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 17224.25390625,
+      "sigma_us": 378.1886291503906,
+      "speed_mps": 35.780155181884766
+     },
+     "club_out": {
+      "why": "few_points",
+      "points": 1,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "uncertain",
+      "points": 4,
+      "time_us": 377.4231872558594,
+      "sigma_us": 4739.72119140625,
+      "speed_mps": 33.06840515136719
+     }
+    }
+   },
+   "trigger_summary": "trig frames=84544 floor=154791.5 thr=464374.6 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 11.09000015258789,
+   "first_frame": 15,
+   "start_bin": 45,
+   "bins_per_frame": 3.0266666412353516,
+   "points": 9
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 8,
+    "range_frame": 8,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.21 t=17213 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 12,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 8,
+    "range_frame": 8,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.21 t=17213 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 12,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.22 t=17224 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 12,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.22 t=17224 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 12,
+    "launch_speed_mps": null,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171545_916_010.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 18.84,
+   "floor": 148152.140625,
+   "threshold": 444456.4375,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 5,
+     "range_bin": 31.1417293548584,
+     "radial_velocity_mps": 0.0,
+     "energy": 344999008.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 32.319488525390625,
+     "radial_velocity_mps": 27.603729248046875,
+     "energy": 91951352.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 34.02958679199219,
+     "radial_velocity_mps": 33.842079162597656,
+     "energy": 286064096.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 35.88639450073242,
+     "radial_velocity_mps": 38.680503845214844,
+     "energy": 66177204.0
+    }
+   ],
+   "points_held": 4,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     369458.71875
+    ],
+    [
+     27,
+     2359892.75
+    ],
+    [
+     28,
+     5916196.5
+    ],
+    [
+     29,
+     10401535.0
+    ],
+    [
+     30,
+     14886463.0
+    ],
+    [
+     31,
+     55032276.0
+    ],
+    [
+     32,
+     26522000.0
+    ],
+    [
+     33,
+     15451763.0
+    ],
+    [
+     34,
+     39824560.0
+    ],
+    [
+     35,
+     17175898.0
+    ],
+    [
+     36,
+     13149465.0
+    ],
+    [
+     37,
+     3688326.25
+    ],
+    [
+     38,
+     2859805.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.84 t=16840 pending=1 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=slow start=44.30 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=16840 source=range origin=1.69,0.00,0.28 club=4 post=15 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=7 origin=43.00 bin=67.83 impact=16840 acq=1 slow=0 fast=0 lost=0 rec=0",
+   "club_points": 6,
+   "ball_points": 10,
+   "club_speed_mps": 37.369041442871094,
+   "launch": {
+    "points": 6,
+    "speed_mps": 27.047094345092773,
+    "radial_speed_mps": 21.029067993164062,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.4180794954299927,
+    "confidence": 0.0,
+    "velocity": [
+     21.029067993164062,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 4,
+    "angle_rms_deg": 21.670755896724756,
+    "angle_why": "scatter",
+    "angle_edges": [],
+    "doppler_points": 7
+   },
+   "live_launch": {
+    "points": 6,
+    "speed_mps": 27.047094345092773,
+    "radial_speed_mps": 21.029067993164062,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.4180794954299927,
+    "confidence": 0.0,
+    "velocity": [
+     21.029067993164062,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 4,
+    "angle_rms_deg": 21.670755896724756,
+    "angle_why": "scatter",
+    "angle_edges": [],
+    "doppler_points": 7
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 11.729999542236328,
+    "why": "offset",
+    "points": 9,
+    "coherent": 9,
+    "speed_mps": 46.17299270629883,
+    "offset_mps": -6.80199670791626,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 16840.03125,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": 0.03125,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 16840.03125,
+      "sigma_us": 434.47442626953125,
+      "speed_mps": 37.36896896362305
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "uncertain",
+      "points": 4,
+      "time_us": -5426.2138671875,
+      "sigma_us": 8423.33984375,
+      "speed_mps": 29.051546096801758
+     }
+    }
+   },
+   "trigger_summary": "trig frames=90270 floor=148999.2 thr=446997.6 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 11.729999542236328,
+   "first_frame": 11,
+   "start_bin": 40,
+   "bins_per_frame": 2.426666736602783,
+   "points": 13
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.84 t=16840 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 10,
+    "launch_speed_mps": 27.047094345092773,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.84 t=16840 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 10,
+    "launch_speed_mps": 27.047094345092773,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.84 t=16840 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 10,
+    "launch_speed_mps": 27.047094345092773,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.84 t=16840 pending=1 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 10,
+    "launch_speed_mps": 27.047094345092773,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171600_817_011.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 19.349,
+   "floor": 153701.21875,
+   "threshold": 461103.65625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 6,
+     "range_bin": 33.34346389770508,
+     "radial_velocity_mps": 0.0,
+     "energy": 281854560.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 33.79270553588867,
+     "radial_velocity_mps": 10.52910041809082,
+     "energy": 140628528.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.041351318359375,
+     "radial_velocity_mps": 31.615867614746094,
+     "energy": 18231324.0
+    }
+   ],
+   "points_held": 3,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     165046.828125
+    ],
+    [
+     27,
+     172754.84375
+    ],
+    [
+     28,
+     172195.640625
+    ],
+    [
+     29,
+     175673.609375
+    ],
+    [
+     30,
+     175725.375
+    ],
+    [
+     31,
+     876964.625
+    ],
+    [
+     32,
+     9157721.0
+    ],
+    [
+     33,
+     53276364.0
+    ],
+    [
+     34,
+     38424408.0
+    ],
+    [
+     35,
+     6983249.0
+    ],
+    [
+     36,
+     4611388.0
+    ],
+    [
+     37,
+     2771930.75
+    ],
+    [
+     38,
+     1391258.25
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.35 t=17349 pending=2 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=slow start=44.29 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=17513 source=range origin=1.69,0.00,0.28 club=3 post=15 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=9 origin=43.00 bin=65.65 impact=17349 acq=4 slow=1 fast=1 lost=0 rec=0",
+   "club_points": 7,
+   "ball_points": 12,
+   "club_speed_mps": 31.616012573242188,
+   "launch": {
+    "points": 5,
+    "speed_mps": 44.014034271240234,
+    "radial_speed_mps": 49.044158935546875,
+    "hla_deg": null,
+    "vla_deg": 20.3200023185374,
+    "residual_m": 1.2220102548599243,
+    "confidence": 0.0,
+    "velocity": [
+     41.274940490722656,
+     0.0,
+     15.284448623657227
+    ],
+    "angles_accepted": 8,
+    "angle_rms_deg": 7.798540947138601,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 9
+   },
+   "live_launch": {
+    "points": 5,
+    "speed_mps": 44.014034271240234,
+    "radial_speed_mps": 49.044158935546875,
+    "hla_deg": null,
+    "vla_deg": 20.3200023185374,
+    "residual_m": 1.2220102548599243,
+    "confidence": 0.0,
+    "velocity": [
+     41.274940490722656,
+     0.0,
+     15.284448623657227
+    ],
+    "angles_accepted": 8,
+    "angle_rms_deg": 7.798540947138601,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 9
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 12.550000190734863,
+    "why": "incoherent",
+    "points": 6,
+    "coherent": 3,
+    "speed_mps": 79.88034057617188,
+    "offset_mps": -4.915259838104248,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "consistent",
+    "impact_us": 17513.060546875,
+    "spread_us": 219.478515625,
+    "refined_minus_trigger_us": 164.060546875,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 3,
+      "time_us": 17348.623046875,
+      "sigma_us": 2153.476318359375,
+      "speed_mps": 31.6158504486084
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 17568.1015625,
+      "sigma_us": 1245.9097900390625,
+      "speed_mps": 46.9360466003418
+     }
+    }
+   },
+   "trigger_summary": "trig frames=94053 floor=154080.5 thr=462241.4 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 12.550000190734863,
+   "first_frame": 17,
+   "start_bin": 44,
+   "bins_per_frame": 3.826666831970215,
+   "points": 7
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.09 t=17091 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 5,
+    "ball_points": 12,
+    "launch_speed_mps": 44.014034271240234,
+    "launch_vla_deg": 20.3200023185374
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.35 t=17349 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 12,
+    "launch_speed_mps": 44.014034271240234,
+    "launch_vla_deg": 20.3200023185374
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.35 t=17349 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 12,
+    "launch_speed_mps": 44.014034271240234,
+    "launch_vla_deg": 20.3200023185374
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.35 t=17349 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 12,
+    "launch_speed_mps": 44.014034271240234,
+    "launch_vla_deg": 20.3200023185374
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171616_344_012.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 17.483,
+   "floor": 146036.875,
+   "threshold": 438110.625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 5,
+     "range_bin": 33.05918502807617,
+     "radial_velocity_mps": 0.0,
+     "energy": 100222896.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 34.01619338989258,
+     "radial_velocity_mps": 22.429882049560547,
+     "energy": 202335440.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.02020263671875,
+     "radial_velocity_mps": 22.980674743652344,
+     "energy": 40846308.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 37.380470275878906,
+     "radial_velocity_mps": 39.149723052978516,
+     "energy": 16297678.0
+    }
+   ],
+   "points_held": 4,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     13714883.0
+    ],
+    [
+     27,
+     7473946.5
+    ],
+    [
+     28,
+     8107306.0
+    ],
+    [
+     29,
+     9533413.0
+    ],
+    [
+     30,
+     16285432.0
+    ],
+    [
+     31,
+     19369478.0
+    ],
+    [
+     32,
+     15974158.0
+    ],
+    [
+     33,
+     25472824.0
+    ],
+    [
+     34,
+     27770818.0
+    ],
+    [
+     35,
+     16662367.0
+    ],
+    [
+     36,
+     5895913.0
+    ],
+    [
+     37,
+     12149917.0
+    ],
+    [
+     38,
+     20997594.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.48 t=15483 pending=2 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=15483 source=range origin=1.69,0.00,0.28 club=4 post=15 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=tracked count=5 origin=43.00 bin=64.51 impact=15483 acq=4 slow=0 fast=1 lost=1 rec=0",
+   "club_points": 7,
+   "ball_points": 11,
+   "club_speed_mps": 32.73727035522461,
+   "launch": {
+    "points": 5,
+    "speed_mps": 45.18976593017578,
+    "radial_speed_mps": 42.92870330810547,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 0.018565574660897255,
+    "confidence": 0.7193043828010559,
+    "velocity": [
+     42.92870330810547,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 5,
+    "angle_rms_deg": 12.905837097130439,
+    "angle_why": "uncertain",
+    "angle_edges": [],
+    "doppler_points": 5
+   },
+   "live_launch": {
+    "points": 5,
+    "speed_mps": 9.990744590759277,
+    "radial_speed_mps": 10.910650253295898,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.0505746603012085,
+    "confidence": 0.0,
+    "velocity": [
+     10.910650253295898,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 4,
+    "angle_rms_deg": 10.05828598214887,
+    "angle_why": "uncertain",
+    "angle_edges": [],
+    "doppler_points": 6
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 12.90999984741211,
+    "why": "adopt",
+    "points": 7,
+    "coherent": 5,
+    "speed_mps": 45.18976593017578,
+    "offset_mps": 2.2609236240386963,
+    "adopted": true
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 15483.12890625,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": 0.12890625,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 15483.1279296875,
+      "sigma_us": 862.2921142578125,
+      "speed_mps": 32.73719024658203
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "uncertain",
+      "points": 4,
+      "time_us": 13445.1318359375,
+      "sigma_us": 3509.38916015625,
+      "speed_mps": 43.832862854003906
+     }
+    }
+   },
+   "trigger_summary": "trig frames=98152 floor=142250.3 thr=426751.0 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 12.90999984741211,
+   "first_frame": 13,
+   "start_bin": 46,
+   "bins_per_frame": 2.426666736602783,
+   "points": 11
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.48 t=15483 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 9,
+    "launch_speed_mps": 9.990744590759277,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.48 t=15483 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 9,
+    "launch_speed_mps": 9.990744590759277,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.48 t=15483 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 9,
+    "launch_speed_mps": 9.990744590759277,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.48 t=15483 pending=2 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 9,
+    "launch_speed_mps": 9.990744590759277,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171630_961_013.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 17.505,
+   "floor": 147486.09375,
+   "threshold": 442458.28125,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 6,
+     "range_bin": 34.49424362182617,
+     "radial_velocity_mps": 0.0,
+     "energy": 215496176.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 35.036800384521484,
+     "radial_velocity_mps": 12.71617317199707,
+     "energy": 42378044.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 37.243038177490234,
+     "radial_velocity_mps": 32.212432861328125,
+     "energy": 38418328.0
+    }
+   ],
+   "points_held": 3,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     7649082.5
+    ],
+    [
+     27,
+     19288484.0
+    ],
+    [
+     28,
+     19015362.0
+    ],
+    [
+     29,
+     9602433.0
+    ],
+    [
+     30,
+     10143332.0
+    ],
+    [
+     31,
+     19381972.0
+    ],
+    [
+     32,
+     27917892.0
+    ],
+    [
+     33,
+     20502140.0
+    ],
+    [
+     34,
+     26032110.0
+    ],
+    [
+     35,
+     25858368.0
+    ],
+    [
+     36,
+     4771457.5
+    ],
+    [
+     37,
+     6830150.5
+    ],
+    [
+     38,
+     6033338.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.51 t=15505 pending=0 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=slow start=44.41 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=15505 source=range origin=1.69,0.00,0.28 club=3 post=15 transitions=11",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=6 origin=43.00 bin=69.11 impact=15505 acq=2 slow=0 fast=0 lost=0 rec=0",
+   "club_points": 6,
+   "ball_points": 13,
+   "club_speed_mps": 32.212467193603516,
+   "launch": {
+    "points": 5,
+    "speed_mps": 26.032684326171875,
+    "radial_speed_mps": 17.427518844604492,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.8357534408569336,
+    "confidence": 0.0,
+    "velocity": [
+     17.427518844604492,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 6,
+    "angle_rms_deg": 17.695245997866127,
+    "angle_why": "grid_edge",
+    "angle_edges": [
+     "hla_max"
+    ],
+    "doppler_points": 6
+   },
+   "live_launch": {
+    "points": 5,
+    "speed_mps": 26.032684326171875,
+    "radial_speed_mps": 17.427518844604492,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.8357534408569336,
+    "confidence": 0.0,
+    "velocity": [
+     17.427518844604492,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 6,
+    "angle_rms_deg": 17.695245997866127,
+    "angle_why": "grid_edge",
+    "angle_edges": [
+     "hla_max"
+    ],
+    "doppler_points": 6
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 9.869999885559082,
+    "why": "incoherent",
+    "points": 6,
+    "coherent": 0,
+    "speed_mps": 59.47434616088867,
+    "offset_mps": -4.570476055145264,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "inconsistent",
+    "impact_us": 15505.0146484375,
+    "spread_us": 16199.1103515625,
+    "refined_minus_trigger_us": 0.0146484375,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 3,
+      "time_us": 15505.0146484375,
+      "sigma_us": 1351.181884765625,
+      "speed_mps": 32.212432861328125
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": -694.0953979492188,
+      "sigma_us": 2626.177001953125,
+      "speed_mps": 34.673240661621094
+     }
+    }
+   },
+   "trigger_summary": "trig frames=101796 floor=145559.1 thr=436677.3 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 9.869999885559082,
+   "first_frame": 14,
+   "start_bin": 46,
+   "bins_per_frame": 2.8266665935516357,
+   "points": 10
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 8,
+    "range_frame": 8,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=-0.10 t=15896 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 7,
+    "ball_points": 12,
+    "launch_speed_mps": 26.032684326171875,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.51 t=15505 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 13,
+    "launch_speed_mps": 26.032684326171875,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.51 t=15505 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 13,
+    "launch_speed_mps": 26.032684326171875,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=1.51 t=15505 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 13,
+    "launch_speed_mps": 26.032684326171875,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171649_024_014.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 18.482,
+   "floor": 151799.9375,
+   "threshold": 455399.8125,
+   "snr": 3.0,
+   "band": [
+    37.0,
+    42.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 2,
+     "range_bin": 28.500965118408203,
+     "radial_velocity_mps": 0.0,
+     "energy": 55437096.0
+    },
+    {
+     "dump_frame": 3,
+     "range_bin": 29.871299743652344,
+     "radial_velocity_mps": 16.058609008789062,
+     "energy": 62389628.0
+    },
+    {
+     "dump_frame": 4,
+     "range_bin": 30.707597732543945,
+     "radial_velocity_mps": 17.829669952392578,
+     "energy": 119610424.0
+    },
+    {
+     "dump_frame": 5,
+     "range_bin": 31.909088134765625,
+     "radial_velocity_mps": 22.994800567626953,
+     "energy": 58421604.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 33.15409469604492,
+     "radial_velocity_mps": 26.08732032775879,
+     "energy": 256463120.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 34.480464935302734,
+     "radial_velocity_mps": 28.587060928344727,
+     "energy": 29129164.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.36061096191406,
+     "radial_velocity_mps": 36.32648849487305,
+     "energy": 12186288.0
+    }
+   ],
+   "points_held": 8,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     13309941.0
+    ],
+    [
+     27,
+     9577352.0
+    ],
+    [
+     28,
+     8667307.0
+    ],
+    [
+     29,
+     8682819.0
+    ],
+    [
+     30,
+     13594252.0
+    ],
+    [
+     31,
+     16526867.0
+    ],
+    [
+     32,
+     10875007.0
+    ],
+    [
+     33,
+     42624352.0
+    ],
+    [
+     34,
+     20698500.0
+    ],
+    [
+     35,
+     7998964.5
+    ],
+    [
+     36,
+     6990591.5
+    ],
+    [
+     37,
+     2010913.875
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.48 t=16482 pending=5 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=slow start=43.75 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=28177 source=range origin=1.69,0.00,0.28 club=8 post=15 transitions=6",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=8 origin=42.00 bin=66.25 impact=16482 acq=6 slow=0 fast=3 lost=0 rec=0",
+   "club_points": 8,
+   "ball_points": 13,
+   "club_speed_mps": 28.802173614501953,
+   "launch": {
+    "points": 5,
+    "speed_mps": 81.60221099853516,
+    "radial_speed_mps": 86.78195190429688,
+    "hla_deg": null,
+    "vla_deg": 5.936000867555369,
+    "residual_m": 0.4835256338119507,
+    "confidence": 0.0,
+    "velocity": [
+     81.16466522216797,
+     0.0,
+     8.439098358154297
+    ],
+    "angles_accepted": 5,
+    "angle_rms_deg": 11.466704286177704,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 8
+   },
+   "live_launch": {
+    "points": 5,
+    "speed_mps": 81.60221099853516,
+    "radial_speed_mps": 86.78195190429688,
+    "hla_deg": null,
+    "vla_deg": 5.936000867555369,
+    "residual_m": 0.4835256338119507,
+    "confidence": 0.0,
+    "velocity": [
+     81.16466522216797,
+     0.0,
+     8.439098358154297
+    ],
+    "angles_accepted": 5,
+    "angle_rms_deg": 11.466704286177704,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 8
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 12.375,
+    "why": "offset",
+    "points": 6,
+    "coherent": 4,
+    "speed_mps": 42.523258209228516,
+    "offset_mps": -6.053836822509766,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "inconsistent",
+    "impact_us": 28177.31640625,
+    "spread_us": 11695.46484375,
+    "refined_minus_trigger_us": 11695.31640625,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 16481.8515625,
+      "sigma_us": 426.7984619140625,
+      "speed_mps": 34.408451080322266
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 28177.31640625,
+      "sigma_us": 175.28109741210938,
+      "speed_mps": 77.19969940185547
+     }
+    }
+   },
+   "trigger_summary": "trig frames=107166 floor=147029.4 thr=441088.2 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 12.375,
+   "first_frame": 14,
+   "start_bin": 46,
+   "bins_per_frame": 2.426666736602783,
+   "points": 10
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.48 t=16482 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 81.60221099853516,
+    "launch_vla_deg": 5.936000867555369
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.48 t=16482 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 81.60221099853516,
+    "launch_vla_deg": 5.936000867555369
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.48 t=16482 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 81.60221099853516,
+    "launch_vla_deg": 5.936000867555369
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.48 t=16482 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 13,
+    "launch_speed_mps": 81.60221099853516,
+    "launch_vla_deg": 5.936000867555369
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171703_589_015.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 17.058,
+   "floor": 143557.21875,
+   "threshold": 430671.65625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 2,
+     "range_bin": 29.51149559020996,
+     "radial_velocity_mps": 0.0,
+     "energy": 12753302.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 33.942081451416016,
+     "radial_velocity_mps": 0.0,
+     "energy": 116168664.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 36.42375183105469,
+     "radial_velocity_mps": 29.082073211669922,
+     "energy": 17463998.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 37.39650344848633,
+     "radial_velocity_mps": 25.94046974182129,
+     "energy": 19429736.0
+    }
+   ],
+   "points_held": 6,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     3011945.5
+    ],
+    [
+     27,
+     3967539.0
+    ],
+    [
+     28,
+     4846522.0
+    ],
+    [
+     29,
+     3646869.25
+    ],
+    [
+     30,
+     9575685.0
+    ],
+    [
+     31,
+     17143614.0
+    ],
+    [
+     32,
+     10277570.0
+    ],
+    [
+     33,
+     13738917.0
+    ],
+    [
+     34,
+     21382828.0
+    ],
+    [
+     35,
+     8959800.0
+    ],
+    [
+     36,
+     2493311.5
+    ],
+    [
+     37,
+     4848180.0
+    ],
+    [
+     38,
+     4015626.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 6,
+   "range_frame": 6,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.07 t=14072 pending=0 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=21 impact=14222 source=range origin=1.69,0.00,0.28 club=3 post=15 transitions=9",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=11 origin=43.00 bin=68.87 impact=14072 acq=3 slow=0 fast=1 lost=0 rec=0",
+   "club_points": 6,
+   "ball_points": 14,
+   "club_speed_mps": 41.139305114746094,
+   "launch": {
+    "points": 6,
+    "speed_mps": 45.67961120605469,
+    "radial_speed_mps": 45.77058792114258,
+    "hla_deg": null,
+    "vla_deg": 20.072001564868824,
+    "residual_m": 1.1076382398605347,
+    "confidence": 0.0,
+    "velocity": [
+     42.905128479003906,
+     0.0,
+     15.677276611328125
+    ],
+    "angles_accepted": 10,
+    "angle_rms_deg": 9.273272704045441,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 11
+   },
+   "live_launch": {
+    "points": 6,
+    "speed_mps": 45.67961120605469,
+    "radial_speed_mps": 45.77058792114258,
+    "hla_deg": null,
+    "vla_deg": 20.072001564868824,
+    "residual_m": 1.1076382398605347,
+    "confidence": 0.0,
+    "velocity": [
+     42.905128479003906,
+     0.0,
+     15.677276611328125
+    ],
+    "angles_accepted": 10,
+    "angle_rms_deg": 9.273272704045441,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 11
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 12.630000114440918,
+    "why": "live",
+    "points": 9,
+    "coherent": 7,
+    "speed_mps": 44.839717864990234,
+    "offset_mps": 0.02204059436917305,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "consistent",
+    "impact_us": 14222.3828125,
+    "spread_us": 569.015625,
+    "refined_minus_trigger_us": 150.3828125,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 3,
+      "time_us": 14071.9013671875,
+      "sigma_us": 1048.2061767578125,
+      "speed_mps": 41.139305114746094
+     },
+     "club_out": {
+      "why": "few_points",
+      "points": 1,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 14640.9169921875,
+      "sigma_us": 1748.1182861328125,
+      "speed_mps": 47.221614837646484
+     }
+    }
+   },
+   "trigger_summary": "trig frames=110785 floor=142836.3 thr=428509.0 traced=7"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 12.630000114440918,
+   "first_frame": 13,
+   "start_bin": 46,
+   "bins_per_frame": 2.426666736602783,
+   "points": 11
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 6,
+    "range_frame": 6,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.07 t=14072 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 14,
+    "launch_speed_mps": 45.67961120605469,
+    "launch_vla_deg": 20.072001564868824
+   },
+   "2.0": {
+    "fired_frame": 6,
+    "range_frame": 6,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.07 t=14072 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 14,
+    "launch_speed_mps": 45.67961120605469,
+    "launch_vla_deg": 20.072001564868824
+   },
+   "3.0": {
+    "fired_frame": 6,
+    "range_frame": 6,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.07 t=14072 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 14,
+    "launch_speed_mps": 45.67961120605469,
+    "launch_vla_deg": 20.072001564868824
+   },
+   "6.0": {
+    "fired_frame": 6,
+    "range_frame": 6,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.07 t=14072 pending=0 passed=0 fired_n=1 armed=1",
+    "club_points": 6,
+    "ball_points": 14,
+    "launch_speed_mps": 45.67961120605469,
+    "launch_vla_deg": 20.072001564868824
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171744_058_016.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 18.586,
+   "floor": 166372.859375,
+   "threshold": 499118.5625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 1,
+     "range_bin": 27.672067642211914,
+     "radial_velocity_mps": 0.0,
+     "energy": 53820512.0
+    },
+    {
+     "dump_frame": 2,
+     "range_bin": 28.570518493652344,
+     "radial_velocity_mps": 10.52872085571289,
+     "energy": 118039856.0
+    },
+    {
+     "dump_frame": 3,
+     "range_bin": 29.65437126159668,
+     "radial_velocity_mps": 17.96575927734375,
+     "energy": 56753076.0
+    },
+    {
+     "dump_frame": 4,
+     "range_bin": 30.83734130859375,
+     "radial_velocity_mps": 22.845809936523438,
+     "energy": 40545992.0
+    },
+    {
+     "dump_frame": 5,
+     "range_bin": 31.612916946411133,
+     "radial_velocity_mps": 20.511682510375977,
+     "energy": 360483872.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 33.13911819458008,
+     "radial_velocity_mps": 28.141008377075195,
+     "energy": 178934448.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 34.16380310058594,
+     "radial_velocity_mps": 26.078529357910156,
+     "energy": 178802608.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.28372573852539,
+     "radial_velocity_mps": 37.88210678100586,
+     "energy": 66168736.0
+    }
+   ],
+   "points_held": 10,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     31752750.0
+    ],
+    [
+     27,
+     31913716.0
+    ],
+    [
+     28,
+     21795456.0
+    ],
+    [
+     29,
+     21946176.0
+    ],
+    [
+     30,
+     8935592.0
+    ],
+    [
+     31,
+     33330592.0
+    ],
+    [
+     32,
+     36804688.0
+    ],
+    [
+     33,
+     21853286.0
+    ],
+    [
+     34,
+     32275264.0
+    ],
+    [
+     35,
+     15362143.0
+    ],
+    [
+     36,
+     9606100.0
+    ],
+    [
+     37,
+     6629104.0
+    ],
+    [
+     38,
+     1613104.625
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.59 t=16586 pending=5 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=16586 source=range origin=1.69,0.00,0.28 club=8 post=15 transitions=6",
+   "ball_status": "balltrack armed=1 confirmed=1 done=1 why=lost count=5 origin=43.00 bin=48.57 impact=16586 acq=5 slow=0 fast=2 lost=1 rec=0",
+   "club_points": 8,
+   "ball_points": 9,
+   "club_speed_mps": 27.75609588623047,
+   "launch": {
+    "points": 4,
+    "speed_mps": 13.8400239944458,
+    "radial_speed_mps": 12.186633110046387,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.1327497959136963,
+    "confidence": 0.0,
+    "velocity": [
+     12.186633110046387,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 4,
+    "angle_rms_deg": 18.312338221451146,
+    "angle_why": "grid_edge",
+    "angle_edges": [
+     "hla_max"
+    ],
+    "doppler_points": 5
+   },
+   "live_launch": {
+    "points": 4,
+    "speed_mps": 13.8400239944458,
+    "radial_speed_mps": 12.186633110046387,
+    "hla_deg": null,
+    "vla_deg": null,
+    "residual_m": 1.1327497959136963,
+    "confidence": 0.0,
+    "velocity": [
+     12.186633110046387,
+     0.0,
+     0.0
+    ],
+    "angles_accepted": 4,
+    "angle_rms_deg": 18.312338221451146,
+    "angle_why": "grid_edge",
+    "angle_edges": [
+     "hla_max"
+    ],
+    "doppler_points": 5
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 8.420000076293945,
+    "why": "few",
+    "points": 4,
+    "coherent": 0,
+    "speed_mps": 0.0,
+    "offset_mps": 0.0,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "single_track",
+    "impact_us": 16586.32421875,
+    "spread_us": 0.0,
+    "refined_minus_trigger_us": 0.32421875,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 16586.32421875,
+      "sigma_us": 587.5780029296875,
+      "speed_mps": 35.24323272705078
+     },
+     "club_out": {
+      "why": "missing",
+      "points": 0,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "uncertain",
+      "points": 4,
+      "time_us": 15226.068359375,
+      "sigma_us": 4477.7353515625,
+      "speed_mps": 23.596715927124023
+     }
+    }
+   },
+   "trigger_summary": "trig frames=127347 floor=172392.8 thr=517178.3 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 8.420000076293945,
+   "first_frame": 17,
+   "start_bin": 46,
+   "bins_per_frame": 2.2266666889190674,
+   "points": 7
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.59 t=16586 pending=3 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 9,
+    "launch_speed_mps": 13.8400239944458,
+    "launch_vla_deg": null
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.59 t=16586 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 9,
+    "launch_speed_mps": 13.8400239944458,
+    "launch_vla_deg": null
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.59 t=16586 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 9,
+    "launch_speed_mps": 13.8400239944458,
+    "launch_vla_deg": null
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=2.59 t=16586 pending=5 passed=0 fired_n=1 armed=1",
+    "club_points": 8,
+    "ball_points": 9,
+    "launch_speed_mps": 13.8400239944458,
+    "launch_vla_deg": null
+   }
+  }
+ },
+ {
+  "dump": "iwr6843_20261215_171841_992_017.l3dump",
+  "n_frames": 24,
+  "frame_period_us": 2000,
+  "freeze_frame": 9,
+  "options": {
+   "tee_bin": 38,
+   "dest_bin": null,
+   "follow_lead_bins": 0,
+   "snr": 3.0,
+   "stat": "peak",
+   "subbin": "parabolic",
+   "post_from_frame": null,
+   "stop_at_fire": false,
+   "pitch_deg": 9.398249527281296,
+   "tee_range_m": 1.702,
+   "array_depth_m": 0.006,
+   "ball_hypotheses": null,
+   "band_bins": 6.0,
+   "ball_snr": 2.5,
+   "board_calibration": true,
+   "radar_height_m": 0.054,
+   "ball_height_m": 0.0445,
+   "zone_short_m": null,
+   "zone_past_m": null,
+   "zone_half_width_m": null,
+   "zone_lateral_m": null,
+   "zone_min_height_m": null,
+   "zone_max_height_m": null
+  },
+  "tee_bin": 38,
+  "board_fire": {
+   "source": "range",
+   "cause": "crossing",
+   "fire_frame": 8,
+   "impact_ms": 19.208,
+   "floor": 148680.359375,
+   "threshold": 446041.0625,
+   "snr": 3.0,
+   "band": [
+    38.0,
+    43.0
+   ],
+   "region": [
+    26,
+    41
+   ],
+   "points": [
+    {
+     "dump_frame": 2,
+     "range_bin": 28.647886276245117,
+     "radial_velocity_mps": 0.0,
+     "energy": 98831336.0
+    },
+    {
+     "dump_frame": 3,
+     "range_bin": 29.517526626586914,
+     "radial_velocity_mps": 10.191097259521484,
+     "energy": 92181376.0
+    },
+    {
+     "dump_frame": 4,
+     "range_bin": 30.717344284057617,
+     "radial_velocity_mps": 19.15591049194336,
+     "energy": 58810560.0
+    },
+    {
+     "dump_frame": 5,
+     "range_bin": 32.06986999511719,
+     "radial_velocity_mps": 25.427865982055664,
+     "energy": 466313344.0
+    },
+    {
+     "dump_frame": 6,
+     "range_bin": 33.22230911254883,
+     "radial_velocity_mps": 26.219078063964844,
+     "energy": 95873688.0
+    },
+    {
+     "dump_frame": 7,
+     "range_bin": 34.4659538269043,
+     "radial_velocity_mps": 27.68349838256836,
+     "energy": 215195616.0
+    },
+    {
+     "dump_frame": 8,
+     "range_bin": 36.01260757446289,
+     "radial_velocity_mps": 31.966598510742188,
+     "energy": 73836928.0
+    }
+   ],
+   "points_held": 10,
+   "track_why": "associated",
+   "leave_fired": false,
+   "max_stat": [
+    [
+     26,
+     23294772.0
+    ],
+    [
+     27,
+     29858132.0
+    ],
+    [
+     28,
+     25322484.0
+    ],
+    [
+     29,
+     16995434.0
+    ],
+    [
+     30,
+     13600267.0
+    ],
+    [
+     31,
+     24990088.0
+    ],
+    [
+     32,
+     62994196.0
+    ],
+    [
+     33,
+     31349334.0
+    ],
+    [
+     34,
+     40437196.0
+    ],
+    [
+     35,
+     38102224.0
+    ],
+    [
+     36,
+     12944168.0
+    ],
+    [
+     37,
+     8457695.0
+    ],
+    [
+     38,
+     9355274.0
+    ]
+   ]
+  },
+  "windows": [
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    20,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    32,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ],
+   [
+    58,
+    53
+   ]
+  ],
+  "replay": {
+   "fired_frame": 7,
+   "range_frame": 7,
+   "leave_frame": null,
+   "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.21 t=17208 pending=3 passed=0 fired_n=1 armed=1",
+   "leave_status": "leave fired=0 why=stood start=0.00 speed=0.00 t=0 fired_n=0",
+   "shot_status": "shot state=result since=22 impact=14313 source=range origin=1.69,0.00,0.28 club=8 post=15 transitions=6",
+   "ball_status": "balltrack armed=1 confirmed=1 done=0 why=tracked count=10 origin=43.00 bin=68.31 impact=17208 acq=2 slow=1 fast=0 lost=0 rec=0",
+   "club_points": 9,
+   "ball_points": 11,
+   "club_speed_mps": 26.66053009033203,
+   "launch": {
+    "points": 5,
+    "speed_mps": 46.29549026489258,
+    "radial_speed_mps": 44.777156829833984,
+    "hla_deg": 24.47999904197266,
+    "vla_deg": 12.136000499362778,
+    "residual_m": 0.015326100401580334,
+    "confidence": 0.5827862024307251,
+    "velocity": [
+     41.19217300415039,
+     18.754989624023438,
+     9.732834815979004
+    ],
+    "angles_accepted": 10,
+    "angle_rms_deg": 2.457497581058945,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 10
+   },
+   "live_launch": {
+    "points": 5,
+    "speed_mps": 46.29549026489258,
+    "radial_speed_mps": 44.777156829833984,
+    "hla_deg": 24.47999904197266,
+    "vla_deg": 12.136000499362778,
+    "residual_m": 0.015326100401580334,
+    "confidence": 0.5827862024307251,
+    "velocity": [
+     41.19217300415039,
+     18.754989624023438,
+     9.732834815979004
+    ],
+    "angles_accepted": 10,
+    "angle_rms_deg": 2.457497581058945,
+    "angle_why": "ok",
+    "angle_edges": [],
+    "doppler_points": 10
+   },
+   "ball_line": {
+    "no_ball": false,
+    "score_db": 9.1899995803833,
+    "why": "offset",
+    "points": 11,
+    "coherent": 8,
+    "speed_mps": 45.736019134521484,
+    "offset_mps": -7.195895671844482,
+    "adopted": false
+   },
+   "impact_fit": {
+    "verdict": "inconsistent",
+    "impact_us": 14313.25390625,
+    "spread_us": 2894.451171875,
+    "refined_minus_trigger_us": -2894.74609375,
+    "dropped": null,
+    "no_lock": true,
+    "tracks": {
+     "club_in": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 17207.705078125,
+      "sigma_us": 441.6742248535156,
+      "speed_mps": 30.637168884277344
+     },
+     "club_out": {
+      "why": "few_points",
+      "points": 1,
+      "time_us": null,
+      "sigma_us": null,
+      "speed_mps": 0.0
+     },
+     "ball_out": {
+      "why": "ok",
+      "points": 4,
+      "time_us": 14313.25390625,
+      "sigma_us": 402.25897216796875,
+      "speed_mps": 43.871726989746094
+     }
+    }
+   },
+   "trigger_summary": "trig frames=152656 floor=152160.1 thr=456480.3 traced=8"
+  },
+  "outward": {
+   "no_ball": false,
+   "found": true,
+   "score_db": 9.1899995803833,
+   "first_frame": 9,
+   "start_bin": 39,
+   "bins_per_frame": 2.2266666889190674,
+   "points": 15
+  },
+  "snr_sweep": {
+   "1.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.21 t=17208 pending=3 passed=0 fired_n=1 armed=1",
+    "club_points": 9,
+    "ball_points": 11,
+    "launch_speed_mps": 46.29549026489258,
+    "launch_vla_deg": 12.136000499362778
+   },
+   "2.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.21 t=17208 pending=3 passed=0 fired_n=1 armed=1",
+    "club_points": 9,
+    "ball_points": 11,
+    "launch_speed_mps": 46.29549026489258,
+    "launch_vla_deg": 12.136000499362778
+   },
+   "3.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.21 t=17208 pending=3 passed=0 fired_n=1 armed=1",
+    "club_points": 9,
+    "ball_points": 11,
+    "launch_speed_mps": 46.29549026489258,
+    "launch_vla_deg": 12.136000499362778
+   },
+   "6.0": {
+    "fired_frame": 7,
+    "range_frame": 7,
+    "leave_frame": null,
+    "impact_status": "impact fired=1 why=fired cause=crossing offsetms=3.21 t=17208 pending=3 passed=0 fired_n=1 armed=1",
+    "club_points": 9,
+    "ball_points": 11,
+    "launch_speed_mps": 46.29549026489258,
+    "launch_vla_deg": 12.136000499362778
+   }
+  }
+ }
+]

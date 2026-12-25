@@ -22,6 +22,8 @@
 
 ## Reports
 
+- [Studio session on IWR firmware 1.0.6 beside a TrackMan 4, December 25](reports/studio-session-2026-12-25/README.md)
+- [Cobae's garage session of December 15, analysed](reports/cobae-garage-2026-12-15/README.md)
 - [Studio session with the IWR self-trigger beside a TrackMan 4, November 1](reports/studio-session-2026-11-01/README.md)
 - [Interactive Raspberry Pi baseline report](reports/pi-uart-baseline-2026-09-14/index.html)
 - [September 19 material-test graphs](reports/material-testing-2026-09-19/bench_20260919_graphs.pdf)
