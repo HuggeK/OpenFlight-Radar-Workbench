@@ -1,9 +1,9 @@
 # Next studio tests
 
 What to run on the next studio visit and on the bench before it. The session
-is the first on the trigger rules of **IWR firmware 1.0.7**, which have only
-been replayed on a computer. Flash **1.1.0**: it fires by the same rules and
-adds two kiosk flags that set them back to the rules before, without a flash
+is the first on the new trigger rules, which have only been replayed on a
+computer. It runs on **IWR firmware 1.1.0**: the rules that came with 1.0.7,
+and two kiosk flags that set them back to the rules before, without a flash
 ([openflight #491](https://github.com/open-flight/openflight/issues/491)). It follows the
 [2026-12-25 session](reports/studio-session-2026-12-25/README.md) (81 TrackMan
 shots on firmware 1.0.6). Change one thing per block, and write down
@@ -20,9 +20,9 @@ time runs out, the rows below them wait for the next visit.
 | H2 | Frame time | How much of a 2 ms frame does the trigger's work take, with the ball detector off, on and following? | Home | The table from `iwr6843_frame_budget.py`; late or dropped frames in any mode | Must |
 | H3 | Near-miss log | Is a swing that did not fire recorded, and does the kiosk write it to the session log when it stops? | Home | An `iwr6843_near_miss` entry for the swing in the session log, or a record in `triggerLog nearmiss` | Must |
 | H4 | OPS speed trigger on a wire | Does the OPS's detection pin move when the OPS triggers itself? Does a practice swing fire it? | Home | Edges in the pin log at each trigger; fires counted on 10 practice swings | Should |
-| S1 | Empty bay | How often does 1.0.7 fire with nobody in the bay, at SNR 3, 2 and 1? | Studio | Fires per minute at each SNR (1.0.6: 0, 0 and about 5) | Must |
+| S1 | Empty bay | How often does 1.1.0 fire with nobody in the bay, at SNR 3, 2 and 1? | Studio | Fires per minute at each SNR (1.0.6: 0, 0 and about 5) | Must |
 | A | Non-shots | Which movements without a ball fire the trigger, and what does the board say about them? | Studio | Fires per kind of movement, and the no-ball verdict for each | Must |
-| B | 1.0.7 against 1.0.6 | Does 1.0.7 fire early less often, without losing shots? | Studio | Early and backswing fires against 24 of 62; lost shots against 13 of 51 | Must |
+| B | New rules against the old | Do the new rules fire early less often, without losing shots? | Studio | Early and backswing fires against 24 of 62; lost shots against 13 of 51 | Must |
 | C | Address routine | Is it movement at address that sets off the backswing fires? | Studio | Backswing fires after standing still against after a waggle | Should |
 | D | SNR 2 against 3 | Which SNR gives more on-time triggers for the same golfer? | Studio | The four counts per SNR | Should |
 | E | OPS speed trigger with shots | When does the OPS's own trigger fire against impact, and how much does that vary? | Studio | `impact_offset_from_trigger_ms` per shot; fires on practice swings | Should |
@@ -32,12 +32,13 @@ time runs out, the rows below them wait for the next visit.
 
 Tests H1 to H3 and block B are what
 [openflight #500](https://github.com/open-flight/openflight/issues/500) asks
-for before more is built on 1.0.7. All the self-trigger work is tracked in
+for before more is built on the new rules. All the self-trigger work is tracked in
 [openflight #501](https://github.com/open-flight/openflight/issues/501).
 
 **What changed since 2026-12-25 (updated 2026-12-29):**
 
-- **Firmware 1.0.7 exists and has not run on a board.** The range rules wait
+- **The new trigger rules have not run on a board.** They came with firmware
+  1.0.7 and are unchanged in 1.1.0. The range rules wait
   for a fourth club point, and the `leave` rule fires only when the ball is
   seen again in 2 of the next 3 frames. Replayed on the 2026-12-25 captures,
   fires without a known ball drop from 35 to 15 of 70, and fires with a ball
@@ -103,10 +104,10 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
 ```mermaid
 flowchart LR
   subgraph home["At home"]
-    A0["Flash 1.1.0,<br/>run its test suite"] --> A1["H1 DSP scoring<br/>H2 frame time<br/>H3 near-miss log"] --> A2["H4 OPS pin<br/>and practice swings"] --> A3["Radar height, can,<br/>lamp, disk, clock"]
+    A0["Flash 1.1.0,<br/>run its test suite"] --> A1["H1 DSP scoring<br/>H2 frame time<br/>H3 near-miss log"] --> A2["H4 OPS pin<br/>and practice swings"] --> A3["Radar height, lamp,<br/>disk, clock<br/>(can: optional)"]
   end
   subgraph studio["Studio"]
-    B0["Measure, SNR 3,<br/>S1 empty bay"] --> BA["A: non-shots"] --> BB["B: 1.0.7<br/>against 1.0.6"]
+    B0["Measure, SNR 3,<br/>S1 empty bay"] --> BA["A: non-shots"] --> BB["B: new rules<br/>against the old"]
     BB --> BC["C: address routine"] --> BD["D: SNR 2 against 3"] --> BE["E: OPS speed trigger"]
     BE --> BF["F, G, I<br/>if there is time"]
   end
@@ -140,7 +141,11 @@ further down.
 - [ ] **5. Radar height.** Measure floor → antenna centre on this unit and
       put it in the launcher. The 0.04 m there was never measured.
       [Details](#measure)
-- [ ] **6. Can calibration.** Still not saved.
+- [ ] **6. Can calibration: optional now.** Robin is going to run the
+      calibration tests with a corner reflector that is being made for
+      them ([openflight #384](https://github.com/open-flight/openflight/issues/384)),
+      so the saved calibration is expected from there. Skip the can unless
+      there is time left after steps 0 to 5.
       [Details](#iwr-azimuth-re-measure-with-the-can-then-save)
 - [ ] **7. Light for the camera.** A lamp that can stand beside the unit and
       light the ball. [Details](#camera-light-and-picture)
@@ -180,11 +185,11 @@ own session file.
       10 practice swings beside a teed ball, 10 practice swings over the
       teed ball, 10 waggles at address, 5 stopped takeaways, walking past the
       unit twice. Every fire here is false. [Details](#block-a-non-shots)
-- [ ] **B. 1.0.7 against 1.0.6, 7-iron, SNR 3, 1.80 m:** 25 shots by the
+- [ ] **B. New rules against the old, 7-iron, SNR 3, 1.80 m:** 25 shots by the
       golfer of 2026-12-25 on the new rules, then 25 on the rules before
       (restart with the two flags). Mark each shot on time, early, backswing
       or lost.
-      [Details](#block-b-107-against-106)
+      [Details](#block-b-new-rules-against-the-old)
 - [ ] **C. Address routine, 7-iron, SNR 3:** 10 shots after standing still
       for three seconds, then 10 with the normal waggle.
       [Details](#block-c-address-routine)
@@ -227,7 +232,7 @@ All day:
 
 Mathijs tests the IWR firmware builds on his rig; the development stays here.
 
-- **His rig as a second one for 1.0.7.** The same three counts as here:
+- **His rig as a second one for 1.1.0.** The same three counts as here:
   empty-room fires at SNR 1, 2 and 3, the non-shots of block A, and a block
   of shots with notes saying which swings were shots.
 - **Missed shots.** After each one, `triggerLog nearmiss` with the kiosk
@@ -393,6 +398,20 @@ fire record, and the paired table says which fires were early.
 
 ### IWR azimuth: re-measure with the can, then save
 
+> **Optional since 2026-12-29.** Robin is going to run the calibration
+> tests with a corner reflector that is being made for them
+> ([openflight #384](https://github.com/open-flight/openflight/issues/384)).
+> The calibration to save is expected from those tests, so this can
+> re-measure is no longer needed before the session. The session can run
+> without a saved azimuth: the offset is a constant, the dumps hold the
+> raw data, and the offset can be applied in replay afterwards (see "A
+> second check" below). Until one is saved, read every horizontal launch
+> and club path as carrying a constant bias (about 4° in the 2026-11-18
+> trial), and do not judge them against TrackMan live.
+>
+> Still worth doing if there is time: it gives a second value to hold
+> the corner-reflector result against, on this board.
+
 The azimuth zero has never been saved. It is a constant bias on every
 horizontal launch and club path, about **5 yd sideways per degree on a
 driver** and 3 yd on a 7-iron, and it shifts the self-trigger's swing zone
@@ -464,7 +483,9 @@ fixed, then save:
 **A second check, after the session.** The IWR dumps hold the raw range data,
 before any angle is worked out, so the calibration can also be applied
 afterwards: replay the same studio shots with `azimuth_offset_rad` 0 and with
-the can value, and compare both horizontal launches with TrackMan's. The same
+the can value (the trial's −0.21 rad if the can was not re-measured, or the
+corner-reflector value once there is one), and compare both horizontal
+launches with TrackMan's. The same
 shots both ways is a clean A/B, and it needs nothing extra on the day except
 `--debug` (so the dumps are saved) and TrackMan's horizontal launch. What it
 cannot fix afterwards is what used the calibration live: the numbers shown and
@@ -558,7 +579,7 @@ clock is synchronised, and the test shot's time on both goes in the notes.
 | `--iwr6843-ball-height-m` | Same floor → ball centre. Measure it on the mat and on the driver tee. | 0.052 on the mat; the driver tee was not measured |
 | `--iwr6843-tilt-deg` | Inclinometer on the IWR mount; note both readings | 10.1, inclinometer effective 9.5-9.8 |
 | array depth | Nothing to pass unless it was measured; the kiosk logs the value it uses | default 27 mm |
-| azimuth | Nothing to pass: the calibration file from [the can](#iwr-azimuth-re-measure-with-the-can-then-save) | never calibrated |
+| azimuth | Nothing to pass. A saved calibration file is used if there is one; none is needed for the session (the [can re-measure](#iwr-azimuth-re-measure-with-the-can-then-save) is optional) | never calibrated |
 
 Measure both heights from the floor the unit stands on (lay a level across if
 the mat is higher). **Write down every raw tape reading**, not only the flag
@@ -610,11 +631,11 @@ positions are in the
 
 ## S1: Empty bay
 
-- **Question.** How often does firmware 1.0.7 fire with nobody in the bay?
+- **Question.** How often does firmware 1.1.0 fire with nobody in the bay?
   On 1.0.6 SNR 1 fired 14 times in 3 minutes and SNR 2 and 3 not at all. A
   floor per bin
   ([openflight #424](https://github.com/open-flight/openflight/issues/424))
-  is only worth building if 1.0.7 still fires here.
+  is only worth building if 1.1.0 still fires here.
 - **Do.** Ball on the tee, nobody inside, 3 minutes each at SNR 3, SNR 2 and
   SNR 1. Restart the kiosk for each. End on SNR 3.
 - **Write down.** The fires per run, and the start time of each run. Each
@@ -625,7 +646,7 @@ positions are in the
 
 ## Block A: non-shots
 
-- **Question.** Which movements without a ball fire the trigger on 1.0.7,
+- **Question.** Which movements without a ball fire the trigger on 1.1.0,
   and what does the board say about each fire? No TrackMan session has any
   non-shots, and Cobae's set has four.
 - **Do.** SNR 3, `--debug`. Say what each one is before doing it and leave
@@ -645,12 +666,12 @@ positions are in the
   ([openflight #425](https://github.com/open-flight/openflight/issues/425)),
   which passed 4 of 4 practice swings as shots on Cobae's set.
 
-## Block B: 1.0.7 against 1.0.6
+## Block B: new rules against the old
 
 The main test of the day
 ([openflight #500](https://github.com/open-flight/openflight/issues/500)).
 
-- **Question.** Does 1.0.7 fire early less often than 1.0.6 did, and does it
+- **Question.** Do the new rules fire early less often than 1.0.6 did, and do they
   lose shots doing so? Replay says fewer wrong fires and at most 4 of 38
   on-time shots lost on the 2026-12-25 captures; a replay cannot see a shot
   the board never fired on.
