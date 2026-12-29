@@ -18,7 +18,7 @@ time runs out, the rows below them wait for the next visit.
 | --- | --- | --- | --- | --- | --- |
 | H1 | DSP scoring | Does the board score the trigger's bins on its DSP core without errors? | Home | `iwr6843_dsp_probe.py --acceptance` passes every check | Must |
 | H2 | Frame time | How much of a 2 ms frame does the trigger's work take, with the ball detector off, on and following? | Home | The table from `iwr6843_frame_budget.py`; late or dropped frames in any mode | Must |
-| H3 | Near-miss log | Can the log be read after a swing that did not fire, and does it survive stopping the kiosk? | Home | A record for the swing in `triggerLog nearmiss` | Must |
+| H3 | Near-miss log | Is a swing that did not fire recorded, and does the kiosk write it to the session log when it stops? | Home | An `iwr6843_near_miss` entry for the swing in the session log, or a record in `triggerLog nearmiss` | Must |
 | H4 | OPS speed trigger on a wire | Does the OPS's detection pin move when the OPS triggers itself? Does a practice swing fire it? | Home | Edges in the pin log at each trigger; fires counted on 10 practice swings | Should |
 | S1 | Empty bay | How often does 1.0.7 fire with nobody in the bay, at SNR 3, 2 and 1? | Studio | Fires per minute at each SNR (1.0.6: 0, 0 and about 5) | Must |
 | A | Non-shots | Which movements without a ball fire the trigger, and what does the board say about them? | Studio | Fires per kind of movement, and the no-ball verdict for each | Must |
@@ -51,11 +51,14 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
   hit the same 25 shots on both sets of rules on one day. 1.1.0 has not run
   on a board either: if it is not merged by the session, flash 1.0.7 and
   bring the 1.0.6 image instead.
-- **A missed swing now leaves a trace, read by hand.** The board keeps what
-  its rules came closest to on the last three swings it did not fire on. The
-  kiosk does not fetch it on this build
-  ([openflight #492](https://github.com/open-flight/openflight/issues/492)),
-  so it is read with the kiosk stopped (test H3).
+- **A missed swing now leaves a trace.** The board keeps what its rules came
+  closest to on the last three swings it did not fire on. On the firmware
+  branch the kiosk does not fetch it on this build, so it is read by hand
+  with the kiosk stopped. With
+  [openflight #507](https://github.com/open-flight/openflight/pull/507)
+  on the Pi (in review, not on a board yet) the kiosk reads it after every
+  capture and when it stops, and writes it to the session log. Test H3
+  covers both.
 - **The per-shot feedback asked for in the last plan is built.** The debug
   panel shows, for the last shot, impact against the trigger, the fire rule,
   whether the IWR saw the ball and the board's verdict. Watch it during
@@ -201,8 +204,10 @@ All day:
   shot, air swing, waggle, or a shot OpenFlight did not show.
 - Switch the club in TrackMan when you switch it in the kiosk.
 - Wait until the kiosk shows the shot before the next swing (7-10 s).
-- After each block, look at the kiosk log for rejected triggers, and read the
-  near-miss log if a shot was missed (step H3 says how).
+- After each block, look at the kiosk log for rejected triggers. If a shot
+  was missed, write the trigger number that followed it on the sheet (with
+  openflight #507 on the Pi the kiosk logs its near miss by itself), or
+  read the near-miss log by hand (step H3 says how).
 
 ### Back home
 
@@ -305,8 +310,14 @@ has to work before the studio. Write down the suite's pass and fail lines.
 - **Question.** After a swing the trigger did not fire on, does the board
   hold a record of it, and is the record still there once the kiosk has been
   stopped? Whether it survives the kiosk's stop has not been checked.
-- **Do.** Start the kiosk as for a session. Swing slowly past the tee, slow
-  enough that nothing fires. Stop the kiosk, then:
+- **Do, with openflight #507 on the Pi.** Start the kiosk as for a session.
+  Swing slowly past the tee, slow enough that nothing fires. Stop the
+  kiosk. Look in the kiosk log for a `Swing without a fire at stop` line,
+  and in the session log for an `iwr6843_near_miss` entry with
+  `"source": "stop"`. Then do it once more with a swing that does fire
+  after the slow one: the entry then has `"source": "capture"`.
+- **Do, without it.** Start the kiosk as for a session. Swing slowly past
+  the tee, slow enough that nothing fires. Stop the kiosk, then:
 
   ```bash
   cd ~/openflight
@@ -316,15 +327,22 @@ has to work before the studio. Write down the suite's pass and fail lines.
       print(radar.cmd('triggerLog nearmiss', 2.0))"
   ```
 
-- **Write down.** The reply.
-- **Result that settles it.** A `nearrange` or `nearleave` line for the swing
-  means the log can be read between blocks in the studio. `held=0` means the
-  kiosk's stop clears it; say so in
+- **Write down.** The log lines and the entry, or the reply.
+- **Result that settles it.** With #507: an entry for the slow swing in the
+  session log means missed shots record themselves in the studio, and the
+  sheet only needs the shot and the trigger number that followed it. No
+  entry and no `Swing without a fire` line means the read does not work on
+  a board; say so in the pull request and read by hand. By hand: a
+  `nearrange` or `nearleave` line for the swing means the log can be read
+  between blocks in the studio. `held=0` means the kiosk's stop clears it;
+  say so in
   [openflight #492](https://github.com/open-flight/openflight/issues/492),
   and in the studio note missed shots on the sheet only.
 
-The board keeps the last three swings it did not fire on, so read it after a
-missed shot, not at the end of the day.
+The board keeps the last three swings it did not fire on. By hand, read it
+after a missed shot, not at the end of the day. With #507 the kiosk reads it
+at every fire, so only more than three misses in a row between two fires
+lose a record.
 
 ### H4: OPS speed trigger on a wire
 
@@ -361,7 +379,7 @@ fire record, and the paired table says which fires were early.
 | What | Data | Question |
 | --- | --- | --- |
 | A way back on a running board | none: firmware work | Built as firmware 1.1.0: a command for the `leave` rule's confirmation, one for the club-point count, and two kiosk flags ([openflight #491](https://github.com/open-flight/openflight/issues/491)). In review, not on a board yet. |
-| Near-miss log in the session log | none: kiosk work | The kiosk reading the log with every capture, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492)). |
+| Near-miss log in the session log | none: kiosk work | Built: the kiosk reads the log after every capture and when it stops, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492), [openflight #507](https://github.com/open-flight/openflight/pull/507)). In review, not on a board yet. |
 | Backswing fires | 8 dumps of 2026-12-25 (`backswing`): 4 on `leave`, 3 on `range`/`crossing`, 1 without a record | Which of them still fire in the 1.0.7 replay, and on what? |
 | Lost shots | 13 TrackMan shots of the main session: 7 with a rejected trigger, 6 with none | How many fell inside the read-back of the fire before ([openflight #495](https://github.com/open-flight/openflight/issues/495))? |
 | Driver half-speed readings | 9 OPS captures, raw I/Q in the session logs | Where is the ball's peak in the spectrum, and what was picked instead ([openflight #393](https://github.com/open-flight/openflight/issues/393))? |
@@ -597,8 +615,8 @@ positions are in the
   is only worth building if 1.0.7 still fires here.
 - **Do.** Ball on the tee, nobody inside, 3 minutes each at SNR 3, SNR 2 and
   SNR 1. Restart the kiosk for each. End on SNR 3.
-- **Write down.** The `self-trigger fired` lines per run, and the start time
-  of each run.
+- **Write down.** The fires per run, and the start time of each run. Each
+  fire is one `[IWR6843] Capture #N complete` line in the kiosk log.
 - **Result that settles it.** Fires per minute at each SNR. Zero at SNR 1
   means the stricter rules are enough for an empty bay. If SNR 3 fires at
   all, raise it by 1 and write that down: every block then runs at that SNR.
@@ -648,8 +666,9 @@ The main test of the day
   - **backswing**: it fired during the takeaway;
   - **lost**: TrackMan has the shot and the kiosk shows nothing.
 
-  After a lost shot, read the near-miss log (step H3) before the next swing
-  if H3 showed it can be read.
+  After a lost shot, write down the trigger number that follows it. Without
+  openflight #507 on the Pi, read the near-miss log (step H3) before the
+  next swing if H3 showed it can be read.
 - **Result that settles it.** Against 2026-12-25 on firmware 1.0.6:
 
   | Count | 1.0.6 on 2026-12-25 | In 25 shots, 1.0.6's rate would give |
