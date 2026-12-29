@@ -1,8 +1,10 @@
 # Next studio tests
 
 What to run on the next studio visit and on the bench before it. The session
-is the first on **IWR firmware 1.0.7**, whose trigger rules have only been
-replayed on a computer. It follows the
+is the first on the trigger rules of **IWR firmware 1.0.7**, which have only
+been replayed on a computer. Flash **1.1.0**: it fires by the same rules and
+adds two kiosk flags that set them back to the rules before, without a flash
+([openflight #491](https://github.com/open-flight/openflight/issues/491)). It follows the
 [2026-12-25 session](reports/studio-session-2026-12-25/README.md) (81 TrackMan
 shots on firmware 1.0.6). Change one thing per block, and write down
 TrackMan's shot number for every swing, hit or not. Updated 2026-12-29.
@@ -16,7 +18,7 @@ time runs out, the rows below them wait for the next visit.
 | --- | --- | --- | --- | --- | --- |
 | H1 | DSP scoring | Does the board score the trigger's bins on its DSP core without errors? | Home | `iwr6843_dsp_probe.py --acceptance` passes every check | Must |
 | H2 | Frame time | How much of a 2 ms frame does the trigger's work take, with the ball detector off, on and following? | Home | The table from `iwr6843_frame_budget.py`; late or dropped frames in any mode | Must |
-| H3 | Near-miss log | Can the log be read after a swing that did not fire, and does it survive stopping the kiosk? | Home | A record for the swing in `triggerLog nearmiss` | Must |
+| H3 | Near-miss log | Is a swing that did not fire recorded, and does the kiosk write it to the session log when it stops? | Home | An `iwr6843_near_miss` entry for the swing in the session log, or a record in `triggerLog nearmiss` | Must |
 | H4 | OPS speed trigger on a wire | Does the OPS's detection pin move when the OPS triggers itself? Does a practice swing fire it? | Home | Edges in the pin log at each trigger; fires counted on 10 practice swings | Should |
 | S1 | Empty bay | How often does 1.0.7 fire with nobody in the bay, at SNR 3, 2 and 1? | Studio | Fires per minute at each SNR (1.0.6: 0, 0 and about 5) | Must |
 | A | Non-shots | Which movements without a ball fire the trigger, and what does the board say about them? | Studio | Fires per kind of movement, and the no-ball verdict for each | Must |
@@ -42,15 +44,21 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
   from 35 to 31 of 38. Over all nine shared sets: 129 to 46 of 371, and 292
   to 257 of 344. The second pair is an upper bound on lost shots, which is
   why block B counts them against TrackMan.
-- **There is no quick way back.** The `leave` rule's confirmation is compiled
-  in, so undoing it means flashing 1.0.6
-  ([openflight #491](https://github.com/open-flight/openflight/issues/491)).
-  Bring the 1.0.6 image and practise the flash at home.
-- **A missed swing now leaves a trace, read by hand.** The board keeps what
-  its rules came closest to on the last three swings it did not fire on. The
-  kiosk does not fetch it on this build
-  ([openflight #492](https://github.com/open-flight/openflight/issues/492)),
-  so it is read with the kiosk stopped (test H3).
+- **Firmware 1.1.0 has a way back without a flash.** Its rules are 1.0.7's.
+  Restarting the kiosk with `--iwr6843-club-min-points 3` and
+  `--iwr6843-leave-confirm 0` gives the rules before 1.0.7, and a restart
+  without them puts the new rules back ([openflight #491](https://github.com/open-flight/openflight/issues/491)). Block B uses this to
+  hit the same 25 shots on both sets of rules on one day. 1.1.0 has not run
+  on a board either: if it is not merged by the session, flash 1.0.7 and
+  bring the 1.0.6 image instead.
+- **A missed swing now leaves a trace.** The board keeps what its rules came
+  closest to on the last three swings it did not fire on. On the firmware
+  branch the kiosk does not fetch it on this build, so it is read by hand
+  with the kiosk stopped. With
+  [openflight #507](https://github.com/open-flight/openflight/pull/507)
+  on the Pi (in review, not on a board yet) the kiosk reads it after every
+  capture and when it stops, and writes it to the session log. Test H3
+  covers both.
 - **The per-shot feedback asked for in the last plan is built.** The debug
   panel shows, for the last shot, impact against the trigger, the fire rule,
   whether the IWR saw the ball and the board's verdict. Watch it during
@@ -93,7 +101,7 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
 ```mermaid
 flowchart LR
   subgraph home["At home"]
-    A0["Flash 1.0.7,<br/>keep the 1.0.6 image"] --> A1["H1 DSP scoring<br/>H2 frame time<br/>H3 near-miss log"] --> A2["H4 OPS pin<br/>and practice swings"] --> A3["Radar height, can,<br/>lamp, disk, clock"]
+    A0["Flash 1.1.0,<br/>run its test suite"] --> A1["H1 DSP scoring<br/>H2 frame time<br/>H3 near-miss log"] --> A2["H4 OPS pin<br/>and practice swings"] --> A3["Radar height, can,<br/>lamp, disk, clock"]
   end
   subgraph studio["Studio"]
     B0["Measure, SNR 3,<br/>S1 empty bay"] --> BA["A: non-shots"] --> BB["B: 1.0.7<br/>against 1.0.6"]
@@ -114,8 +122,9 @@ further down.
 ### Days before, at home
 
 - [ ] **0. Software.** Pi on `feat/iwr-self-trigger`, updated. Flash IWR
-      firmware **1.0.7** (533,124 bytes) and keep the 1.0.6 image on the Pi.
-      The kiosk log shows `[IWR6843] Firmware 1.0.7` and no "flash" warning.
+      firmware **1.1.0** (534,212 bytes). The kiosk log shows
+      `[IWR6843] Firmware 1.1.0`, no "flash" warning, and a line
+      `Trigger rules in force: minPoints=4 confirmFrames=3 confirmHits=2 ...`.
       Write down the version and git id the board reports.
       [Details](#bench-tests-at-home)
 - [ ] **1. H1 DSP scoring**, 2 minutes of swinging a club in front of the
@@ -170,7 +179,9 @@ own session file.
       teed ball, 10 waggles at address, 5 stopped takeaways, walking past the
       unit twice. Every fire here is false. [Details](#block-a-non-shots)
 - [ ] **B. 1.0.7 against 1.0.6, 7-iron, SNR 3, 1.80 m:** 25 shots by the
-      golfer of 2026-12-25. Mark each shot on time, early, backswing or lost.
+      golfer of 2026-12-25 on the new rules, then 25 on the rules before
+      (restart with the two flags). Mark each shot on time, early, backswing
+      or lost.
       [Details](#block-b-107-against-106)
 - [ ] **C. Address routine, 7-iron, SNR 3:** 10 shots after standing still
       for three seconds, then 10 with the normal waggle.
@@ -193,8 +204,10 @@ All day:
   shot, air swing, waggle, or a shot OpenFlight did not show.
 - Switch the club in TrackMan when you switch it in the kiosk.
 - Wait until the kiosk shows the shot before the next swing (7-10 s).
-- After each block, look at the kiosk log for rejected triggers, and read the
-  near-miss log if a shot was missed (step H3 says how).
+- After each block, look at the kiosk log for rejected triggers. If a shot
+  was missed, write the trigger number that followed it on the sheet (with
+  openflight #507 on the Pi the kiosk logs its near miss by itself), or
+  read the near-miss log by hand (step H3 says how).
 
 ### Back home
 
@@ -227,16 +240,31 @@ Everything below explains the steps above.
 
 ## Bench tests at home
 
-None of these needs the studio or a ball. H1 and H2 need movement the trigger
-can track, so swing a club in front of the unit while they run: an empty room
-gives the rules nothing to do. Stop the kiosk first; it owns the radar's
-port.
+None of these needs the studio, a ball, a net or a real swing. H1 and H2
+need movement the trigger can track: wave a club slowly back and forth
+through the spot where the ball would sit, about 1.8 m in front of the
+unit, while they run. An empty room gives the rules nothing to do. A club is
+best because its metal head reflects strongly; a broom handle or an arm has
+not been measured. If H2's table shows no club-track time, the unit did not
+see the object: repeat with a club. Stop the kiosk first; it owns the
+radar's port.
 
-**Flash 1.0.7** as described under "Flash From The Raspberry Pi" in
+**Flash 1.1.0** as described under "Flash From The Raspberry Pi" in
 [the firmware guide](https://github.com/open-flight/openflight/blob/feat/iwr-self-trigger/docs/development/firmware.md#flash-from-the-raspberry-pi).
-Then flash 1.0.6 once and 1.0.7 again, so the way back is known before the
-studio. The image files are `firmware/releases/openflight_iwr6843_v1.0.7.bin`
-and `..._v1.0.6.bin` in the openflight checkout.
+The image is `firmware/releases/openflight_iwr6843_v1.1.0.bin` in the
+openflight checkout. Then run the board's own test suite once; its new
+check sets both trigger rules, reads them back and restores the defaults:
+
+```bash
+cd ~/openflight
+.venv/bin/python scripts/hardware-test/test_iwr_firmware.py
+```
+
+Then start the kiosk once with `--iwr6843-club-min-points 3
+--iwr6843-leave-confirm 0` added and check that its log says
+`Trigger rules in force (changed from the firmware's by the kiosk flags):
+minPoints=3 confirmFrames=0 ...`. That is the way back block B uses, so it
+has to work before the studio. Write down the suite's pass and fail lines.
 
 ### H1: DSP scoring
 
@@ -282,8 +310,14 @@ and `..._v1.0.6.bin` in the openflight checkout.
 - **Question.** After a swing the trigger did not fire on, does the board
   hold a record of it, and is the record still there once the kiosk has been
   stopped? Whether it survives the kiosk's stop has not been checked.
-- **Do.** Start the kiosk as for a session. Swing slowly past the tee, slow
-  enough that nothing fires. Stop the kiosk, then:
+- **Do, with openflight #507 on the Pi.** Start the kiosk as for a session.
+  Swing slowly past the tee, slow enough that nothing fires. Stop the
+  kiosk. Look in the kiosk log for a `Swing without a fire at stop` line,
+  and in the session log for an `iwr6843_near_miss` entry with
+  `"source": "stop"`. Then do it once more with a swing that does fire
+  after the slow one: the entry then has `"source": "capture"`.
+- **Do, without it.** Start the kiosk as for a session. Swing slowly past
+  the tee, slow enough that nothing fires. Stop the kiosk, then:
 
   ```bash
   cd ~/openflight
@@ -293,15 +327,22 @@ and `..._v1.0.6.bin` in the openflight checkout.
       print(radar.cmd('triggerLog nearmiss', 2.0))"
   ```
 
-- **Write down.** The reply.
-- **Result that settles it.** A `nearrange` or `nearleave` line for the swing
-  means the log can be read between blocks in the studio. `held=0` means the
-  kiosk's stop clears it; say so in
+- **Write down.** The log lines and the entry, or the reply.
+- **Result that settles it.** With #507: an entry for the slow swing in the
+  session log means missed shots record themselves in the studio, and the
+  sheet only needs the shot and the trigger number that followed it. No
+  entry and no `Swing without a fire` line means the read does not work on
+  a board; say so in the pull request and read by hand. By hand: a
+  `nearrange` or `nearleave` line for the swing means the log can be read
+  between blocks in the studio. `held=0` means the kiosk's stop clears it;
+  say so in
   [openflight #492](https://github.com/open-flight/openflight/issues/492),
   and in the studio note missed shots on the sheet only.
 
-The board keeps the last three swings it did not fire on, so read it after a
-missed shot, not at the end of the day.
+The board keeps the last three swings it did not fire on. By hand, read it
+after a missed shot, not at the end of the day. With #507 the kiosk reads it
+at every fire, so only more than three misses in a row between two fires
+lose a record.
 
 ### H4: OPS speed trigger on a wire
 
@@ -337,8 +378,8 @@ fire record, and the paired table says which fires were early.
 
 | What | Data | Question |
 | --- | --- | --- |
-| A way back on a running board | none: firmware work | A command for the `leave` rule's confirmation and two kiosk flags, so a 1.0.7 that loses shots can be set back without a flash ([openflight #491](https://github.com/open-flight/openflight/issues/491)). If it is built before the session, it comes as a new firmware version; note it. |
-| Near-miss log in the session log | none: kiosk work | The kiosk reading the log with every capture, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492)). |
+| A way back on a running board | none: firmware work | Built as firmware 1.1.0: a command for the `leave` rule's confirmation, one for the club-point count, and two kiosk flags ([openflight #491](https://github.com/open-flight/openflight/issues/491)). In review, not on a board yet. |
+| Near-miss log in the session log | none: kiosk work | Built: the kiosk reads the log after every capture and when it stops, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492), [openflight #507](https://github.com/open-flight/openflight/pull/507)). In review, not on a board yet. |
 | Backswing fires | 8 dumps of 2026-12-25 (`backswing`): 4 on `leave`, 3 on `range`/`crossing`, 1 without a record | Which of them still fire in the 1.0.7 replay, and on what? |
 | Lost shots | 13 TrackMan shots of the main session: 7 with a rejected trigger, 6 with none | How many fell inside the read-back of the fire before ([openflight #495](https://github.com/open-flight/openflight/issues/495))? |
 | Driver half-speed readings | 9 OPS captures, raw I/Q in the session logs | Where is the ball's peak in the spectrum, and what was picked instead ([openflight #393](https://github.com/open-flight/openflight/issues/393))? |
@@ -524,7 +565,7 @@ values.
 ### Start and check
 
 - [ ] Start OpenFlight from the desktop icon, not over SSH (Ctrl+C must work).
-- [ ] The kiosk log shows `[IWR6843] Firmware 1.0.7` and no "flash" warning,
+- [ ] The kiosk log shows `[IWR6843] Firmware 1.1.0` and no "flash" warning,
       `[IWR6843] Calibration:` with the saved file, and the self-trigger line
       with the tee bin and SNR you set.
 - [ ] The `Not measured for this setup` warning lists only what you really
@@ -574,8 +615,8 @@ positions are in the
   is only worth building if 1.0.7 still fires here.
 - **Do.** Ball on the tee, nobody inside, 3 minutes each at SNR 3, SNR 2 and
   SNR 1. Restart the kiosk for each. End on SNR 3.
-- **Write down.** The `self-trigger fired` lines per run, and the start time
-  of each run.
+- **Write down.** The fires per run, and the start time of each run. Each
+  fire is one `[IWR6843] Capture #N complete` line in the kiosk log.
 - **Result that settles it.** Fires per minute at each SNR. Zero at SNR 1
   means the stricter rules are enough for an empty bay. If SNR 3 fires at
   all, raise it by 1 and write that down: every block then runs at that SNR.
@@ -612,8 +653,12 @@ The main test of the day
   on-time shots lost on the 2026-12-25 captures; a replay cannot see a shot
   the board never fired on.
 - **Do.** Everything as in the main session of 2026-12-25: the same golfer,
-  7-iron, ball at 1.80 m, SNR 3, `--debug`. 25 shots. After each shot look at
-  the debug panel's line for impact against the trigger.
+  7-iron, ball at 1.80 m, SNR 3, `--debug`. 25 shots on the new rules (no
+  flags). Then restart the kiosk with `--iwr6843-club-min-points 3
+  --iwr6843-leave-confirm 0`, check the log line `Trigger rules in force`,
+  and hit 25 more: those run on the rules before 1.0.7. Restart without the
+  flags afterwards. After each shot look at the debug panel's line for
+  impact against the trigger.
 - **Write down.** Per shot: TrackMan's number, and one of
   - **on time**: the kiosk shows the shot with a ball speed;
   - **early**: the kiosk shows a shot or a rejected trigger before impact
@@ -621,8 +666,9 @@ The main test of the day
   - **backswing**: it fired during the takeaway;
   - **lost**: TrackMan has the shot and the kiosk shows nothing.
 
-  After a lost shot, read the near-miss log (step H3) before the next swing
-  if H3 showed it can be read.
+  After a lost shot, write down the trigger number that follows it. Without
+  openflight #507 on the Pi, read the near-miss log (step H3) before the
+  next swing if H3 showed it can be read.
 - **Result that settles it.** Against 2026-12-25 on firmware 1.0.6:
 
   | Count | 1.0.6 on 2026-12-25 | In 25 shots, 1.0.6's rate would give |
@@ -633,10 +679,14 @@ The main test of the day
   The 2026-12-25 counts cover the 7-iron, the driver and the sand wedge
   together. A rule of thumb for 25 shots: 3 or fewer early or backswing fires says the
   new rules work on the board; 8 or more says they do not; in between, hit 25
-  more. More than 6 lost says 1.0.7 costs shots.
-- **If 1.0.7 loses shots.** Flash 1.0.6, repeat the 25 shots, and flash
-  1.0.7 again. That is the only clean comparison on one day, and it takes
-  the time of blocks F and G.
+  more. More than 6 lost says the new rules cost shots. The second 25, on
+  the rules before, are the same-day comparison: the same four counts side
+  by side say more than either set against 2026-12-25.
+- **If the new rules lose shots.** Hit 10 more with only
+  `--iwr6843-leave-confirm 0`, then 10 with only
+  `--iwr6843-club-min-points 3`. Which one brings the shots back says which
+  rule is too strict. Without firmware 1.1.0 the way back is flashing
+  1.0.6, which takes the time of blocks F and G.
 
 ## Block C: address routine
 
