@@ -48,15 +48,17 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
   Restarting the kiosk with `--iwr6843-club-min-points 3` and
   `--iwr6843-leave-confirm 0` gives the rules before 1.0.7, and a restart
   without them puts the new rules back ([openflight #491](https://github.com/open-flight/openflight/issues/491)). Block B uses this to
-  hit the same 25 shots on both sets of rules on one day. 1.1.0 has not run
-  on a board either: if it is not merged by the session, flash 1.0.7 and
-  bring the 1.0.6 image instead.
+  hit the same 25 shots on both sets of rules on one day. 1.1.0 is merged
+  into `feat/iwr-self-trigger`
+  ([openflight #506](https://github.com/open-flight/openflight/pull/506))
+  and has not run on a board: bring the 1.0.6 image in case it does not
+  start.
 - **A missed swing now leaves a trace.** The board keeps what its rules came
   closest to on the last three swings it did not fire on. On the firmware
   branch the kiosk does not fetch it on this build, so it is read by hand
   with the kiosk stopped. With
   [openflight #507](https://github.com/open-flight/openflight/pull/507)
-  on the Pi (in review, not on a board yet) the kiosk reads it after every
+  on the Pi (merged, not on a board yet) the kiosk reads it after every
   capture and when it stops, and writes it to the session log. Test H3
   covers both.
 - **The per-shot feedback asked for in the last plan is built.** The debug
@@ -378,8 +380,8 @@ fire record, and the paired table says which fires were early.
 
 | What | Data | Question |
 | --- | --- | --- |
-| A way back on a running board | none: firmware work | Built as firmware 1.1.0: a command for the `leave` rule's confirmation, one for the club-point count, and two kiosk flags ([openflight #491](https://github.com/open-flight/openflight/issues/491)). In review, not on a board yet. |
-| Near-miss log in the session log | none: kiosk work | Built: the kiosk reads the log after every capture and when it stops, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492), [openflight #507](https://github.com/open-flight/openflight/pull/507)). In review, not on a board yet. |
+| A way back on a running board | none: firmware work | Built as firmware 1.1.0: a command for the `leave` rule's confirmation, one for the club-point count, and two kiosk flags ([openflight #491](https://github.com/open-flight/openflight/issues/491)). Merged in [openflight #506](https://github.com/open-flight/openflight/pull/506), not on a board yet. |
+| Near-miss log in the session log | none: kiosk work | Built: the kiosk reads the log after every capture and when it stops, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492), [openflight #507](https://github.com/open-flight/openflight/pull/507)). Merged, not on a board yet. |
 | Backswing fires | 8 dumps of 2026-12-25 (`backswing`): 4 on `leave`, 3 on `range`/`crossing`, 1 without a record | Which of them still fire in the 1.0.7 replay, and on what? |
 | Lost shots | 13 TrackMan shots of the main session: 7 with a rejected trigger, 6 with none | How many fell inside the read-back of the fire before ([openflight #495](https://github.com/open-flight/openflight/issues/495))? |
 | Driver half-speed readings | 9 OPS captures, raw I/Q in the session logs | Where is the ball's peak in the spectrum, and what was picked instead ([openflight #393](https://github.com/open-flight/openflight/issues/393))? |
