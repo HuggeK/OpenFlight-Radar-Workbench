@@ -1,60 +1,107 @@
 # Next studio tests
 
-What to run on the next studio visit, from the
+What to run on the next studio visit and on the bench before it. The session
+is the first on **IWR firmware 1.0.7**, whose trigger rules have only been
+replayed on a computer. It follows the
 [2026-12-25 session](reports/studio-session-2026-12-25/README.md) (81 TrackMan
-shots on IWR firmware 1.0.6) and from
-[Cobae's 2026-12-15 garage set](reports/cobae-garage-2026-12-15/README.md).
-Change one thing per block, 15-20 shots each, and write down TrackMan's shot
-number for every swing, hit or not.
+shots on firmware 1.0.6). Change one thing per block, and write down
+TrackMan's shot number for every swing, hit or not. Updated 2026-12-29.
 
-**What 2026-12-25 changed (updated 2026-12-25):**
+## What this session tests
 
-- **The trigger fires early, and that is now the main loss.** Of 62 shots
-  paired with TrackMan, 38 triggers were on time, 16 came 23-69 ms early and
-  8 came about 0.8 s early, in the backswing. The early ones lose the IWR
-  ball and the launch angle; the backswing ones lose everything. 15 of the 16
-  `leave`-rule fires were early. 2026-11-01 saw the same three groups.
-- **Shots are lost while a capture is read back.** In the main session
-  TrackMan saw 51 shots and OpenFlight logged 38. A false or early fire costs
-  the swing that follows (7-10 s with `--debug`).
-- **Self-trigger SNR 1 fires on its own in the bay** (14 times in 3 minutes).
-  SNR 2 and 3 were quiet. Start at 3 and check the empty bay first. The old
-  plan's "SNR stays 1" is withdrawn.
-- **With an on-time trigger the OPS ball speed is right on irons and wedges**
-  (within 1.2 mph), next to the TrackMan. So the interference block is dropped.
-- **The driver is wrong in its own way:** 9 of 22 on-time driver shots read
-  low, five of them at half the true speed, at 1.8 m and at 2.0 m alike. Club
-  speed reads 28 mph low.
-- **The ball detector did not find the ball** (locks at bins 32-72 for a ball
-  at bin 41). Its blocks are dropped.
-- **The no-ball verdict is not ready to act on.** It called 27 of 62 real
-  shots "no ball", and on Cobae's set it passed 4 of 4 practice swings as
-  shots. The veto block is dropped until that changes.
-- **The camera was too dark** to analyse a single shot. Bring light.
-- **Still owed from the last plan:** the non-shots block, and the 7-iron and
-  wedge at 2.0 m. The SNR 2 block had another golfer, so SNR 2 against 3 is
-  still open.
+Each row is one test with one question. "Must" rows come first on the day; if
+time runs out, the rows below them wait for the next visit.
+
+| # | Test | The question | Where | What settles it | Priority |
+| --- | --- | --- | --- | --- | --- |
+| H1 | DSP scoring | Does the board score the trigger's bins on its DSP core without errors? | Home | `iwr6843_dsp_probe.py --acceptance` passes every check | Must |
+| H2 | Frame time | How much of a 2 ms frame does the trigger's work take, with the ball detector off, on and following? | Home | The table from `iwr6843_frame_budget.py`; late or dropped frames in any mode | Must |
+| H3 | Near-miss log | Can the log be read after a swing that did not fire, and does it survive stopping the kiosk? | Home | A record for the swing in `triggerLog nearmiss` | Must |
+| H4 | OPS speed trigger on a wire | Does the OPS's detection pin move when the OPS triggers itself? Does a practice swing fire it? | Home | Edges in the pin log at each trigger; fires counted on 10 practice swings | Should |
+| S1 | Empty bay | How often does 1.0.7 fire with nobody in the bay, at SNR 3, 2 and 1? | Studio | Fires per minute at each SNR (1.0.6: 0, 0 and about 5) | Must |
+| A | Non-shots | Which movements without a ball fire the trigger, and what does the board say about them? | Studio | Fires per kind of movement, and the no-ball verdict for each | Must |
+| B | 1.0.7 against 1.0.6 | Does 1.0.7 fire early less often, without losing shots? | Studio | Early and backswing fires against 24 of 62; lost shots against 13 of 51 | Must |
+| C | Address routine | Is it movement at address that sets off the backswing fires? | Studio | Backswing fires after standing still against after a waggle | Should |
+| D | SNR 2 against 3 | Which SNR gives more on-time triggers for the same golfer? | Studio | The four counts per SNR | Should |
+| E | OPS speed trigger with shots | When does the OPS's own trigger fire against impact, and how much does that vary? | Studio | `impact_offset_from_trigger_ms` per shot; fires on practice swings | Should |
+| F | 2.0 m | Do the 7-iron and the wedge read the same at 2.0 m as at 1.8 m? | Studio | OPS speeds and launch angle against TrackMan at both distances | If time |
+| G | Driver on a tee | Why does the OPS read the driver low? | Studio | Each misread marked, with its raw OPS capture | If time |
+| I | Read-back cost | How many shots does `--debug` cost? | Studio | Lost shots in 15 swings without it | If time |
+
+Tests H1 to H3 and block B are what
+[openflight #500](https://github.com/open-flight/openflight/issues/500) asks
+for before more is built on 1.0.7. All the self-trigger work is tracked in
+[openflight #501](https://github.com/open-flight/openflight/issues/501).
+
+**What changed since 2026-12-25 (updated 2026-12-29):**
+
+- **Firmware 1.0.7 exists and has not run on a board.** The range rules wait
+  for a fourth club point, and the `leave` rule fires only when the ball is
+  seen again in 2 of the next 3 frames. Replayed on the 2026-12-25 captures,
+  fires without a known ball drop from 35 to 15 of 70, and fires with a ball
+  from 35 to 31 of 38. Over all nine shared sets: 129 to 46 of 371, and 292
+  to 257 of 344. The second pair is an upper bound on lost shots, which is
+  why block B counts them against TrackMan.
+- **There is no quick way back.** The `leave` rule's confirmation is compiled
+  in, so undoing it means flashing 1.0.6
+  ([openflight #491](https://github.com/open-flight/openflight/issues/491)).
+  Bring the 1.0.6 image and practise the flash at home.
+- **A missed swing now leaves a trace, read by hand.** The board keeps what
+  its rules came closest to on the last three swings it did not fire on. The
+  kiosk does not fetch it on this build
+  ([openflight #492](https://github.com/open-flight/openflight/issues/492)),
+  so it is read with the kiosk stopped (test H3).
+- **The per-shot feedback asked for in the last plan is built.** The debug
+  panel shows, for the last shot, impact against the trigger, the fire rule,
+  whether the IWR saw the ball and the board's verdict. Watch it during
+  block B: an early fire shows on the shot it happens on.
+- **A new path is worth a bench check:** the OPS triggering itself by speed
+  and freezing the IWR through a wire
+  ([openflight #494](https://github.com/open-flight/openflight/issues/494)).
+  Two things are not known: whether the OPS's pin moves on its own trigger,
+  and when that trigger fires against impact. The OPS reads speed only, so a
+  practice swing should fire it too. Tests H4 and E measure all three.
+- **Frame time is still not measured**
+  ([openflight #428](https://github.com/open-flight/openflight/issues/428)).
+  The script for it is merged; test H2 is its first run.
+
+**Still true from 2026-12-25:**
+
+- Self-trigger SNR 1 fired on its own in the bay (14 times in 3 minutes) and
+  SNR 2 and 3 were quiet, on firmware 1.0.6. Start at SNR 3.
+- Shots are lost while a capture is read back (7-10 s with `--debug`). Wait
+  for the kiosk to show the shot before the next swing.
+- With an on-time trigger the OPS ball speed is right on irons and wedges.
+  The driver reads low on 9 of 22, at 1.8 m and at 2.0 m alike.
+- The camera was too dark to analyse a shot. Bring light.
+- Still owed: the non-shots block, the 7-iron and wedge at 2.0 m, and SNR 2
+  against 3 with one golfer.
 
 **Settled, so not repeated:**
 
-- The OPS buffer split: the kiosk default is S#16 and it held. Test 1 is gone.
-- `--debug` on in every block (no `.l3dump` without it), except the optional
-  last one.
+- The OPS buffer split stays at S#16 for the sound and self-trigger paths.
+  It holds 34 ms spare because the freeze time is not known; that is looked
+  at again only once the trigger's timing is proven.
+- `--debug` on in every block (no `.l3dump` without it), except block I.
 - The tee distance is not decided, about 1.8-2.0 m
   ([openflight #385](https://github.com/open-flight/openflight/issues/385)).
   In this bay the unit cannot slide back, so the ball is moved instead.
+- Dropped: the ball detector, follow lead and veto blocks. The ball detector
+  did not find the ball on 2026-12-25, and the no-ball verdict called 27 of
+  62 real shots "no ball".
 
 ```mermaid
 flowchart LR
   subgraph home["At home"]
-    A0["Replay the early fires,<br/>bring a fix if there is one"] --> A1["Radar height, can azimuth,<br/>lamp, disk, clock"]
+    A0["Flash 1.0.7,<br/>keep the 1.0.6 image"] --> A1["H1 DSP scoring<br/>H2 frame time<br/>H3 near-miss log"] --> A2["H4 OPS pin<br/>and practice swings"] --> A3["Radar height, can,<br/>lamp, disk, clock"]
   end
   subgraph studio["Studio"]
-    B["Measure, SNR 3,<br/>empty bay 60 s"] --> N["A: non-shots"] --> R["B: address routine"]
-    R --> S["C: SNR 2 against 3"] --> D["D: 7-iron and wedge at 2.0 m"] --> E["E: driver on a tee"]
+    B0["Measure, SNR 3,<br/>S1 empty bay"] --> BA["A: non-shots"] --> BB["B: 1.0.7<br/>against 1.0.6"]
+    BB --> BC["C: address routine"] --> BD["D: SNR 2 against 3"] --> BE["E: OPS speed trigger"]
+    BE --> BF["F, G, I<br/>if there is time"]
   end
   subgraph after["Afterwards"]
-    C["Copy everything<br/>off the Pi"] --> P["Pair with TrackMan"] --> Q["Publish"]
+    C["Copy everything<br/>off the Pi"] --> P["Pair with TrackMan"] --> Q["Publish, and post<br/>the counts in #500"]
   end
   home --> studio --> after
 ```
@@ -66,40 +113,52 @@ further down.
 
 ### Days before, at home
 
-- [ ] **0. Software.** Pi on `feat/iwr-self-trigger` (`ecccd8e2` or later),
-      IWR firmware 1.0.6 or later. The kiosk log shows
-      `[IWR6843] Firmware 1.0.6` and no "flash" warning. If a firmware with a
-      trigger fix exists by then, flash it and write down its version and git
-      id. [Details](#work-before-the-session)
-- [ ] **1. Radar height.** Measure floor → antenna centre on this unit and
+- [ ] **0. Software.** Pi on `feat/iwr-self-trigger`, updated. Flash IWR
+      firmware **1.0.7** (533,124 bytes) and keep the 1.0.6 image on the Pi.
+      The kiosk log shows `[IWR6843] Firmware 1.0.7` and no "flash" warning.
+      Write down the version and git id the board reports.
+      [Details](#bench-tests-at-home)
+- [ ] **1. H1 DSP scoring**, 2 minutes of swinging a club in front of the
+      unit. [Details](#h1-dsp-scoring)
+- [ ] **2. H2 Frame time**, three runs of 60 s of swinging.
+      [Details](#h2-frame-time)
+- [ ] **3. H3 Near-miss log**, one slow swing that does not fire.
+      [Details](#h3-near-miss-log)
+- [ ] **4. H4 OPS speed trigger on a wire**, 10 practice swings.
+      [Details](#h4-ops-speed-trigger-on-a-wire)
+- [ ] **5. Radar height.** Measure floor → antenna centre on this unit and
       put it in the launcher. The 0.04 m there was never measured.
       [Details](#measure)
-- [ ] **2. Can calibration.** Still not saved.
+- [ ] **6. Can calibration.** Still not saved.
       [Details](#iwr-azimuth-re-measure-with-the-can-then-save)
-- [ ] **3. Light for the camera.** A lamp that can stand beside the unit and
+- [ ] **7. Light for the camera.** A lamp that can stand beside the unit and
       light the ball. [Details](#camera-light-and-picture)
-- [ ] **4. Pi.** Old sessions copied off, at least 10 GB free, clock
+- [ ] **8. Pi.** Old sessions copied off, at least 10 GB free, clock
       synchronised. [Details](#pi-logs-that-survive-a-reboot)
-- [ ] **5. Pack.** Tape measure, laser, alignment stick, inclinometer, lamp,
-      the shot sheet, balls, tees, driver, 7-iron and wedge.
+- [ ] **9. Pack.** Tape measure, laser, alignment stick, inclinometer, lamp,
+      the jumper wire for the OPS pin, the shot sheet, balls, tees, driver,
+      7-iron and wedge.
 
 ### In the studio: set up
 
-- [ ] **6. Place the unit** where it stood on 2026-12-25, on the floor beside
-      the TrackMan, square to TrackMan's target line. Ball at **1.80 m**.
-      [Details](#placement)
-- [ ] **7. Measure** tee and net from the enclosure front, the ball height on
-      the mat **and** on the driver tee, and the tilt. Write down every raw
-      reading. [Details](#measure)
-- [ ] **8. Launcher:** the measured values, `--iwr6843-self-trigger-snr 3.0`,
-      `--debug`, `--session-location studio`. [Details](#start-and-check)
-- [ ] **9. Start** OpenFlight from the desktop icon.
-- [ ] **10. Empty bay, 60 s,** ball on the tee, nobody inside. It must not
-      fire. If it does, raise the SNR by 1 and repeat.
-- [ ] **11. Lamp on,** then check the camera preview: the kiosk must not
+- [ ] **10. Place the unit** where it stood on 2026-12-25, on the floor
+      beside the TrackMan, square to TrackMan's target line. Ball at
+      **1.80 m**. [Details](#placement)
+- [ ] **11. Measure** tee and net from the enclosure front, the ball height
+      on the mat **and** on the driver tee, and the tilt. Write down every
+      raw reading. [Details](#measure)
+- [ ] **12. Launcher:** the measured values,
+      `--iwr6843-self-trigger-snr 3.0`, `--debug`,
+      `--session-location studio`. [Details](#start-and-check)
+- [ ] **13. Start** OpenFlight from the desktop icon and the pin logger
+      (`session_tools/gpio_j3_logger.sh`).
+- [ ] **14. S1 Empty bay:** 3 minutes each at SNR 3, 2 and 1, ball on the
+      tee, nobody inside. Then back to SNR 3. [Details](#s1-empty-bay)
+- [ ] **15. Lamp on,** then check the camera preview: the kiosk must not
       report insufficient lighting.
-- [ ] **12. One test shot:** OPS speed, IWR dump and camera clip saved, and
-      TrackMan shows the shot. Note both clocks' times for it.
+- [ ] **16. One test shot:** OPS speed, IWR dump and camera clip saved, the
+      debug panel shows the shot's diagnostics, and TrackMan shows the shot.
+      Note both clocks' times for it.
 
 ### In the studio: the blocks, in order
 
@@ -107,25 +166,26 @@ One golfer per block. Restart the kiosk between blocks, so each block has its
 own session file.
 
 - [ ] **A. Non-shots, SNR 3, no ball hit:** 10 air swings over an empty tee,
-      10 practice swings beside a teed ball, 10 waggles at address, 5 stopped
-      takeaways, walking past the unit twice. Every fire here is false.
-      [Details](#block-a-non-shots)
-- [ ] **B. Address routine, 7-iron, SNR 3:** 10 shots after standing still
+      10 practice swings beside a teed ball, 10 practice swings over the
+      teed ball, 10 waggles at address, 5 stopped takeaways, walking past the
+      unit twice. Every fire here is false. [Details](#block-a-non-shots)
+- [ ] **B. 1.0.7 against 1.0.6, 7-iron, SNR 3, 1.80 m:** 25 shots by the
+      golfer of 2026-12-25. Mark each shot on time, early, backswing or lost.
+      [Details](#block-b-107-against-106)
+- [ ] **C. Address routine, 7-iron, SNR 3:** 10 shots after standing still
       for three seconds, then 10 with the normal waggle.
-      [Details](#block-b-address-routine)
-- [ ] **C. SNR 2 against 3, 7-iron, same golfer:** 20 shots at SNR 3, restart,
-      20 at SNR 2. [Details](#block-c-snr-2-against-3)
-- [ ] **D. 2.0 m, 7-iron then sand wedge:** move the ball, re-tape, set
-      `--iwr6843-tee-m`, 15 shots each at the SNR picked in C.
-      [Details](#block-d-20-m)
-- [ ] **E. Driver on a tee:** set `--iwr6843-ball-height-m` to the teed ball,
-      15 shots. Compare the OPS ball speed with TrackMan on every shot and
-      mark each misread. [Details](#block-e-driver-on-a-tee)
-- [ ] **F. Only if a trigger fix was flashed:** repeat C's 20 shots at SNR 3
-      with it.
-- [ ] **G. If there is time:** 10 low punches and 10 chips with the wedge
-      (slow balls for the ball search), then 15 shots without `--debug` to
-      count how many shots the read-back costs.
+      [Details](#block-c-address-routine)
+- [ ] **D. SNR 2 against 3, 7-iron, same golfer:** 20 shots at SNR 2, to set
+      beside block B's 25 at SNR 3. [Details](#block-d-snr-2-against-3)
+- [ ] **E. OPS speed trigger:** kiosk in `--trigger hardware`, 10 practice
+      swings, then 15 shots with the 7-iron.
+      [Details](#block-e-ops-speed-trigger-with-shots)
+- [ ] **F. 2.0 m, 7-iron then sand wedge:** move the ball, re-tape, set
+      `--iwr6843-tee-m`, 15 shots each. [Details](#block-f-20-m)
+- [ ] **G. Driver on a tee:** set `--iwr6843-ball-height-m` to the teed
+      ball, 15 shots. [Details](#block-g-driver-on-a-tee)
+- [ ] **I. Read-back cost:** 15 shots without `--debug`.
+      [Details](#block-i-read-back-cost)
 
 All day:
 
@@ -133,33 +193,142 @@ All day:
   shot, air swing, waggle, or a shot OpenFlight did not show.
 - Switch the club in TrackMan when you switch it in the kiosk.
 - Wait until the kiosk shows the shot before the next swing (7-10 s).
-- After each block, look at the kiosk log for rejected triggers.
+- After each block, look at the kiosk log for rejected triggers, and read the
+  near-miss log if a shot was missed (step H3 says how).
 
 ### Back home
 
-- [ ] **13. Copy everything off the Pi** before powering it down: session
-      logs, `iwr6843/`, `terminal_logs/`, the camera folder, the launcher.
-- [ ] **14. TrackMan export** through SwingSync.
-- [ ] **15. Pair and count** with `pair_trackman.py` from the
+- [ ] **17. Copy everything off the Pi** before powering it down: session
+      logs, `iwr6843/`, `terminal_logs/`, the camera folder, the launcher,
+      the pin log (`ops_j3_*.log`) and the near-miss notes.
+- [ ] **18. TrackMan export** through SwingSync.
+- [ ] **19. Pair and count** with `pair_trackman.py` from the
       [2026-12-25 report](reports/studio-session-2026-12-25/README.md).
       [Details](#after-the-session)
-- [ ] **16. Publish** the session as a release.
+- [ ] **20. Publish** the session as a release, and post block B's counts in
+      [openflight #500](https://github.com/open-flight/openflight/issues/500).
 
 ### Testing with Mathijs
 
 Mathijs tests the IWR firmware builds on his rig; the development stays here.
 
-- **His rig as a second one.** Empty-room and waggle counts at SNR 1, 2 and 3
-  on firmware 1.0.6, with `--debug`, so each false fire keeps its record.
-- **Early fires.** The same count as here: for each real shot, the OPS's
-  `impact_offset_from_trigger_ms` and the fire rule.
+- **His rig as a second one for 1.0.7.** The same three counts as here:
+  empty-room fires at SNR 1, 2 and 3, the non-shots of block A, and a block
+  of shots with notes saying which swings were shots.
+- **Missed shots.** After each one, `triggerLog nearmiss` with the kiosk
+  stopped.
 - **Where the code goes.** A branch off `feat/iwr-self-trigger` in
-  open-flight/openflight. Bump the firmware version and quote the git id in
-  every report.
+  open-flight/openflight. Quote the firmware version and git id in every
+  report.
 
 ---
 
 Everything below explains the steps above.
+
+## Bench tests at home
+
+None of these needs the studio or a ball. H1 and H2 need movement the trigger
+can track, so swing a club in front of the unit while they run: an empty room
+gives the rules nothing to do. Stop the kiosk first; it owns the radar's
+port.
+
+**Flash 1.0.7** as described under "Flash From The Raspberry Pi" in
+[the firmware guide](https://github.com/open-flight/openflight/blob/feat/iwr-self-trigger/docs/development/firmware.md#flash-from-the-raspberry-pi).
+Then flash 1.0.6 once and 1.0.7 again, so the way back is known before the
+studio. The image files are `firmware/releases/openflight_iwr6843_v1.0.7.bin`
+and `..._v1.0.6.bin` in the openflight checkout.
+
+### H1: DSP scoring
+
+- **Question.** The board scores the trigger's range bins on its DSP core by
+  default. Does that run without errors on this board? No board
+  result is recorded yet
+  ([openflight #489](https://github.com/open-flight/openflight/issues/489)).
+- **Do.** Swing in front of the unit for the two minutes it asks for:
+
+  ```bash
+  cd ~/openflight
+  .venv/bin/python scripts/hardware-test/iwr6843_dsp_probe.py --acceptance --seconds 60
+  ```
+
+- **Write down.** The whole output, and the exit status (`echo $?`).
+- **Result that settles it.** Exit status 0: every ping answered, no mismatch
+  between the two cores, no fallback, no dropped or stale frame. Anything
+  else goes in #489 with the output.
+
+### H2: Frame time
+
+- **Question.** How much of a 2 ms frame does the trigger's work take, and
+  does the ball detector take time the trigger needs?
+- **Do.** Three runs of 60 s, swinging in each:
+
+  ```bash
+  .venv/bin/python scripts/hardware-test/iwr6843_frame_budget.py --save ~/frame-budget
+  ```
+
+- **Write down.** The table it prints and its last line. Keep the
+  `~/frame-budget` folder.
+- **Result that settles it.** The stages' total against the 2,000 µs frame in
+  each mode, and whether frames are late or dropped only with the ball
+  detector on or following. Post the table in
+  [openflight #428](https://github.com/open-flight/openflight/issues/428).
+- **If there is time:** the same script with
+  `--config config/iwr6843_l3dump_adaptive_64f2ms_53bin_a16_window_hann.cfg`.
+  It says whether the Adaptive16 profile keeps up at 2 ms at all
+  ([openflight #498](https://github.com/open-flight/openflight/issues/498)).
+
+### H3: Near-miss log
+
+- **Question.** After a swing the trigger did not fire on, does the board
+  hold a record of it, and is the record still there once the kiosk has been
+  stopped? Whether it survives the kiosk's stop has not been checked.
+- **Do.** Start the kiosk as for a session. Swing slowly past the tee, slow
+  enough that nothing fires. Stop the kiosk, then:
+
+  ```bash
+  cd ~/openflight
+  .venv/bin/python -c "
+  from openflight.iwr6843.driver import IWR6843Radar
+  with IWR6843Radar() as radar:
+      print(radar.cmd('triggerLog nearmiss', 2.0))"
+  ```
+
+- **Write down.** The reply.
+- **Result that settles it.** A `nearrange` or `nearleave` line for the swing
+  means the log can be read between blocks in the studio. `held=0` means the
+  kiosk's stop clears it; say so in
+  [openflight #492](https://github.com/open-flight/openflight/issues/492),
+  and in the studio note missed shots on the sheet only.
+
+The board keeps the last three swings it did not fire on, so read it after a
+missed shot, not at the end of the day.
+
+### H4: OPS speed trigger on a wire
+
+- **Question.** When the OPS triggers itself on speed, does its detection
+  output (J3 pin 1) move at that moment? It moved 0.17 ms after a freeze the
+  Pi commanded (2026-11-01); nobody has looked at it on the OPS's own
+  trigger. And does a practice swing fire the OPS, as its speed-only reading
+  suggests?
+- **Do.**
+  - Check the OPS firmware: it must be 1.3.2 or later for this mode. Send
+    `?V` on its port.
+  - Wire J3 pin 1 to the Pi's pin 12 (GPIO18), as on 2026-11-01, and start
+    the logger: `session_tools/gpio_j3_logger.sh`.
+  - Start the kiosk with `--trigger hardware` and without
+    `--iwr6843-self-trigger` (the kiosk does not run the two together).
+    Check first that it starts with your launcher's other flags.
+  - 10 practice swings in front of the unit, one every 10 s, then walk past
+    it twice.
+- **Write down.** For each swing: did the kiosk log a hardware capture, and
+  was it accepted or rejected. Keep the pin log.
+- **Result that settles it.**
+  - An edge in the pin log at each capture: the wire works, and block E can
+    time it against impact. No edges: the path needs another signal, and
+    block E only measures the timing from the OPS's own data.
+  - How many of the 10 practice swings fired, and how many the kiosk
+    accepted as shots. The kiosk only asks for some outbound speed of 35 mph
+    or more, which a club alone has.
 
 ## Work before the session
 
@@ -168,20 +337,14 @@ fire record, and the paired table says which fires were early.
 
 | What | Data | Question |
 | --- | --- | --- |
-| Early `leave` fires | 11 dumps of 2026-12-25 (`trigger_timing` = `early`, `fire_source` = `leave`), Cobae's Rec 6 | What did the rule take for the ball 23-69 ms before impact? On Cobae's Rec 6 the replay fires 11 frames later than the board, so the replay must reproduce the fire first. |
-| Backswing fires | 8 dumps (`backswing`): 4 on `leave`, 3 on `range`/`crossing`, 1 without a record | Which track fired them 0.8 s before impact? |
-| Lost shots | 13 TrackMan shots of the main session: 7 with a rejected trigger, 6 with none | How many fell inside the read-back of the fire before ([openflight #427](https://github.com/open-flight/openflight/issues/427))? |
+| A way back on a running board | none: firmware work | A command for the `leave` rule's confirmation and two kiosk flags, so a 1.0.7 that loses shots can be set back without a flash ([openflight #491](https://github.com/open-flight/openflight/issues/491)). If it is built before the session, it comes as a new firmware version; note it. |
+| Near-miss log in the session log | none: kiosk work | The kiosk reading the log with every capture, so H3's hand step is not needed ([openflight #492](https://github.com/open-flight/openflight/issues/492)). |
+| Backswing fires | 8 dumps of 2026-12-25 (`backswing`): 4 on `leave`, 3 on `range`/`crossing`, 1 without a record | Which of them still fire in the 1.0.7 replay, and on what? |
+| Lost shots | 13 TrackMan shots of the main session: 7 with a rejected trigger, 6 with none | How many fell inside the read-back of the fire before ([openflight #495](https://github.com/open-flight/openflight/issues/495))? |
 | Driver half-speed readings | 9 OPS captures, raw I/Q in the session logs | Where is the ball's peak in the spectrum, and what was picked instead ([openflight #393](https://github.com/open-flight/openflight/issues/393))? |
 | Club speed bias | all on-time shots | 7-iron 6 mph low, wedge 6 mph high, driver 28 mph low ([openflight #309](https://github.com/open-flight/openflight/issues/309)) |
-| No-ball verdict | 27 real shots called "no ball"; Cobae's 4 practice swings passed | It needs the early fires fixed first, then a rule that survives the follow-through ([openflight #425](https://github.com/open-flight/openflight/issues/425)) |
 | Pi launch angle on the 7-iron | 10 shots, 5.4° low, sd 1.8° | Does a replay with the measured radar height move it? The wedge is not low, so one height error may not explain both. |
-| SNR picked by the unit | the empty-bay runs at SNR 1, 2, 3 | A floor measured at startup instead of a fixed number ([openflight #424](https://github.com/open-flight/openflight/issues/424)) |
-| OPS transmit power | none yet | The kiosk sets level 3 at start and the debug panel has a TX Power control. Check at home that it takes effect in rolling-buffer mode; if it does, block E gets a second half at lower power. |
-| Shot feedback in the kiosk | every shot of 2026-12-25 | The debug panel shows the OPS side only. Per shot it should also say: impact against the trigger (early or on time), the fire rule, whether the IWR saw the ball, where the launch angle came from and why one was withheld, the board's verdict, the share of clipped OPS samples, and a warning when the smash factor is not believable. A rejected trigger and the read-back time should be visible too. All of it is already in the session log. |
-
-If one of these gives a firmware or a setting to try, it comes to the session
-as block F. The kiosk feedback matters most for the day itself: with it, the
-early fires would have shown after five shots instead of at home.
+| OPS transmit power | none yet | The kiosk sets level 3 at start and the debug panel has a TX Power control. Check at home that it takes effect in rolling-buffer mode; if it does, block G gets a second half at lower power. |
 
 ## At home, before the session
 
@@ -361,14 +524,14 @@ values.
 ### Start and check
 
 - [ ] Start OpenFlight from the desktop icon, not over SSH (Ctrl+C must work).
-- [ ] The kiosk log shows `[IWR6843] Firmware` with the version you expect,
+- [ ] The kiosk log shows `[IWR6843] Firmware 1.0.7` and no "flash" warning,
       `[IWR6843] Calibration:` with the saved file, and the self-trigger line
       with the tee bin and SNR you set.
 - [ ] The `Not measured for this setup` warning lists only what you really
       did not measure.
-- [ ] **Empty bay, 60 s:** ball on the tee, nobody inside. Count the
-      `self-trigger fired` lines; it should be 0. On 2026-12-25 SNR 3 and
-      SNR 2 gave 0, SNR 1 gave about five a minute.
+- [ ] **Empty bay:** test [S1](#s1-empty-bay), 3 minutes at each SNR.
+- [ ] The pin logger is running: `session_tools/gpio_j3_logger.sh` prints
+      its log's path.
 - [ ] At least ~10 GB free (`df -h /`).
 - [ ] One test shot: OPS I/Q, IWR dump and camera clip all present, the
       session log's `trigger_offset_ms` reads about 68, and TrackMan shows the
@@ -393,8 +556,8 @@ positions are in the
       2026-12-25 TrackMan read all 69 shots of the first golfer left of its
       target (median 3.3°), so either the golfer pulls or the stance was not
       on TrackMan's line.
-- [ ] Ball **1.80 m** from the enclosure front for blocks A to C, **2.00 m**
-      for block D. The standard distance is not decided
+- [ ] Ball **1.80 m** from the enclosure front for blocks A to E, **2.00 m**
+      for block F. The standard distance is not decided
       ([openflight #385](https://github.com/open-flight/openflight/issues/385));
       both are being compared. Move the ball, not the unit, and re-tape after
       every move.
@@ -402,67 +565,161 @@ positions are in the
       down the time and the TrackMan shot number: on 2026-12-25 the placement
       was corrected mid-block and the shot it happened on is not known.
 
+## S1: Empty bay
+
+- **Question.** How often does firmware 1.0.7 fire with nobody in the bay?
+  On 1.0.6 SNR 1 fired 14 times in 3 minutes and SNR 2 and 3 not at all. A
+  floor per bin
+  ([openflight #424](https://github.com/open-flight/openflight/issues/424))
+  is only worth building if 1.0.7 still fires here.
+- **Do.** Ball on the tee, nobody inside, 3 minutes each at SNR 3, SNR 2 and
+  SNR 1. Restart the kiosk for each. End on SNR 3.
+- **Write down.** The `self-trigger fired` lines per run, and the start time
+  of each run.
+- **Result that settles it.** Fires per minute at each SNR. Zero at SNR 1
+  means the stricter rules are enough for an empty bay. If SNR 3 fires at
+  all, raise it by 1 and write that down: every block then runs at that SNR.
+
 ## Block A: non-shots
 
-The practice-swing work needs captures that must not be shots, with a
-reference beside them. Cobae's set has four; no TrackMan session has any.
-
-- Kiosk settings as for the shots (SNR 3, `--debug`).
-- Say what each one is before doing it and write it down in order: 10 air
-  swings over an empty tee, 10 practice swings beside a teed ball, 10 waggles
-  at address, 5 stopped takeaways, walking past the unit twice.
-- Leave 10 s between them, so a fire's read-back does not hide the next one.
-- Every fire is false. Each carries its fire record, and TrackMan showing
-  nothing confirms that no ball left.
-- What it feeds: the no-ball verdict
+- **Question.** Which movements without a ball fire the trigger on 1.0.7,
+  and what does the board say about each fire? No TrackMan session has any
+  non-shots, and Cobae's set has four.
+- **Do.** SNR 3, `--debug`. Say what each one is before doing it and leave
+  10 s between them, so a fire's read-back does not hide the next one:
+  - 10 air swings over an empty tee;
+  - 10 practice swings beside a teed ball;
+  - 10 practice swings over the teed ball, not touching it
+    ([openflight #499](https://github.com/open-flight/openflight/issues/499));
+  - 10 waggles at address;
+  - 5 stopped takeaways;
+  - walking past the unit twice.
+- **Write down.** On the sheet, in order: what it was, and whether the kiosk
+  showed a shot, a rejected trigger or nothing.
+- **Result that settles it.** Fires per kind of movement, out of its count.
+  Every fire is false, and TrackMan showing nothing confirms that no ball
+  left. For each fire: the fire rule and the board's no-ball verdict
   ([openflight #425](https://github.com/open-flight/openflight/issues/425)),
-  which passed 4 of 4 practice swings as shots on Cobae's set, and the waggle
-  fires ([openflight #426](https://github.com/open-flight/openflight/issues/426)).
+  which passed 4 of 4 practice swings as shots on Cobae's set.
 
-## Block B: address routine
+## Block B: 1.0.7 against 1.0.6
 
-Eight of 62 paired shots fired about 0.8 s before impact, and 19 more
-TrackMan shots had a rejected trigger or none. This block asks whether movement at
-address is what sets those off.
+The main test of the day
+([openflight #500](https://github.com/open-flight/openflight/issues/500)).
 
-- 7-iron, SNR 3, one golfer.
-- 10 shots: address the ball, stand still for a count of three, swing.
-- 10 shots: the normal routine with a waggle.
-- Count per half: on time, early, backswing, lost. If the still half is
-  clean, the trigger needs to ignore what happens before the takeaway.
+- **Question.** Does 1.0.7 fire early less often than 1.0.6 did, and does it
+  lose shots doing so? Replay says fewer wrong fires and at most 4 of 38
+  on-time shots lost on the 2026-12-25 captures; a replay cannot see a shot
+  the board never fired on.
+- **Do.** Everything as in the main session of 2026-12-25: the same golfer,
+  7-iron, ball at 1.80 m, SNR 3, `--debug`. 25 shots. After each shot look at
+  the debug panel's line for impact against the trigger.
+- **Write down.** Per shot: TrackMan's number, and one of
+  - **on time**: the kiosk shows the shot with a ball speed;
+  - **early**: the kiosk shows a shot or a rejected trigger before impact
+    (the panel says early, or the board says no ball);
+  - **backswing**: it fired during the takeaway;
+  - **lost**: TrackMan has the shot and the kiosk shows nothing.
 
-## Block C: SNR 2 against 3
+  After a lost shot, read the near-miss log (step H3) before the next swing
+  if H3 showed it can be read.
+- **Result that settles it.** Against 2026-12-25 on firmware 1.0.6:
 
-- 7-iron, the same golfer, 20 shots at SNR 3, restart, 20 at SNR 2.
-- Before each half: the 60 s empty bay.
-- Compare the four counts (on time, early, backswing, lost) and the share of
-  `leave` fires. On 2026-12-25 the SNR 2 block had a slower golfer and topped
+  | Count | 1.0.6 on 2026-12-25 | In 25 shots, 1.0.6's rate would give |
+  | --- | --- | --- |
+  | Early or backswing | 24 of 62 paired shots | about 10 |
+  | Lost (rejected trigger or none) | 13 of 51 TrackMan shots | about 6 |
+
+  The 2026-12-25 counts cover the 7-iron, the driver and the sand wedge
+  together. A rule of thumb for 25 shots: 3 or fewer early or backswing fires says the
+  new rules work on the board; 8 or more says they do not; in between, hit 25
+  more. More than 6 lost says 1.0.7 costs shots.
+- **If 1.0.7 loses shots.** Flash 1.0.6, repeat the 25 shots, and flash
+  1.0.7 again. That is the only clean comparison on one day, and it takes
+  the time of blocks F and G.
+
+## Block C: address routine
+
+- **Question.** Is it movement at address that sets off the fires 0.8 s
+  before impact? Eight of 62 paired shots fired there on 2026-12-25.
+- **Do.** 7-iron, SNR 3, one golfer.
+  - 10 shots: address the ball, stand still for a count of three, swing.
+  - 10 shots: the normal routine with a waggle.
+- **Write down.** Per shot, the same four marks as block B.
+- **Result that settles it.** Backswing fires in each half. If the still
+  half has none and the waggle half has some, the trigger needs to ignore
+  what happens before the takeaway. If block B had no backswing fire at all,
+  skip this block.
+
+## Block D: SNR 2 against 3
+
+- **Question.** Does SNR 2 give more on-time triggers than SNR 3 for the
+  same golfer? On 2026-12-25 the SNR 2 block had a slower golfer and topped
   drives, so it could not be compared.
-- Use the better one for blocks D and E.
+- **Do.** The golfer and club of block B, SNR 2, restart, 3 minutes of empty
+  bay if S1 did not cover it, then 20 shots.
+- **Write down.** Per shot, the same four marks.
+- **Result that settles it.** The four counts and the share of `leave` fires
+  at SNR 2, beside block B's at SNR 3. Use the better one for blocks F and G.
 
-## Block D: 2.0 m
+## Block E: OPS speed trigger with shots
 
-The 7-iron and the sand wedge were only hit at 1.8 m on 2026-12-25; the
-driver misread at both distances.
+- **Question.** When does the OPS's own speed trigger fire against impact,
+  and how much does that vary from shot to shot? It decides whether that
+  trigger could freeze the IWR
+  ([openflight #494](https://github.com/open-flight/openflight/issues/494)):
+  the IWR's 48 ms capture holds the shot only if the freeze comes within
+  about 18 ms after impact and not long before it.
+- **Do.** Kiosk in `--trigger hardware` without `--iwr6843-self-trigger`, as
+  in H4, with the pin logger running.
+  - 10 practice swings beside the teed ball, 10 s apart.
+  - 15 shots with the 7-iron.
+- **Write down.** Per swing: what it was, TrackMan's number for the shots,
+  and whether the kiosk showed a shot, a rejected capture or nothing.
+- **Result that settles it.**
+  - Per shot, `impact_offset_from_trigger_ms` from the session log: the
+    middle value and the spread. A spread of a few milliseconds makes the
+    path worth building; tens of milliseconds do not fit the 48 ms capture.
+  - Practice swings that fired, and how many the kiosk showed as shots.
+  - Shots the OPS did not trigger on at all.
+- **Skip it** if H4 found the OPS firmware too old or the kiosk would not
+  start in this mode.
 
-- Move the ball to 2.00 m, re-tape, set `--iwr6843-tee-m 2.00`, restart, run
-  the 60 s empty bay.
-- 15 shots with the 7-iron, 15 with the sand wedge.
-- Compare with 1.8 m: OPS ball and club speed against TrackMan, the Pi launch
-  angle (7-iron 5.4° low, wedge 1.5° high at 1.8 m), and how often the board
-  finds the ball.
+## Block F: 2.0 m
 
-## Block E: driver on a tee
+- **Question.** Do the 7-iron and the sand wedge read the same at 2.0 m as
+  at 1.8 m? They were only hit at 1.8 m on 2026-12-25.
+- **Do.** Move the ball to 2.00 m, re-tape, set `--iwr6843-tee-m 2.00`,
+  restart, one minute of empty bay. 15 shots with the 7-iron, 15 with the
+  sand wedge.
+- **Write down.** The raw tape reading, and the four marks per shot.
+- **Result that settles it.** Against 1.8 m: OPS ball and club speed error,
+  the Pi launch angle (7-iron 5.4° low, wedge 1.5° high at 1.8 m), and how
+  often the board finds the ball.
 
-- Set `--iwr6843-ball-height-m` to the measured height of the teed ball and
-  restart.
-- 15 shots, at the distance block D ended on.
-- After each shot compare the kiosk's ball speed with TrackMan's. Mark the
-  ones that read low, and whether they read about half.
-- Note which driver it is. On 2026-12-25 two were used.
-- The OPS raw I/Q of every shot is in the session log, so the misreads can be
-  taken apart afterwards
+## Block G: driver on a tee
+
+- **Question.** Why does the OPS read the driver low? Nine of 22 on-time
+  driver shots did, five of them at half the true speed.
+- **Do.** Set `--iwr6843-ball-height-m` to the measured height of the teed
+  ball and restart. 15 shots, at the distance block F ended on.
+- **Write down.** After each shot the kiosk's ball speed beside TrackMan's;
+  mark the ones that read low and whether they read about half. Note which
+  driver it is: on 2026-12-25 two were used.
+- **Result that settles it.** The misreads, each with its raw OPS capture in
+  the session log, to take apart afterwards
   ([openflight #393](https://github.com/open-flight/openflight/issues/393)).
+
+## Block I: read-back cost
+
+- **Question.** How many shots does the read-back cost? With `--debug` every
+  fire is followed by 7-10 s in which the radar sees nothing.
+- **Do.** Remove `--debug`, restart, 15 shots at the pace you would normally
+  play.
+- **Write down.** TrackMan's number per shot and whether the kiosk showed
+  it. No `.l3dump` is saved in this block.
+- **Result that settles it.** Lost shots out of 15, beside block B's lost
+  count with `--debug`.
 
 ## Camera: record every trigger for offline tests
 
@@ -562,7 +819,14 @@ check is free:
       are the two independent measures of an early fire.
 - [ ] Block A: every fire with what the sheet says moved, and the board's
       no-ball verdict for it.
-- [ ] Block E: the OPS spectrum of each misread driver shot.
+- [ ] Block B: the four counts beside 2026-12-25's, posted in
+      [openflight #500](https://github.com/open-flight/openflight/issues/500)
+      with the firmware's version and git id.
+- [ ] Block E and H4: the spread of `impact_offset_from_trigger_ms`, the
+      practice swings that fired, and what the pin log shows, posted in
+      [openflight #494](https://github.com/open-flight/openflight/issues/494).
+- [ ] H1 and H2: the outputs posted in openflight #489 and #428.
+- [ ] Block G: the OPS spectrum of each misread driver shot.
 - [ ] Camera: if the lamp was enough, label the clips of the early and
       backswing fires (what the club was doing at the trigger frame).
 - [ ] **Setup notes** in the release README, as every shared capture needs:
