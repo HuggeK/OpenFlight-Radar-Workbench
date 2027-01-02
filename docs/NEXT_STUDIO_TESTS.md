@@ -26,6 +26,8 @@ time runs out, the rows below them wait for the next visit.
 | C | Address routine | Is it movement at address that sets off the backswing fires? | Studio | Backswing fires after standing still against after a waggle | Should |
 | D | SNR 2 against 3 | Which SNR gives more on-time triggers for the same golfer? | Studio | The four counts per SNR | Should |
 | E | OPS speed trigger with shots | When does the OPS's own trigger fire against impact, and how much does that vary? | Studio | `impact_offset_from_trigger_ms` per shot; fires on practice swings | Should |
+| J | OPS trigger freezes the IWR | Does the IWR's capture hold the shot when the OPS's trigger freezes it through the Pi, and is the launch angle right? | Studio | Per shot: `OPS trigger -> IWR freeze` and `impact in the IWR's ring`; launch angle against TrackMan | If time |
+| K | Both triggers side by side | How many shots get a launch angle when each radar triggers itself? | Studio | Shots with and without a launch angle; the spread of `OPS trigger -> IWR fire`; practice swings shown as shots | If time |
 | F | 2.0 m | Do the 7-iron and the wedge read the same at 2.0 m as at 1.8 m? | Studio | OPS speeds and launch angle against TrackMan at both distances | If time |
 | G | Driver on a tee | Why does the OPS read the driver low? | Studio | Each misread marked, with its raw OPS capture | If time |
 | I | Read-back cost | How many shots does `--debug` cost? | Studio | Lost shots in 15 swings without it | If time |
@@ -35,7 +37,7 @@ Tests H1 to H3 and block B are what
 for before more is built on 1.0.7. All the self-trigger work is tracked in
 [openflight #501](https://github.com/open-flight/openflight/issues/501).
 
-**What changed since 2026-12-25 (updated 2026-12-29):**
+**What changed since 2026-12-25 (updated 2027-01-02):**
 
 - **Firmware 1.0.7 exists and has not run on a board.** The range rules wait
   for a fourth club point, and the `leave` rule fires only when the ball is
@@ -71,6 +73,19 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
   Two things are not known: whether the OPS's pin moves on its own trigger,
   and when that trigger fires against impact. The OPS reads speed only, so a
   practice swing should fire it too. Tests H4 and E measure all three.
+- **Two experimental kiosk modes use the OPS's own trigger (2027-01-02).**
+  Both are draft pull requests, so the Pi needs each one's branch in its
+  own clone. Neither has been tried with shots.
+  - [openflight #531](https://github.com/open-flight/openflight/pull/531),
+    `--iwr6843-ops-freeze`: the OPS's trigger freezes the IWR through the
+    Pi, without a wire and without the IWR's own rules. It freezes on the
+    message OPS firmware 1.3.3 sends when it triggers, and the launch angle
+    comes from the Pi's own reading of the capture. At home on 2027-01-02
+    it froze the IWR on 12 of 12 hand waves. Block J.
+  - [openflight #521](https://github.com/open-flight/openflight/pull/521),
+    `--trigger hardware --iwr6843-self-trigger`: each radar triggers
+    itself and the kiosk pairs the two captures by time. A shot the IWR's
+    rules miss still shows, with speeds and no launch angle. Block K.
 - **Frame time is still not measured**
   ([openflight #428](https://github.com/open-flight/openflight/issues/428)).
   The script for it is merged; test H2 is its first run.
@@ -193,6 +208,15 @@ own session file.
 - [ ] **E. OPS speed trigger:** kiosk in `--trigger hardware`, 10 practice
       swings, then 15 shots with the 7-iron.
       [Details](#block-e-ops-speed-trigger-with-shots)
+- [ ] **J. OPS trigger freezes the IWR (if time, after E):** the clone of
+      openflight #531, `--trigger hardware --iwr6843-ops-freeze --debug
+      --iwr6843-full-capture`,
+      15 shots with the 7-iron.
+      [Details](#block-j-ops-trigger-freezes-the-iwr)
+- [ ] **K. Both triggers side by side (if time):** the clone of openflight
+      #521, `--trigger hardware --iwr6843-self-trigger --debug`, 20 shots,
+      then 10 practice swings.
+      [Details](#block-k-both-triggers-side-by-side)
 - [ ] **F. 2.0 m, 7-iron then sand wedge:** move the ball, re-tape, set
       `--iwr6843-tee-m`, 15 shots each. [Details](#block-f-20-m)
 - [ ] **G. Driver on a tee:** set `--iwr6843-ball-height-m` to the teed
@@ -736,6 +760,70 @@ The main test of the day
   - Shots the OPS did not trigger on at all.
 - **Skip it** if H4 found the OPS firmware too old or the kiosk would not
   start in this mode.
+
+## Block J: OPS trigger freezes the IWR
+
+- **Question.** Does the IWR's capture hold the shot when the OPS's own
+  trigger freezes it through the Pi, and is the launch angle the Pi reads
+  from it right?
+  ([openflight #531](https://github.com/open-flight/openflight/pull/531),
+  draft, for
+  [openflight #494](https://github.com/open-flight/openflight/issues/494).)
+- **Before.** The pull request's branch in its own clone on the Pi, built
+  there. Run block E first: its `impact_offset_from_trigger_ms` says when the
+  OPS fires against impact, which decides whether this can work at all.
+- **Do.** Start the clone's kiosk with your usual radar flags, without
+  `--iwr6843-self-trigger`, and with
+  `--trigger hardware --iwr6843-ops-freeze --debug
+  --iwr6843-full-capture`. The full capture takes 7 s to read back, so wait
+  for the ready tone before every swing. Without that flag `--debug` saves
+  a smaller capture in 1.5 s, which is enough for normal play but not for
+  finding out why an angle is missing.
+  - Read the start-up line `[IWR6843] OPS freeze: ...`. It says how long
+    before and after impact the OPS may fire for the capture to hold the
+    shot.
+  - 15 shots with the 7-iron. Wait for each shot to show (the capture is
+    read back every time, 7-10 s).
+  - If fewer than half the shots get a launch angle and there is time:
+    restart with
+    `--iwr6843-config config/iwr6843_l3dump_wide_24f3ms_53bin_iq16_window_hann.cfg`
+    (a capture of 72 ms instead of 48) and hit 15 more.
+- **Write down.** TrackMan's number and launch angle for each shot, and
+  whether the kiosk showed a launch angle.
+- **Result that settles it.**
+  - Per shot, from the kiosk log: `OPS trigger -> IWR freeze: <n> ms` and
+    `impact in the IWR's ring: <n> ms into its 48 ms`, or `not found`.
+  - Shots with a launch angle out of 15, and each angle against TrackMan's.
+  - Shots with ball speed and with spin out of 15, beside block E's: the OPS
+    records the same 111 ms after its trigger in both.
+- **Skip it** if block E shows the OPS firing more than about 45 ms before
+  impact, or with a spread of tens of milliseconds. Between 31 and 45 ms
+  before impact, or after it, start on the 3 ms profile: by arithmetic the
+  2 ms capture holds a shot the OPS fires on from 31 ms before impact to
+  1 ms after it, and the 3 ms one from 46 ms before to 10 ms after.
+
+## Block K: both triggers side by side
+
+- **Question.** How many shots get a launch angle when each radar triggers
+  itself, and how far apart do the two triggers fire?
+  ([openflight #521](https://github.com/open-flight/openflight/pull/521),
+  draft, for
+  [openflight #520](https://github.com/open-flight/openflight/issues/520).)
+- **Before.** The pull request's branch in its own clone on the Pi, built
+  there.
+- **Do.** Start the clone's kiosk with your usual radar flags and
+  `--trigger hardware --iwr6843-self-trigger --debug`.
+  - 20 shots with the 7-iron.
+  - 10 practice swings beside the teed ball, 10 s apart.
+- **Write down.** Per swing: what it was, TrackMan's number for the shots,
+  and whether the kiosk showed a shot with a launch angle, a shot without
+  one, or nothing.
+- **Result that settles it.**
+  - Shots with and without a launch angle out of 20, beside block B's count
+    of lost shots on the same rules.
+  - `OPS trigger -> IWR fire: <n> ms` per paired shot: the middle value and
+    the spread. The kiosk pairs captures up to 0.75 s apart.
+  - Practice swings shown as shots out of 10.
 
 ## Block F: 2.0 m
 
