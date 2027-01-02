@@ -773,6 +773,12 @@ The main test of the day
 - **Do.** Start the clone's kiosk with your usual radar flags, without
   `--iwr6843-self-trigger`, and with
   `--trigger hardware --iwr6843-ops-freeze --debug`.
+  - First, one fire (a hand past the radar is enough) and read the kiosk
+    log for `[OPS] Output before the capture, <n> ms before its first
+    bytes`. The OPS here runs firmware 1.3.3, which OmniPreSense said sends
+    a message the moment it triggers; nobody has recorded it. Write the
+    line down, or that it is absent. A message that arrives at the trigger
+    is a better moment to freeze on than the one this block tests.
   - Read the start-up line `[IWR6843] OPS freeze: ...`. It says how long
     before and after impact the OPS may fire for the capture to hold the
     shot.
