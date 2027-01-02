@@ -1,0 +1,53 @@
+17:13 normal (171317): firmware 1.0.6, IWR self-trigger freezes the OPS
+  triggers: {'rejected': 10, 'accepted': 17}
+  rejected: {'no_outbound_speed': 10}
+  accepted, by clip: {'practice_swing': 1, 'unclear': 3, 'no_swing': 2, 'hit': 10, 'backswing': 1}
+  rejected, by clip: {'no_swing': 6, 'backswing': 4}
+  accepted with an IWR capture: 17
+  launch angle source, hits only: {'estimated': 10}
+  hits with an angle the Pi accepted: 7 of 10
+
+17:39 pr531_default (173927): firmware 1.0.6, OPS trigger freezes the IWR, limits 25/25
+  triggers: {}
+  rejected: {}
+  accepted, by clip: {}
+  rejected, by clip: {}
+  accepted with an IWR capture: 0
+  launch angle source, hits only: {}
+  hits with an angle the Pi accepted: 0 of 0
+
+17:45 pr531_mag15 (174536): firmware 1.0.6, OPS trigger freezes the IWR, magnitude 15
+  triggers: {'rejected': 19, 'accepted': 1}
+  rejected: {'no_ball_speed': 19}
+  accepted, by clip: {'practice_swing': 1}
+  rejected, by clip: {'': 14, 'no_swing': 4, 'backswing': 1}
+  accepted with an IWR capture: 1
+  launch angle source, hits only: {}
+  hits with an angle the Pi accepted: 0 of 0
+
+17:46 pr531_50_50 (174645): firmware 1.0.6, OPS trigger freezes the IWR, limits 50/50
+  triggers: {'accepted': 31, 'rejected': 1}
+  rejected: {'parse_failed': 1}
+  accepted, by clip: {'hit': 26, 'practice_swing': 4, 'no_clip': 1}
+  rejected, by clip: {'not_checked': 1}
+  accepted with an IWR capture: 30
+  launch angle source, hits only: {'estimated': 20, 'radar': 6}
+  hits with an angle the Pi accepted: 6 of 26
+
+18:14 both_106 (181448): firmware 1.0.6, each radar on its own trigger
+  triggers: {'accepted': 11}
+  rejected: {}
+  accepted, by clip: {'no_clip': 7, 'hit': 4}
+  rejected, by clip: {}
+  accepted with an IWR capture: 4
+  launch angle source, hits only: {'radar': 1, 'estimated': 3}
+  hits with an angle the Pi accepted: 3 of 4
+
+18:31 both_110 (183101): firmware 1.1.0, each radar on its own trigger
+  triggers: {'rejected': 1, 'accepted': 39}
+  rejected: {'orphaned_dump': 1}
+  accepted, by clip: {'hit': 21, 'no_clip': 13, 'practice_swing': 5}
+  rejected, by clip: {'': 1}
+  accepted with an IWR capture: 26
+  launch angle source, hits only: {'estimated': 21}
+  hits with an angle the Pi accepted: 21 of 21
