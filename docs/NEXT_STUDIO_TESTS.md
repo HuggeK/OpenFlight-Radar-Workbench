@@ -209,7 +209,8 @@ own session file.
       swings, then 15 shots with the 7-iron.
       [Details](#block-e-ops-speed-trigger-with-shots)
 - [ ] **J. OPS trigger freezes the IWR (if time, after E):** the clone of
-      openflight #531, `--trigger hardware --iwr6843-ops-freeze --debug`,
+      openflight #531, `--trigger hardware --iwr6843-ops-freeze --debug
+      --iwr6843-full-capture`,
       15 shots with the 7-iron.
       [Details](#block-j-ops-trigger-freezes-the-iwr)
 - [ ] **K. Both triggers side by side (if time):** the clone of openflight
@@ -773,7 +774,11 @@ The main test of the day
   OPS fires against impact, which decides whether this can work at all.
 - **Do.** Start the clone's kiosk with your usual radar flags, without
   `--iwr6843-self-trigger`, and with
-  `--trigger hardware --iwr6843-ops-freeze --debug`.
+  `--trigger hardware --iwr6843-ops-freeze --debug
+  --iwr6843-full-capture`. The full capture takes 7 s to read back, so wait
+  for the ready tone before every swing. Without that flag `--debug` saves
+  a smaller capture in 1.5 s, which is enough for normal play but not for
+  finding out why an angle is missing.
   - Read the start-up line `[IWR6843] OPS freeze: ...`. It says how long
     before and after impact the OPS may fire for the capture to hold the
     shot.
