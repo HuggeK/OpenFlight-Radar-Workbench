@@ -75,12 +75,13 @@ for before more is built on 1.0.7. All the self-trigger work is tracked in
   practice swing should fire it too. Tests H4 and E measure all three.
 - **Two experimental kiosk modes use the OPS's own trigger (2027-01-02).**
   Both are draft pull requests, so the Pi needs each one's branch in its
-  own clone. Neither has run on a board.
+  own clone. Neither has been tried with shots.
   - [openflight #531](https://github.com/open-flight/openflight/pull/531),
     `--iwr6843-ops-freeze`: the OPS's trigger freezes the IWR through the
-    Pi, without a wire and without the IWR's own rules. The launch angle
-    comes from the Pi's own reading of the capture, and the OPS keeps less
-    of the ball. Block J.
+    Pi, without a wire and without the IWR's own rules. It freezes on the
+    message OPS firmware 1.3.3 sends when it triggers, and the launch angle
+    comes from the Pi's own reading of the capture. At home on 2027-01-02
+    it froze the IWR on 12 of 12 hand waves. Block J.
   - [openflight #521](https://github.com/open-flight/openflight/pull/521),
     `--trigger hardware --iwr6843-self-trigger`: each radar triggers
     itself and the kiosk pairs the two captures by time. A shot the IWR's
@@ -773,12 +774,6 @@ The main test of the day
 - **Do.** Start the clone's kiosk with your usual radar flags, without
   `--iwr6843-self-trigger`, and with
   `--trigger hardware --iwr6843-ops-freeze --debug`.
-  - First, one fire (a hand past the radar is enough) and read the kiosk
-    log for `[OPS] Output before the capture, <n> ms before its first
-    bytes`. The OPS here runs firmware 1.3.3, which OmniPreSense said sends
-    a message the moment it triggers; nobody has recorded it. Write the
-    line down, or that it is absent. A message that arrives at the trigger
-    is a better moment to freeze on than the one this block tests.
   - Read the start-up line `[IWR6843] OPS freeze: ...`. It says how long
     before and after impact the OPS may fire for the capture to hold the
     shot.
@@ -795,12 +790,12 @@ The main test of the day
     `impact in the IWR's ring: <n> ms into its 48 ms`, or `not found`.
   - Shots with a launch angle out of 15, and each angle against TrackMan's.
   - Shots with ball speed and with spin out of 15, beside block E's: the OPS
-    keeps 30 ms after its trigger here, against 111 ms in block E.
+    records the same 111 ms after its trigger in both.
 - **Skip it** if block E shows the OPS firing more than about 45 ms before
-  impact, or with a spread of tens of milliseconds. Between 23 and 45 ms
-  before impact, start on the 3 ms profile: by arithmetic the 2 ms capture
-  holds a shot the OPS fires on from 23 ms before impact to 9 ms after it,
-  and the 3 ms one from 46 ms before to 10 ms after.
+  impact, or with a spread of tens of milliseconds. Between 31 and 45 ms
+  before impact, or after it, start on the 3 ms profile: by arithmetic the
+  2 ms capture holds a shot the OPS fires on from 31 ms before impact to
+  1 ms after it, and the 3 ms one from 46 ms before to 10 ms after.
 
 ## Block K: both triggers side by side
 
