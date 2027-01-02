@@ -1,0 +1,98 @@
+clip,label,note
+171354,no_swing,person at the edge; ball at rest
+171504,no_swing,person standing in front of the unit
+171551,no_swing,ball at rest
+171615,practice_swing,club passes behind the ball; ball stays
+171744,unclear,club reaches the ball as the clip ends
+171821,no_swing,ball at rest
+172258,no_swing,person walking past
+172510,backswing,club leaves the ball before the trigger
+172607,hit,
+172621,backswing,no club or strike in the clip; ball gone afterwards
+172706,hit,fired early: strike about 30 ms after the trigger
+172721,hit,
+172823,hit,
+172851,backswing,club leaves the ball before the trigger
+172905,no_swing,person walking past with a club
+172924,backswing,club leaves the ball before the trigger
+172958,hit,
+173037,hit,
+173100,hit,fired early: strike about 30 ms after the trigger
+173119,hit,
+173129,no_swing,no ball on the spot
+173152,unclear,club reaches the ball as the clip ends
+173229,hit,fired early: strike about 40 ms after the trigger
+173424,no_swing,ball at rest
+173521,hit,
+173532,backswing,club leaves the ball before the trigger
+173548,unclear,club comes into view as the clip ends
+174539,no_swing,
+174548,practice_swing,no ball on the spot
+174557,no_swing,club at address
+174606,no_swing,club at address
+174615,no_swing,club at address
+174623,backswing,takeaway; no ball on the spot
+174631,no_swing,person placing a ball
+174657,hit,
+174729,hit,
+174823,hit,
+174848,hit,
+174930,hit,
+174950,hit,
+175007,hit,
+175023,hit,
+175040,hit,
+175206,hit,
+175225,hit,
+175246,hit,
+175303,hit,
+175323,hit,
+175348,hit,
+175435,hit,
+175457,practice_swing,ball stays
+175509,hit,
+175521,not_checked,
+175548,hit,
+175628,practice_swing,no ball on the spot
+175713,practice_swing,no ball on the spot
+175721,practice_swing,no ball on the spot
+175902,hit,
+175918,hit,
+180009,hit,
+180021,hit,
+180034,hit,
+180050,hit,
+180112,hit,
+180126,hit,
+181507,not_checked,
+181742,hit,
+181813,hit,
+181940,hit,
+182109,not_checked,
+182222,hit,an iron; saved as 5-hybrid
+183124,hit,an iron; saved as driver
+183551,hit,
+183609,hit,
+183625,hit,
+183645,hit,
+183709,hit,
+183724,hit,
+183740,hit,
+183805,hit,
+184024,practice_swing,no ball on the spot
+184046,practice_swing,no ball on the spot
+184055,practice_swing,no ball on the spot
+184150,practice_swing,no ball on the spot
+184418,hit,an iron; saved as 5-hybrid
+184430,hit,
+184515,hit,fired about 16 ms after the strike
+184606,hit,
+184622,hit,
+184648,hit,
+184729,hit,
+184746,hit,
+184802,hit,
+184931,hit,
+185004,practice_swing,club passes behind the ball; ball stays
+185020,hit,
+185042,hit,

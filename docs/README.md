@@ -22,6 +22,7 @@
 
 ## Reports
 
+- [Studio session on the OPS and IWR triggers, IWR firmware 1.0.6 and 1.1.0, January 2](reports/studio-session-2027-01-02/README.md)
 - [Studio session on IWR firmware 1.0.6 beside a TrackMan 4, December 25](reports/studio-session-2026-12-25/README.md)
 - [Cobae's garage session of December 15, analysed](reports/cobae-garage-2026-12-15/README.md)
 - [Studio session with the IWR self-trigger beside a TrackMan 4, November 1](reports/studio-session-2026-11-01/README.md)
